@@ -7,8 +7,8 @@
 <meta name="description" content="Zoco's full menu: shawarma rolls, pita pockets, tacos, protein bowls, quesadillas, small plates, sauces and dips. Build your own order with live pricing and nutrition. Halal, Hyderabad.">
 <link rel="icon" href="brand/favicon.png">
 <link rel="preload" href="fonts/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/home.css?v=20261228c">
-<link rel="stylesheet" href="css/melt.css?v=20261228c">
+<link rel="stylesheet" href="css/home.css?v=20261228f">
+<link rel="stylesheet" href="css/melt.css?v=20261228f">
 </head>
 <body class="zh">
 
@@ -367,12 +367,15 @@ function renderTotal(){
   $('calcTotal').innerHTML = `
     <img src="${IMG_BASE+itemImg(cur,size)}" alt="" class="total-pic">
     <div class="total-name">${cur.name}</div>
-    <div class="total-kcal">${whole(t.k)}<small>kcal</small></div>
-    <div class="total-macros">
-      <span><b>${g1(t.p)}</b>protein</span><span><b>${g1(t.c)}</b>carbs</span><span><b>${g1(t.f)}</b>fat</span><span><b>${g1(t.fi)}</b>fibre</span>
+    <div class="total-hero">
+      <div><b>${g1(t.p)}</b><span>protein</span></div>
+      <div><b>${g1(t.fi)}</b><span>fibre</span></div>
     </div>
+    <div class="total-rest">${whole(t.k)} kcal · ${g1(t.c)} carbs · ${g1(t.f)} fat</div>
     <button type="button" class="blob-btn" id="addPlate">Add to my plate</button>
-    <p class="total-note">Approximate, per serving.${cur.allergens.length?' Contains: '+cur.allergens.join(', ')+'.':''}</p>`;
+    <p class="total-note">Approximate, per serving.${cur.allergens.length?' Contains: '+cur.allergens.join(', ')+'.':''}</p>
+    <div class="total-plate" id="totalPlate"></div>`;
+  plateLine();
   $('addPlate').onclick = ()=>{ plate.push({name:plateName(), m:total()}); renderPlate(); $('plate').scrollIntoView({behavior:'smooth',block:'nearest'}); };
 }
 
@@ -413,7 +416,12 @@ function renderOptions(){
   });
 }
 
-function renderPlate(){
+function plateLine(){
+  const box=$('totalPlate'); if(!box) return;
+  const sum=k=>plate.reduce((a,x)=>a+x.m[k],0);
+  box.innerHTML=plate.length?`<b>My plate (${plate.length})</b> ${g1(sum('p'))} protein · ${g1(sum('fi'))} fibre · ${whole(sum('k'))} kcal`:'';
+}
+function renderPlate(){ plateLine();
   const box=$('plate'); box.innerHTML='';
   if(!plate.length) return;
   const t=plate.reduce((s,x)=>sumM(s,x.m), ZERO_M);
@@ -425,7 +433,7 @@ function renderPlate(){
     li.appendChild(b); ul.appendChild(li);
   });
   box.appendChild(ul);
-  box.appendChild(el('p','plate-total',`<b>${whole(t.k)} kcal</b> · ${g1(t.p)} protein · ${g1(t.c)} carbs · ${g1(t.f)} fat · ${g1(t.fi)} fibre`));
+  box.appendChild(el('p','plate-total',`<b>${g1(t.p)} protein · ${g1(t.fi)} fibre</b><br><small>${whole(t.k)} kcal · ${g1(t.c)} carbs · ${g1(t.f)} fat</small>`));
 }
 
 const tabsEl=$('tabs'), menuEl=$('menu');
