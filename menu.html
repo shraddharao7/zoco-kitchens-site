@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Menu · Zoco | Build Your Order | Hyderabad</title>
+<title>Menu and nutrition · Zoco</title>
 <meta name="description" content="Zoco's full menu: shawarma rolls, pita pockets, tacos, protein bowls, quesadillas, small plates, sauces and dips. Build your own order with live pricing and nutrition. Halal, Hyderabad.">
 <link rel="icon" href="brand/favicon.png">
 <link rel="preload" href="fonts/ConcertOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -106,21 +106,13 @@
   .cart-total-row{display:flex;justify-content:space-between;font-family:var(--font-num);font-weight:700;font-size:22px;padding:18px 0 6px;margin-top:6px}
   .empty-cart{text-align:center;color:var(--ink);opacity:.55;padding:50px 20px;font-size:16px;font-weight:300}
 
-  .checkout-form{margin-top:20px;background:var(--white);border-radius:18px;padding:20px}
   .field-label{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--ink);opacity:.65;margin-top:16px}
   .field-label:first-child{margin-top:0}
   .field-input{display:block;width:100%;margin-top:6px;background:var(--cream);border:none;border-radius:12px;padding:13px 16px;font-family:var(--font-sans);font-size:16px;color:var(--ink);font-weight:400;resize:vertical}
   .field-input:focus{outline:2px solid var(--coral)}
-  .checkout-note{font-size:14px;line-height:1.6;color:var(--ink);margin-top:18px;font-weight:400;background:var(--gold);border-radius:14px;padding:14px 16px}
-  .checkout-note b{font-weight:700}
   .charge-row{display:flex;justify-content:space-between;font-size:15px;padding:6px 0;color:var(--ink)}
   .charge-row.total{font-family:var(--font-num);font-weight:700;font-size:22px;padding-top:14px;margin-top:6px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
   .charge-row.pack{color:var(--purple);font-weight:700}
-  .wsa-card{background:var(--cream,#fff);color:var(--indigo,#180161);border-radius:24px;padding:28px 26px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}
-  .wsa-tag{font-family:var(--font-display);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--magenta,#ED3778)}
-  .wsa-card h3{font-family:var(--font-display);font-weight:400;font-size:28px;line-height:1.1;margin:8px 0 12px}
-  .wsa-card p{font-size:16px;line-height:1.5}
-  .wsa-ok{margin-top:18px;width:100%;border:0;border-radius:999px;padding:14px;font-size:17px;font-weight:700;background:var(--orange,#FF5429);color:#fff;cursor:pointer}
   .pack-nudge{color:var(--purple);opacity:1;font-weight:700}
   .charge-note{font-size:13px;line-height:1.5;opacity:.7;margin-top:6px}
   .back-link{background:none;border:none;color:var(--purple);font-size:14px;font-weight:700;cursor:pointer;padding:0 0 10px;font-family:var(--font-sans)}
@@ -129,9 +121,6 @@
   .pay-box img{width:min(100%,260px);height:auto;border-radius:12px;display:block;margin:12px auto}
   .pay-title{font-family:var(--font-serif);font-size:20px;color:var(--ink)}
   .wa-btn{display:inline-block;margin-top:14px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px}
-  .order-success{padding:30px 0;text-align:center}
-  .order-success-title{font-family:var(--font-serif);font-weight:600;font-size:24px;color:var(--ink)}
-  .order-success p{margin-top:10px;color:var(--ink);opacity:.75;font-size:16px;font-weight:300;max-width:40ch;margin-left:auto;margin-right:auto}
 
   /* survey step */
 
@@ -165,6 +154,14 @@
     .item-media{width:100%;height:auto;aspect-ratio:16/10}
     .add-btn{align-self:flex-end}
   }
+  .order-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .order-btn{display:inline-block;background:var(--ink);color:#fff!important;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;text-align:center;font-family:inherit}
+  .order-btn[hidden]{display:none}
+  .order-btn.alt{background:var(--coral)}
+  .call-line{margin-top:14px;font-weight:700}
+  .call-line a{color:inherit}
+  .how-note{font-size:14px;line-height:1.5;color:var(--ink)}
+  #checkoutFoot .order-btn{width:100%}
 </style>
 </head>
 <body class="zh">
@@ -184,8 +181,13 @@
 
 <section class="px-hero px-orange px-slim" id="menutop">
   <div class="px-copy">
-    <h1 class="px-title">build your <em>order</em></h1>
-    <p class="px-lede">Pick a size, add what you want, and watch the total update as you go. Allergen info is listed on every dish, and the nutrition calculator updates with every choice you make. Order here and save: 10% off, or 15% off when your items come to ₹500 or more. Earn Zoco points on every order, tied to your mobile number. Prices are before 5% GST, and delivery and packaging is ₹70. Prefer free delivery? <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Order on Ownly</a> (no website discounts).</p>
+    <h1 class="px-title">our <em>menu</em></h1>
+    <p class="px-lede">Build your plate and watch the calories and protein update as you go. Then order on Ownly or Zomato.</p>
+    <div class="order-links">
+      <a class="order-btn" data-app="ownly" href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Order on Ownly</a>
+      <a class="order-btn" data-app="zomato" target="_blank" rel="noopener" hidden>Order on Zomato</a>
+    </div>
+    <p class="call-line">Ordering above ₹2,000? Order direct: call <a href="tel:+917207913443">72079 13443</a></p>
   </div>
   <div class="px-strip">
     <img src="img/home/mexican-bowl-chicken-regular.jpg" alt="" width="720" height="720">
@@ -199,10 +201,10 @@
     <span><span class="veg-dot"></span> Vegetarian</span>
     <span><span class="veg-dot nonveg"></span> Non-vegetarian</span>
   </div>
-  <div class="allergen-note">Allergen info is based on the ingredients we list. If you have an allergy, tell us when you order.</div>
+  <div class="allergen-note">Allergen info is based on the ingredients we list. If you have an allergy, mention it in your order notes.</div>
   <div class="menu-sticky" id="menuSticky">
     <div class="tabs" id="tabs"></div>
-    <button class="sticky-cart" id="stickyCart" type="button" style="display:none"><span id="scText">0 items · ₹0</span><b>View order</b></button>
+    <button class="sticky-cart" id="stickyCart" type="button" style="display:none"><span id="scText">0 items · ₹0</span><b>View list</b></button>
   </div>
   <main id="menu"></main>
 </div>
@@ -225,43 +227,19 @@
   </div>
 </div>
 
-<div class="overlay" id="wsaPopup" style="z-index:80;align-items:center;padding:20px">
-  <div class="wsa-card" role="dialog" aria-modal="true" aria-labelledby="wsaTitle">
-    <div class="wsa-tag">Whitespace Alpha</div>
-    <h3 id="wsaTitle">You have a custom discount for 18th to 20th Nov</h3>
-    <p>Discount is <b>50% off</b> on all bowls, wraps, quesadillas, tacos and pita pockets only. Max discount is ₹250.</p>
-    <button type="button" class="wsa-ok" id="wsaOk">Got it</button>
-  </div>
-</div>
 <div class="overlay" id="cartOverlay">
   <div class="sheet">
     <div class="sheet-head">
-      <div>
-        <h3 id="cartHeadTitle">Your Order</h3>
-        
-      </div>
+      <div><h3>Your List</h3></div>
       <button class="sheet-close" id="cartClose">✕</button>
     </div>
     <div class="sheet-body" id="cartSheetBody">
-      <button class="back-link" id="backLink" style="display:none">← Back</button>
       <div class="cart-list" id="cartList"></div>
       <div class="cart-nutrition" id="cartNutrition" style="display:none"></div>
       <div id="cartCharges" style="display:none"></div>
-      <div class="checkout-form" id="checkoutForm" style="display:none">
-        <label class="field-label">Name<input type="text" id="custName" class="field-input" placeholder="Your name" autocomplete="name"></label>
-        <label class="field-label">WhatsApp number<input type="tel" id="custPhone" class="field-input" placeholder="10-digit mobile number" autocomplete="tel"></label>
-        <label class="field-label">Delivery address<textarea id="custAddress" class="field-input" rows="3" placeholder="Flat / house no., building, street, area, landmark" autocomplete="street-address"></textarea></label>
-        <div class="form-error" id="formError"></div>
-      </div>
-      <div class="checkout-note" id="checkoutNote" style="display:none">
-        <b>How ordering works:</b> Tap Place order and your order opens in WhatsApp, ready to send to us. We take every order on WhatsApp and confirm it there. Once you send it, scan the payment QR code to pay.
-      </div>
-      <div class="order-success" id="orderSuccess" style="display:none">
-        
-      </div>
     </div>
-    <div class="sheet-foot" id="checkoutFoot" style="display:none;flex-direction:column">
-      <button class="add-item-btn" id="placeOrderBtn" style="width:100%">Place Order</button>
+    <div class="sheet-foot" id="checkoutFoot" style="display:none;flex-direction:column;gap:10px">
+      <div class="how-note" id="howNote"></div>
     </div>
   </div>
 </div>
@@ -269,7 +247,7 @@
 <div class="cartbar" id="cartBar">
   <div class="cartbar-inner" id="cartBarInner">
     <div class="cartbar-info"><span id="cbCount">0</span> items · <b class="num" id="cbTotal">₹0</b></div>
-    <button class="cartbar-view">View Order</button>
+    <button class="cartbar-view">View List</button>
   </div>
 </div>
 
@@ -288,91 +266,96 @@
 const burgerEl=document.getElementById('zhBurger'),headerEl=document.getElementById('zhHeader');
 burgerEl?.addEventListener('click',()=>headerEl.classList.toggle('open'));
 
-/* Menu data comes from the Petpooja master sheet, using the "Own Website" prices.
-   - kcal is calculated from the sheet's macros: 4 x protein + 4 x carbs + 9 x fat.
-   - Add-on groups, the free first sauce on bowls and the free ingredient removals carry over from the previous menu.
-   - Allergens are read from the ingredients named in each description. Verify against the kitchen recipes. */
+/* Dishes, descriptions, prices and nutrition come from the "Zomato Menu Master" sheet (24 Dec 2026).
+   Add-on names and prices come from its two customization tabs. Extra-portion nutrition is from the earlier Petpooja sheet. */
 const IMG_BASE = 'c-45e2f99752e0/';
 const ROWS = [
-  {"cat":"Shawarma Rolls","code":"ZOCO0001","name":"Chicken Shawarma Roll","desc":"Juicy baked chicken tossed in imported spices, rolled in a warm wrap with fresh veggies and a creamy hung-curd sauce. Protein-rich, flavourful and made fresh to order. No mayo.","var":"Regular","c":45.0,"p":25.0,"f":14.0,"fi":3.7,"price":299,"img":"chicken-shawarma-roll.jpg"},
-  {"cat":"Shawarma Rolls","code":"ZOCO0002","name":"Paneer Shawarma Roll","desc":"Soft paneer tossed in imported spices, rolled in a warm wrap with fresh veggies and a creamy hung-curd sauce. A protein-rich vegetarian favourite, made fresh to order. No mayo.","var":"Regular","c":46.0,"p":20.0,"f":24.0,"fi":3.7,"price":289,"img":"paneer-shawarma-roll.jpg"},
-  {"cat":"Shawarma Rolls","code":"ZOCO0003","name":"Falafel Roll","desc":"Crisp falafel made with chickpeas and imported spices, rolled in a warm wrap with fresh veggies and a creamy hung-curd sauce. Plant-protein rich and full of flavour. No mayo.","var":"Regular","c":63.0,"p":17.0,"f":21.0,"fi":6.5,"price":259,"img":"falafel-roll.jpg"},
-  {"cat":"Pita Pockets","code":"ZOCO0004","name":"Pita Pocket - Chicken","desc":"Three warm pita pockets stuffed with baked chicken tossed in imported spices, fresh veggies and a creamy hung-curd sauce. Fresh, protein-rich and great for sharing. No mayo.","var":"Regular","c":55.0,"p":26.0,"f":9.3,"fi":3.2,"price":299,"img":"pita-pocket-chicken.jpg"},
-  {"cat":"Pita Pockets","code":"ZOCO0005","name":"Pita Pocket - Falafel","desc":"Three warm pita pockets stuffed with crisp chickpea falafel, fresh veggies and a creamy hung-curd sauce. Plant-protein rich and full of flavour. No mayo.","var":"Regular","c":74.0,"p":18.0,"f":16.0,"fi":6.1,"price":289,"img":"pita-pocket-falafel.jpg"},
-  {"cat":"Tacos","code":"ZOCO0006","name":"Chicken Taco","desc":"Three soft-shell tacos filled with baked chicken tossed in imported spices, fresh veggies and our small-batch sauces. Protein-rich and flavourful.","var":"Regular","c":44.0,"p":26.0,"f":17.0,"fi":3.8,"price":299,"img":"chicken-taco.jpg"},
-  {"cat":"Tacos","code":"ZOCO0007","name":"Paneer Taco","desc":"Three soft-shell tacos filled with paneer tossed in imported spices, fresh veggies and our small-batch sauces. Protein-rich and flavourful.","var":"Regular","c":46.0,"p":21.0,"f":27.0,"fi":3.9,"price":289,"img":"paneer-taco.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0008","name":"Mexican Bowl - Chicken","desc":"Protein-packed Mexican bowl with 80g baked chicken tossed in imported spices over Mexican rice with rajma, fajita veggies, fresh pico de gallo, lettuce, sour cream and a sauce of choice. Fresh, wholesome and flavourful. No mayo.","var":"Regular","c":68.0,"p":35.0,"f":22.0,"fi":7.8,"price":329,"img":"mexican-bowl-chicken-regular.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0009","name":"Mexican Bowl - Paneer","desc":"Protein-packed Mexican bowl with 80g paneer tossed in imported spices over Mexican rice with rajma, fajita veggies, fresh pico de gallo, lettuce, sour cream and a sauce of choice. Fresh, wholesome and flavourful. No mayo.","var":"Regular","c":69.0,"p":28.0,"f":35.0,"fi":7.9,"price":299,"img":"mexican-bowl-paneer-regular.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0010","name":"Mexican Bowl - Mushroom","desc":"Hearty Mexican bowl with 80g mushrooms cooked and tossed in imported spices over Mexican rice with rajma, fajita veggies, fresh pico de gallo, lettuce, sour cream and a sauce of choice. Fresh, wholesome and flavourful. No mayo.","var":"Regular","c":71.0,"p":17.0,"f":22.0,"fi":9.1,"price":299,"img":"mexican-bowl-mushroom-regular.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0011","name":"Pesto Bowl - Chicken","desc":"Protein-packed bowl with 80g baked chicken tossed in fresh pesto over lemon cilantro rice with spiced chickpeas, pesto hummus, fajita veggies, mixed bell peppers, and creamy pesto sauce. Fresh and flavourful. No mayo.","var":"Regular","c":71.0,"p":36.0,"f":26.0,"fi":8.4,"price":329,"img":"pesto-bowl-chicken-regular.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0012","name":"Pesto Bowl - Paneer","desc":"Protein-packed bowl with 80g paneer tossed in fresh pesto over lemon cilantro rice with spiced chickpeas, pesto hummus, fajita veggies, mixed bell peppers, and creamy pesto sauce. Fresh and flavourful. No mayo.","var":"Regular","c":73.0,"p":29.0,"f":39.0,"fi":8.5,"price":299,"img":"pesto-bowl-paneer-regular.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0013","name":"Arabian Bowl - Chicken","desc":"Protein-packed Arabian bowl with 80g baked chicken tossed in imported spices over arabian rice with Za'atar spiced chickpeas, hummus, pickled veg, tabbouleh and a garlic yogurt sauce. Fresh and flavourful. No mayo.","var":"Regular","c":69.0,"p":34.0,"f":23.0,"fi":7.5,"price":329,"img":"arabian-bowl-chicken-regular.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0014","name":"Arabian Bowl - Falafel","desc":"Protein-packed Arabian bowl with 80g crisp falafel tossed in imported spices over arabian rice with Za'atar spiced chickpeas, hummus, pickled veg, tabbouleh and a garlic yogurt sauce. Fresh and flavourful. No mayo.","var":"Regular","c":93.0,"p":23.0,"f":31.0,"fi":11.0,"price":289,"img":"arabian-bowl-falafel-regular.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0015","name":"Arabian Bowl - Paneer","desc":"Protein-packed Arabian bowl with 80g paneer tossed in imported spices over arabian rice with Za'atar spiced chickpeas, hummus, pickled veg, tabbouleh and a garlic yogurt sauce. Fresh and flavourful. No mayo.","var":"Regular","c":70.0,"p":27.0,"f":35.0,"fi":7.6,"price":299,"img":"arabian-bowl-paneer-regular.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0016","name":"Mexican Bowl - Chicken","desc":"Mini portion : Protein-packed Mexican bowl with 50g baked chicken tossed in imported spices over Mexican rice with rajma, fajita veggies, fresh pico de gallo, lettuce, sour cream and a sauce of choice. Fresh, wholesome and flavourful. No mayo.","var":"Mini","c":49.0,"p":24.0,"f":17.0,"fi":5.9,"price":299,"img":"mexican-bowl-chicken-mini.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0017","name":"Mexican Bowl - Paneer","desc":"Mini portion : Protein-packed Mexican bowl with 50g paneer tossed in imported spices over Mexican rice with rajma, fajita veggies, fresh pico de gallo, lettuce, sour cream and a sauce of choice. Fresh, wholesome and flavourful. No mayo.","var":"Mini","c":50.0,"p":20.0,"f":25.0,"fi":6.0,"price":269,"img":"mexican-bowl-paneer-mini.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0018","name":"Mexican Bowl - Mushroom","desc":"Mini portion : Hearty Mexican bowl with 50g mushrooms cooked and tossed in imported spices over Mexican rice with rajma, fajita veggies, fresh pico de gallo, lettuce, sour cream and a sauce of choice. Fresh, wholesome and flavourful. No mayo.","var":"Mini","c":50.0,"p":13.0,"f":17.0,"fi":6.8,"price":259,"img":"mexican-bowl-mushroom-mini.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0019","name":"Pesto Bowl - Chicken","desc":"Mini portion : Protein-packed bowl with 50g baked chicken tossed in fresh pesto over lemon cilantro rice with spiced chickpeas, pesto hummus, fajita veggies, mixed bell peppers, and creamy pesto sauce. Fresh and flavourful. No mayo.","var":"Mini","c":52.0,"p":25.0,"f":21.0,"fi":6.6,"price":299,"img":"pesto-bowl-chicken-mini.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0020","name":"Pesto Bowl - Paneer","desc":"Mini portion : Protein-packed bowl with 50g paneer tossed in fresh pesto over lemon cilantro rice with spiced chickpeas, pesto hummus, fajita veggies, mixed bell peppers, and creamy pesto sauce. Fresh and flavourful. No mayo.","var":"Mini","c":53.0,"p":21.0,"f":29.0,"fi":6.7,"price":269,"img":"pesto-bowl-paneer-mini.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0021","name":"Arabian Bowl - Chicken","desc":"Mini portion : Protein-packed Arabian bowl with 50g baked chicken tossed in imported spices over arabian rice with Za'atar spiced chickpeas, hummus, pickled veg, tabbouleh and a garlic yogurt sauce. Fresh and flavourful. No mayo.","var":"Mini","c":49.0,"p":23.0,"f":18.0,"fi":5.7,"price":299,"img":"arabian-bowl-chicken-mini.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0022","name":"Arabian Bowl - Falafel","desc":"Mini portion : Protein-packed Arabian bowl with 50g crisp falafel tossed in imported spices over arabian rice with Za'atar spiced chickpeas, hummus, pickled veg, tabbouleh and a garlic yogurt sauce. Fresh and flavourful. No mayo.","var":"Mini","c":65.0,"p":16.0,"f":23.0,"fi":8.1,"price":259,"img":"arabian-bowl-falafel-mini.jpg"},
-  {"cat":"Protein Bowls","code":"ZOCO0023","name":"Arabian Bowl - Paneer","desc":"Mini portion : Protein-packed Arabian bowl with 50g paneer tossed in imported spices over arabian rice with Za'atar spiced chickpeas, hummus, pickled veg, tabbouleh and a garlic yogurt sauce. Fresh and flavourful. No mayo.","var":"Mini","c":50.0,"p":19.0,"f":26.0,"fi":5.8,"price":269,"img":"arabian-bowl-paneer-mini.jpg"},
-  {"cat":"Quesadillas","code":"ZOCO0024","name":"Chicken Quesadilla + Chipotle Sauce","desc":"Crisp-toasted tortilla filled with 60g baked chicken tossed in imported spices, melted cheese and mexican beans, served with our small-batch Chipotle sauce. Protein-rich and full of flavour. No mayo.","var":"Regular","c":47.0,"p":28.0,"f":27.0,"fi":5.3,"price":299,"img":"chicken-quesadilla-chipotle-sauce.jpg"},
-  {"cat":"Quesadillas","code":"ZOCO0025","name":"Paneer Quesadilla + Chipotle Sauce","desc":"Crisp-toasted tortilla filled with 60g paneer tossed in imported spices, melted cheese and mexican beans, served with our small-batch Chipotle sauce. Protein-rich and full of flavour. No mayo.","var":"Regular","c":48.0,"p":33.0,"f":37.0,"fi":5.4,"price":289,"img":"paneer-quesadilla-chipotle-sauce.jpg"},
-  {"cat":"Quesadillas","code":"ZOCO0026","name":"Mushroom Quesadilla + Chipotle Sauce","desc":"Crisp-toasted tortilla filled with 60g mushrooms tossed in imported spices, melted cheese and mexican beans, served with our small-batch Chipotle sauce. Protein-rich and full of flavour. No mayo.","var":"Regular","c":47.0,"p":25.0,"f":27.0,"fi":6.4,"price":289,"img":"mushroom-quesadilla-chipotle-sauce.jpg"},
-  {"cat":"Small Plates","code":"ZOCO0027","name":"Falafel Bites + Toum","desc":"Six crisp falafel bites made with chickpeas and imported spices, served with our small-batch toum garlic sauce. Plant-protein rich and fresh. No mayo.","var":"Regular","c":51.0,"p":20.0,"f":57.0,"fi":7.8,"price":249,"img":"falafel-bites-toum.jpg"},
-  {"cat":"Small Plates","code":"ZOCO0028","name":"Chicken Skewers + Toum","desc":"Eight baked chicken skewers tossed in imported spices, served with our small-batch toum garlic sauce. Protein-rich and full of flavour. No mayo.","var":"Regular","c":6.0,"p":54.0,"f":44.0,"fi":0.8,"price":249,"img":"chicken-skewers-toum.jpg"},
-  {"cat":"Small Plates","code":"ZOCO0029","name":"Salted Fries","desc":"Crisp golden fries fried in refined sunflower oil and lightly salted.","var":"150 g","c":62.0,"p":5.1,"f":22.0,"fi":5.7,"price":149,"img":"salted-fries.jpg"},
-  {"cat":"Small Plates","code":"ZOCO0030","name":"Piri Piri Fries","desc":"Crisp golden fries fried in refined sunflower oil and tossed in a fiery piri piri spice blend.","var":"150 g","c":62.0,"p":5.1,"f":22.0,"fi":5.7,"price":149,"img":"piri-piri-fries.jpg"},
-  {"cat":"Small Plates","code":"ZOCO0031","name":"Potato Garlic Shots","desc":"Golden potato bites with a garlicky kick, fried in refined sunflower oil.","var":"150 g","c":48.0,"p":6.8,"f":22.0,"fi":4.5,"price":199,"img":"potato-garlic-shots.jpg"},
-  {"cat":"Small Plates","code":"ZOCO0032","name":"Pita","desc":"15 soft, warm pita pieces, perfect for scooping up hummus, baba ghanoush and our other dips (dips ordered separately).","var":"15 pcs","c":82.0,"p":14.0,"f":1.8,"fi":3.3,"price":149,"img":"pita.jpg"},
-  {"cat":"Small Plates","code":"ZOCO0033","name":"Nachos (Regular)","desc":"24 crunchy tortilla nachos made for dipping into our salsas and guacamole (dips ordered separately).","var":"24 pcs","c":76.0,"p":8.6,"f":28.0,"fi":6.4,"price":149,"img":"nachos-regular.jpg"},
-  {"cat":"Small Plates","code":"ZOCO0034","name":"Tabbouleh Salad","desc":"Fresh parsley, tomato, boiled broken wheat and herbs tossed with olive oil and lemon.","var":"80 g","c":11.0,"p":2.0,"f":4.8,"fi":2.8,"price":99,"img":"tabbouleh-salad.jpg"},
-  {"cat":"Drinks","code":"ZOCO0035","name":"Lemonade","desc":"Freshly made lemonade, tangy, sweet and refreshing. Served chilled.","var":"200ml","c":13.0,"p":0.0,"f":0.0,"fi":0.2,"price":99,"img":"lemonade.jpg"},
-  {"cat":"Drinks","code":"ZOCO0036","name":"Masala Cola","desc":"Chilled cola with a spicy masala kick.","var":"200ml","c":21.0,"p":0.0,"f":0.0,"fi":0.0,"price":99,"img":"masala-cola.jpg"},
-  {"cat":"Desserts","code":"ZOCO0037","name":"Saffron Bread with Mascarpone Filling","desc":"Two soft 3-inch saffron-infused pita pieces filled with creamy mascarpone and whipped cream. Rich, aromatic and made fresh. Contains dairy.","var":"2 pcs","c":18.0,"p":4.3,"f":17.0,"fi":0.7,"price":299,"img":null},
-  {"cat":"Desserts","code":"ZOCO0038","name":"Protein Chocolate Mousse","desc":"Silky chocolate mousse made with whole eggs, unsweetened cocoa and date syrup, with a hint of vanilla. A protein-rich dessert. Contains egg and milk.","var":"130g","c":11.0,"p":15.0,"f":13.0,"fi":2.1,"price":199,"img":"protein-chocolate-mousse.jpg"},
-  {"cat":"Sauces","code":"ZOCO0039","name":"Toum","desc":"Small-batch garlic sauce, bold, creamy and pungent. Made without mayo.","var":"50 ml","c":3.0,"p":0.5,"f":30.0,"fi":0.2,"price":49,"img":"toum.jpg"},
-  {"cat":"Sauces","code":"ZOCO0040","name":"Garlic Peanut Chilli Oil","desc":"Small-batch chilli oil with garlic, peanuts and imported spices. Bold, crunchy and fiery. Contains peanuts.","var":"50 ml","c":6.0,"p":4.0,"f":32.0,"fi":2.0,"price":79,"img":"garlic-peanut-chilli-oil.jpg"},
-  {"cat":"Sauces","code":"ZOCO0041","name":"Chipotle","desc":"Smoky, creamy small-batch Chipotle sauce made with smoked chipotle in adobo sauce and imported spices. No mayo.","var":"50 ml","c":4.0,"p":3.0,"f":7.0,"fi":0.5,"price":79,"img":"chipotle.jpg"},
-  {"cat":"Sauces","code":"ZOCO0042","name":"Pineapple Chilli","desc":"Small-batch sweet and spicy pineapple chilli sauce. Tangy, fruity and fiery. No mayo.","var":"50 ml","c":15.0,"p":0.3,"f":1.5,"fi":0.6,"price":49,"img":"pineapple-chilli.jpg"},
-  {"cat":"Sauces","code":"ZOCO0043","name":"Mango Chilli","desc":"Small-batch sweet and spicy mango chilli sauce. Tangy, fruity and fiery. No mayo.","var":"50 ml","c":16.0,"p":0.2,"f":1.2,"fi":0.7,"price":49,"img":"mango-chilli.jpg"},
-  {"cat":"Sauces","code":"ZOCO0044","name":"Avo Crema - Lime Jalapeño","desc":"Small-batch crema of avocado, lime and jalapeño, made with hung curd. Cool, creamy and zesty. No mayo.","var":"50 ml","c":4.0,"p":2.5,"f":8.0,"fi":1.5,"price":79,"img":"avo-crema-lime-jalapeno.jpg"},
-  {"cat":"Sauces","code":"ZOCO0045","name":"Whipped Sour Cream","desc":"Small-batch whipped sour cream made with hung curd. Light, cool and tangy. No mayo.","var":"50 ml","c":2.5,"p":2.5,"f":6.0,"fi":0.0,"price":49,"img":"whipped-sour-cream.jpg"},
-  {"cat":"Sauces","code":"ZOCO0046","name":"Cheesy Corn","desc":"Small-batch creamy sauce of sweet corn and cheese, made with hung curd. Rich and comforting. No mayo.","var":"50 ml","c":7.0,"p":3.0,"f":6.0,"fi":0.8,"price":49,"img":"cheesy-corn.jpg"},
-  {"cat":"Sauces","code":"ZOCO0047","name":"Red Fiery","desc":"Small-batch fiery red chilli sauce made with hung curd and imported spices. Bold and spicy. No mayo.","var":"50 ml","c":4.0,"p":2.8,"f":6.0,"fi":0.5,"price":49,"img":"red-fiery.jpg"},
-  {"cat":"Dips","code":"ZOCO0048","name":"Hummus","desc":"Smooth chickpea hummus blended with tahini, lemon and olive oil. Fresh, creamy and made with chickpeas. No mayo.","var":"80 g","c":11.0,"p":6.0,"f":11.0,"fi":4.0,"price":99,"img":"hummus.jpg"},
-  {"cat":"Dips","code":"ZOCO0049","name":"Hummus - Roasted Red Pepper","desc":"Creamy chickpea hummus blended with smoky roasted red pepper, tahini and olive oil. Fresh and made with chickpeas. No mayo.","var":"80 g","c":12.0,"p":5.6,"f":10.0,"fi":3.6,"price":129,"img":"hummus-roasted-red-pepper.jpg"},
-  {"cat":"Dips","code":"ZOCO0050","name":"Hummus - Pesto","desc":"Creamy chickpea hummus swirled with fresh herby pesto and olive oil. Fresh and made with chickpeas. No mayo.","var":"80 g","c":9.6,"p":6.0,"f":14.0,"fi":3.6,"price":149,"img":"hummus-pesto.jpg"},
-  {"cat":"Dips","code":"ZOCO0051","name":"Baba Ghanoush","desc":"Smoky roasted aubergine blended with tahini, lemon and olive oil. Silky, rich and full of flavour. No mayo.","var":"80 g","c":6.4,"p":2.0,"f":8.8,"fi":2.8,"price":129,"img":"baba-ghanoush.jpg"},
-  {"cat":"Dips","code":"ZOCO0052","name":"Tzatziki","desc":"Cool, creamy hung-curd dip with cucumber, garlic and dill. Fresh, cooling and refreshing. No mayo.","var":"80 g","c":3.6,"p":4.0,"f":4.8,"fi":0.4,"price":129,"img":"tzatziki.jpg"},
-  {"cat":"Dips","code":"ZOCO0053","name":"Smoky Tomato Salsa","desc":"Fresh tomato salsa with a smoky, spicy kick. Light, tangy and full of flavour.","var":"80 g","c":4.8,"p":1.0,"f":2.0,"fi":1.4,"price":99,"img":"smoky-tomato-salsa.jpg"},
-  {"cat":"Dips","code":"ZOCO0054","name":"Classic Guacamole","desc":"Fresh avocado guacamole with lime, onion, tomato and coriander. Creamy and wholesome.","var":"80 g","c":7.2,"p":1.6,"f":12.0,"fi":5.4,"price":209,"img":"classic-guacamole-80-g.jpg"},
-  {"cat":"Dips","code":"ZOCO0055","name":"Spicy Guacamole","desc":"Fresh avocado guacamole with lime and fiery chilli. Creamy, wholesome and spicy.","var":"80 g","c":7.2,"p":1.6,"f":12.0,"fi":5.4,"price":209,"img":"spicy-guacamole-80-g.jpg"},
-  {"cat":"Dips","code":"ZOCO0054","name":"Classic Guacamole","desc":"Fresh avocado guacamole with lime, onion and coriander. Creamy and wholesome.","var":"50 g","c":4.5,"p":1.0,"f":7.5,"fi":3.4,"price":129,"img":"classic-guacamole-50-g.jpg"},
-  {"cat":"Dips","code":"ZOCO0055","name":"Spicy Guacamole","desc":"Fresh avocado guacamole with lime and fiery chilli. Creamy, wholesome and spicy.","var":"50 g","c":4.5,"p":1.0,"f":7.5,"fi":3.4,"price":129,"img":"spicy-guacamole-50-g.jpg"},
-  {"cat":"Dips","code":"ZOCO0056","name":"Pineapple Salsa","desc":"Smoky pineapple salsa with a hint of chilli and tricolour bell pepper. Sweet, tangy and refreshing.","var":"80 g","c":11.0,"p":0.6,"f":0.8,"fi":1.2,"price":149,"img":"pineapple-salsa.jpg"},
-  {"cat":"Small Plates","code":"ZOCO0057","name":"Green Salad","desc":"Fresh crunchy garden greens and veggies with a light olive oil dressing. Clean, fresh and healthy.","var":"80 g","c":4.8,"p":1.2,"f":3.2,"fi":1.6,"price":99,"img":"green-salad.jpg"},
-  {"cat":"Add-ons","code":"ZOCO0058","name":"Replace - Lemon cilantro rice","desc":"Swap your bowl's rice for fragrant lemon cilantro rice.","var":"150 g","c":42.0,"p":3.8,"f":4.2,"fi":0.8,"price":0,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0059","name":"Replace - Mexican rice","desc":"Swap your bowl's rice for flavourful Mexican rice.","var":"150 g","c":42.0,"p":4.0,"f":4.5,"fi":1.2,"price":0,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0059","name":"Replace - Quinoa","desc":"Swap your bowl's rice for protein-rich quinoa.","var":"150 g","c":32.0,"p":6.8,"f":4.5,"fi":4.2,"price":49,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0060","name":"Add on - Lemonade","desc":"Add a chilled freshly made lemonade to your order.","var":"100 ml","c":6.5,"p":0.0,"f":0.0,"fi":0.1,"price":59,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0061","name":"Add on - Masala Cola","desc":"Add a chilled masala cola to your order.","var":"100 ml","c":10.0,"p":0.0,"f":0.0,"fi":0.0,"price":59,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0062","name":"Add on - Salted Fries","desc":"Add a mini portion of crisp, lightly salted fries.","var":"45 g","c":18.0,"p":1.5,"f":6.8,"fi":1.7,"price":49,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0063","name":"Add on - Piri Piri Fries","desc":"Add a mini portion of crisp fries tossed in fiery piri piri spice.","var":"45 g","c":18.0,"p":1.5,"f":6.8,"fi":1.7,"price":49,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0064","name":"Add on - Salted Fries + Lemonade","desc":"Mini salted fries paired with a chilled lemonade.","var":"Mini","c":25.0,"p":1.5,"f":6.8,"fi":1.8,"price":99,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0065","name":"Add on - Piri Piri Fries + Lemonade","desc":"Mini piri piri fries paired with a chilled lemonade.","var":"Mini","c":25.0,"p":1.5,"f":6.8,"fi":1.8,"price":99,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0066","name":"Add on - Salted Fries + Masala Cola","desc":"Mini salted fries paired with a chilled masala cola.","var":"Mini","c":29.0,"p":1.5,"f":6.8,"fi":1.7,"price":99,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0067","name":"Add on - Piri Piri Fries + Masala Cola","desc":"Mini piri piri fries paired with a chilled masala cola.","var":"Mini","c":29.0,"p":1.5,"f":6.8,"fi":1.7,"price":99,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0068","name":"Extra Chicken","desc":"Extra baked chicken tossed in imported spices. Add more protein to your meal.","var":"30 g","c":0.5,"p":8.1,"f":2.1,"fi":0.1,"price":69,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0069","name":"Extra Paneer","desc":"Extra paneer tossed in imported spices. Add more protein to your meal.","var":"30 g","c":1.1,"p":5.5,"f":6.9,"fi":0.1,"price":69,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0070","name":"Extra Mushroom","desc":"Extra mushrooms cooked and tossed in imported spices.","var":"30 g","c":1.5,"p":1.5,"f":1.8,"fi":0.6,"price":59,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0071","name":"Extra Mexican Rice","desc":"An extra scoop of flavourful Mexican rice.","var":"50 g","c":14.0,"p":1.4,"f":1.5,"fi":0.4,"price":49,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0072","name":"Extra Lime Cilantro Rice","desc":"An extra scoop of fragrant lime cilantro rice.","var":"50 g","c":14.0,"p":1.2,"f":1.4,"fi":0.2,"price":49,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0073","name":"Extra Quinoa","desc":"An extra scoop of protein-rich quinoa.","var":"50 g","c":11.0,"p":2.2,"f":1.5,"fi":1.4,"price":59,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0074","name":"Extra Mexican Beans","desc":"An extra scoop of seasoned Mexican rajma beans.","var":"30 g","c":6.6,"p":2.6,"f":0.6,"fi":1.9,"price":49,"img":null},
-  {"cat":"Add-ons","code":"ZOCO0075","name":"Extra Za'atar Chickpeas","desc":"An extra scoop of za'atar-spiced chickpeas.","var":"30 g","c":7.5,"p":2.5,"f":1.4,"fi":2.1,"price":49,"img":null}
+  {"cat": "Shawarma Rolls", "code": "ZOCO0001", "name": "Chicken Shawarma Roll", "desc": "The roll that rolls with you. Juicy baked chicken in imported spices, fresh veggies and a creamy yogurt sauce in a warm wrap. Protein-rich, made fresh to order. No mayo.", "var": "Regular", "k": 444.0, "c": 43.0, "p": 28.3, "f": 16.0, "fi": 6.5, "price": 379, "img": "m-chicken-shawarma-roll.jpg"},
+  {"cat": "Shawarma Rolls", "code": "ZOCO0002", "name": "Paneer Shawarma Roll", "desc": "Paneer, but make it shawarma. Soft spiced paneer, fresh veggies and a creamy yogurt sauce rolled in a warm wrap. A protein-rich veg favourite. No mayo.", "var": "Regular", "k": 518.0, "c": 44.0, "p": 25.5, "f": 25.0, "fi": 6.5, "price": 349, "img": "m-paneer-shawarma-roll.jpg"},
+  {"cat": "Shawarma Rolls", "code": "ZOCO0003", "name": "Falafel Shawarma Roll", "desc": "Crunch first, questions later. Crisp chickpea falafel, fresh veggies and a creamy yogurt sauce in a warm wrap. Plant-protein rich. No mayo.", "var": "Regular", "k": 558.0, "c": 62.0, "p": 19.7, "f": 24.0, "fi": 7.5, "price": 349, "img": "m-falafel-shawarma-roll.jpg"},
+  {"cat": "Pita Pockets", "code": "ZOCO0004", "name": "Chicken Pita Pocket", "desc": "Three pockets, zero regrets. Warm pitas stuffed with spiced baked chicken, fresh veggies and a creamy yogurt sauce. Protein-rich and made for sharing. No mayo.", "var": "Regular (3 pcs)", "k": 397.0, "c": 44.0, "p": 27.0, "f": 11.0, "fi": 6.4, "price": 379, "img": "m-chicken-pita-pocket.jpg"},
+  {"cat": "Pita Pockets", "code": "ZOCO0070", "name": "Chicken Pita Pocket", "desc": "Two pockets, zero regrets. Warm pitas stuffed with spiced baked chicken, fresh veggies and a creamy yogurt sauce. Protein-rich and made for sharing. No mayo.", "var": "Mini (2 pcs)", "k": 265.0, "c": 29.0, "p": 18.0, "f": 7.3, "fi": 4.3, "price": 199, "img": "m-chicken-pita-pocket.jpg"},
+  {"cat": "Pita Pockets", "code": "ZOCO0005", "name": "Falafel Pita Pocket", "desc": "Three warm pitas packed with crisp chickpea falafel, fresh veggies and a creamy yogurt sauce. Plant-protein rich and full of flavour. No mayo.", "var": "Regular (3 pcs)", "k": 484.0, "c": 55.0, "p": 19.4, "f": 19.0, "fi": 7.0, "price": 349, "img": "m-falafel-pita-pocket.jpg"},
+  {"cat": "Pita Pockets", "code": "ZOCO0072", "name": "Falafel Pita Pocket", "desc": "Two warm pitas packed with crisp chickpea falafel, fresh veggies and a creamy yogurt sauce. Plant-protein rich and full of flavour. No mayo.", "var": "Mini (2 pcs)", "k": 323.0, "c": 37.0, "p": 12.9, "f": 13.0, "fi": 4.7, "price": 199, "img": "m-falafel-pita-pocket.jpg"},
+  {"cat": "Tacos", "code": "ZOCO0006", "name": "Chicken Taco", "desc": "Taco Tuesday, any day. Three soft-shell tacos with spiced baked chicken, fresh veggies and our small-batch sauces. Protein-rich and flavourful.", "var": "Regular (3 pcs)", "k": 368.0, "c": 36.0, "p": 27.1, "f": 12.0, "fi": 4.3, "price": 379, "img": "m-chicken-taco.jpg"},
+  {"cat": "Tacos", "code": "ZOCO0073", "name": "Chicken Taco", "desc": "Taco Tuesday, any day. Two soft-shell tacos with spiced baked chicken, fresh veggies and our small-batch sauces. Protein-rich and flavourful.", "var": "Mini (2 pcs)", "k": 245.0, "c": 24.0, "p": 18.1, "f": 8.0, "fi": 2.9, "price": 199, "img": "m-chicken-taco.jpg"},
+  {"cat": "Tacos", "code": "ZOCO0007", "name": "Paneer Taco", "desc": "Three soft-shell tacos loaded with spiced paneer, fresh veggies and our small-batch sauces. The veg taco that doesn't settle. Protein-rich and flavourful.", "var": "Regular (3 pcs)", "k": 431.0, "c": 39.0, "p": 21.5, "f": 20.0, "fi": 4.3, "price": 349, "img": "m-paneer-taco.jpg"},
+  {"cat": "Tacos", "code": "ZOCO0074", "name": "Paneer Taco", "desc": "Two soft-shell tacos loaded with spiced paneer, fresh veggies and our small-batch sauces. The veg taco that doesn't settle. Protein-rich and flavourful.", "var": "Mini (2 pcs)", "k": 287.0, "c": 26.0, "p": 14.3, "f": 13.0, "fi": 2.9, "price": 199, "img": "m-paneer-taco.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0008", "name": "Mexican Bowl - Chicken", "desc": "A whole fiesta in one bowl. Spiced baked chicken over Mexican rice with rajma, fajita veggies, pico de gallo, lettuce, sour cream and a sauce of your choice. No mayo.", "var": "Large (80 g)", "k": 538.0, "c": 63.0, "p": 34.6, "f": 15.0, "fi": 6.3, "price": 429, "img": "m-mexican-bowl-chicken.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0009", "name": "Mexican Bowl - Paneer", "desc": "Spiced paneer over Mexican rice with rajma, fajita veggies, pico de gallo, lettuce, sour cream and a sauce of your choice. Hearty, wholesome, protein-packed. No mayo.", "var": "Large (80 g)", "k": 570.0, "c": 63.0, "p": 26.4, "f": 22.0, "fi": 6.3, "price": 399, "img": "m-mexican-bowl-paneer.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0010", "name": "Mexican Bowl - Mushroom", "desc": "Meaty without the meat. Spiced mushrooms over Mexican rice with rajma, fajita veggies, pico de gallo, lettuce, sour cream and a sauce of your choice. No mayo.", "var": "Large (80 g)", "k": 435.0, "c": 58.0, "p": 18.4, "f": 13.0, "fi": 6.4, "price": 399, "img": "m-mexican-bowl-mushroom.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0011", "name": "Pesto Bowl - Chicken", "desc": "Green with envy, in a good way. Pesto-tossed baked chicken over lemon cilantro rice with spiced chickpeas, pesto hummus, fajita veggies, bell peppers and creamy pesto. No mayo.", "var": "Large (80 g)", "k": 564.0, "c": 57.0, "p": 34.5, "f": 21.0, "fi": 5.2, "price": 429, "img": "m-pesto-bowl-chicken.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0012", "name": "Pesto Bowl - Paneer", "desc": "Pesto-tossed paneer over lemon cilantro rice with spiced chickpeas, pesto hummus, fajita veggies, bell peppers and creamy pesto sauce. Fresh, herby, protein-packed. No mayo.", "var": "Large (80 g)", "k": 582.0, "c": 55.0, "p": 27.4, "f": 27.0, "fi": 5.1, "price": 399, "img": "m-pesto-bowl-paneer.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0013", "name": "Arabian Bowl - Chicken", "desc": "Your shortcut to the Levant. Spiced baked chicken over Arabian rice with za'atar chickpeas, hummus, pickled veg, tabbouleh and garlic yogurt sauce. No mayo.", "var": "Large (80 g)", "k": 549.0, "c": 58.0, "p": 35.6, "f": 18.0, "fi": 6.1, "price": 429, "img": "m-arabian-bowl-chicken.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0014", "name": "Arabian Bowl - Falafel", "desc": "Crisp falafel over Arabian rice with za'atar chickpeas, hummus, pickled veg, tabbouleh and garlic yogurt sauce. Plant-powered and full of flavour. No mayo.", "var": "Large (80 g)", "k": 527.0, "c": 62.0, "p": 18.7, "f": 21.0, "fi": 6.9, "price": 399, "img": "m-arabian-bowl-falafel.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0015", "name": "Arabian Bowl - Paneer", "desc": "Spiced paneer over Arabian rice with za'atar chickpeas, hummus, pickled veg, tabbouleh and garlic yogurt sauce. Fresh, tangy, protein-packed. No mayo.", "var": "Large (80 g)", "k": 575.0, "c": 57.0, "p": 27.8, "f": 25.0, "fi": 6.1, "price": 399, "img": "m-arabian-bowl-paneer.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0016", "name": "Mexican Bowl - Chicken", "desc": "A whole fiesta in one bowl. Spiced baked chicken over Mexican rice with rajma, fajita veggies, pico de gallo, lettuce, sour cream and a sauce of your choice. No mayo.", "var": "Regular (60 g)", "k": 398.0, "c": 47.0, "p": 25.5, "f": 11.0, "fi": 4.7, "price": 359, "img": "m-mexican-bowl-chicken.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0017", "name": "Mexican Bowl - Paneer", "desc": "Spiced paneer over Mexican rice with rajma, fajita veggies, pico de gallo, lettuce, sour cream and a sauce of your choice. Hearty, wholesome, protein-packed. No mayo.", "var": "Regular (60 g)", "k": 422.0, "c": 48.0, "p": 19.4, "f": 16.0, "fi": 4.7, "price": 349, "img": "m-mexican-bowl-paneer.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0018", "name": "Mexican Bowl - Mushroom", "desc": "Meaty without the meat. Spiced mushrooms over Mexican rice with rajma, fajita veggies, pico de gallo, lettuce, sour cream and a sauce of your choice. No mayo.", "var": "Regular (60 g)", "k": 321.0, "c": 43.0, "p": 13.3, "f": 9.5, "fi": 4.8, "price": 349, "img": "m-mexican-bowl-mushroom.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0019", "name": "Pesto Bowl - Chicken", "desc": "Green with envy, in a good way. Pesto-tossed baked chicken over lemon cilantro rice with spiced chickpeas, pesto hummus, fajita veggies, bell peppers and creamy pesto. No mayo.", "var": "Regular (60 g)", "k": 415.0, "c": 40.0, "p": 25.8, "f": 16.0, "fi": 4.0, "price": 359, "img": "m-pesto-bowl-chicken.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0020", "name": "Pesto Bowl - Paneer", "desc": "Pesto-tossed paneer over lemon cilantro rice with spiced chickpeas, pesto hummus, fajita veggies, bell peppers and creamy pesto sauce. Fresh, herby, protein-packed. No mayo.", "var": "Regular (60 g)", "k": 429.0, "c": 40.0, "p": 20.5, "f": 20.0, "fi": 3.9, "price": 349, "img": "m-pesto-bowl-paneer.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0021", "name": "Arabian Bowl - Chicken", "desc": "Your shortcut to the Levant. Spiced baked chicken over Arabian rice with za'atar chickpeas, hummus, pickled veg, tabbouleh and garlic yogurt sauce. No mayo.", "var": "Regular (60 g)", "k": 398.0, "c": 42.0, "p": 26.3, "f": 13.0, "fi": 4.5, "price": 359, "img": "m-arabian-bowl-chicken.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0022", "name": "Arabian Bowl - Falafel", "desc": "Crisp falafel over Arabian rice with za'atar chickpeas, hummus, pickled veg, tabbouleh and garlic yogurt sauce. Plant-powered and full of flavour. No mayo.", "var": "Regular (60 g)", "k": 374.0, "c": 44.0, "p": 13.6, "f": 15.0, "fi": 5.0, "price": 349, "img": "m-arabian-bowl-falafel.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0023", "name": "Arabian Bowl - Paneer", "desc": "Spiced paneer over Arabian rice with za'atar chickpeas, hummus, pickled veg, tabbouleh and garlic yogurt sauce. Fresh, tangy, protein-packed. No mayo.", "var": "Regular (60 g)", "k": 419.0, "c": 39.0, "p": 20.5, "f": 19.0, "fi": 4.5, "price": 349, "img": "m-arabian-bowl-paneer.jpg"},
+  {"cat": "Quesadillas", "code": "ZOCO0024", "name": "Chicken Quesadilla", "desc": "Crisp-toasted tortilla filled with 60 g spiced baked chicken, melted cheese and Mexican beans, with our small-batch Chipotle. No mayo.", "var": "Regular (3 pcs)", "k": 460.0, "c": 35.0, "p": 27.5, "f": 22.0, "fi": 6.1, "price": 379, "img": "m-chicken-quesadilla.jpg"},
+  {"cat": "Quesadillas", "code": "ZOCO0075", "name": "Chicken Quesadilla", "desc": "Crisp-toasted tortilla filled with 40 g spiced baked chicken, melted cheese and Mexican beans, with our small-batch Chipotle. No mayo.", "var": "Mini (2 pcs)", "k": 299.0, "c": 23.0, "p": 17.9, "f": 14.0, "fi": 4.0, "price": 199, "img": "m-chicken-quesadilla.jpg"},
+  {"cat": "Quesadillas", "code": "ZOCO0025", "name": "Paneer Quesadilla", "desc": "Crisp-toasted tortilla with 60 g spiced paneer, melted cheese and Mexican beans, served with our small-batch Chipotle. Melty, crunchy, protein-rich. No mayo.", "var": "Regular (3 pcs)", "k": 508.0, "c": 34.0, "p": 25.1, "f": 29.0, "fi": 6.1, "price": 349, "img": "m-paneer-quesadilla.jpg"},
+  {"cat": "Quesadillas", "code": "ZOCO0076", "name": "Paneer Quesadilla", "desc": "Crisp-toasted tortilla with 40 g spiced paneer, melted cheese and Mexican beans, served with our small-batch Chipotle. Melty, crunchy, protein-rich. No mayo.", "var": "Mini (2 pcs)", "k": 330.0, "c": 22.0, "p": 16.3, "f": 19.0, "fi": 4.0, "price": 199, "img": "m-paneer-quesadilla.jpg"},
+  {"cat": "Quesadillas", "code": "ZOCO0026", "name": "Mushroom Quesadilla", "desc": "For the fun-guys. Crisp-toasted tortilla with 60 g spiced mushrooms, melted cheese and Mexican beans, served with our small-batch Chipotle. No mayo.", "var": "Regular (3 pcs)", "k": 407.0, "c": 35.0, "p": 19.1, "f": 20.0, "fi": 6.2, "price": 349, "img": "m-mushroom-quesadilla.jpg"},
+  {"cat": "Quesadillas", "code": "ZOCO0077", "name": "Mushroom Quesadilla", "desc": "For the fun-guys. Crisp-toasted tortilla with 40 g spiced mushrooms, melted cheese and Mexican beans, served with our small-batch Chipotle. No mayo.", "var": "Mini (2 pcs)", "k": 265.0, "c": 23.0, "p": 12.4, "f": 13.0, "fi": 4.0, "price": 199, "img": "m-mushroom-quesadilla.jpg"},
+  {"cat": "Small Plates", "code": "ZOCO0027", "name": "Falafel Bites + Toum", "desc": "Six crisp chickpea falafel bites in imported spices, with our small-batch toum for dunking. Snack responsibly (or don't). No mayo.", "var": "Regular", "k": 781.0, "c": 54.0, "p": 20.0, "f": 52.0, "fi": 7.8, "price": 249, "img": "m-falafel-bites-toum.jpg"},
+  {"cat": "Small Plates", "code": "ZOCO0028", "name": "Chicken Skewers + Toum", "desc": "Stick with us. Eight baked chicken skewers in imported spices, served with our small-batch toum garlic sauce. Seriously protein-rich. No mayo.", "var": "Regular", "k": 634.0, "c": 9.5, "p": 54.0, "f": 42.0, "fi": 0.8, "price": 349, "img": "m-chicken-skewers-toum.jpg"},
+  {"cat": "Small Plates", "code": "ZOCO0029", "name": "Salted Fries", "desc": "Classic for a reason. Crisp golden fries, fried in refined sunflower oil and lightly salted.", "var": "150 g", "k": 455.0, "c": 54.0, "p": 5.1, "f": 23.0, "fi": 5.7, "price": 129, "img": "m-salted-fries.jpg"},
+  {"cat": "Small Plates", "code": "ZOCO0030", "name": "Piri Piri Fries", "desc": "Fries with a temper. Crisp golden fries, fried in refined sunflower oil and tossed in a fiery piri piri spice blend.", "var": "150 g", "k": 455.0, "c": 54.0, "p": 5.1, "f": 23.0, "fi": 5.7, "price": 129, "img": "m-piri-piri-fries.jpg"},
+  {"cat": "Small Plates", "code": "ZOCO0031", "name": "Potato Garlic Shots", "desc": "Take a shot. Golden potato bites with a garlicky kick, fried in refined sunflower oil.", "var": "150 g", "k": 408.0, "c": 48.0, "p": 6.8, "f": 20.0, "fi": 4.5, "price": 129, "img": "m-potato-garlic-shots.jpg"},
+  {"cat": "Small Plates", "code": "ZOCO0032", "name": "Pita", "desc": "15 soft, warm pita pieces, built for scooping hummus, baba and every dip on the menu. Dips ordered separately.", "var": "15 pcs", "k": 394.0, "c": 63.0, "p": 14.0, "f": 9.0, "fi": 3.3, "price": 199, "img": "m-pita.jpg"},
+  {"cat": "Small Plates", "code": "ZOCO0033", "name": "Classic Nachos", "desc": "24 crunchy tortilla nachos, ready for salsa, guac and everything in between. Dips ordered separately.", "var": "24 pcs", "k": 578.0, "c": 65.0, "p": 8.6, "f": 30.0, "fi": 6.4, "price": 199, "img": "m-classic-nachos.jpg"},
+  {"cat": "Small Plates", "code": "ZOCO0034", "name": "Tabbouleh Salad", "desc": "Fresh cucumber, tomato and boiled broken wheat tossed with herbs, olive oil and lemon. Light, zesty, done.", "var": "80 g", "k": 90.0, "c": 9.0, "p": 2.0, "f": 4.5, "fi": 2.8, "price": 149, "img": "m-tabbouleh-salad.jpg"},
+  {"cat": "Small Plates", "code": "ZOCO0035", "name": "Green Salad", "desc": "Crunchy garden greens and veggies with a light olive oil dressing. Clean, fresh and exactly what it says.", "var": "80 g", "k": 50.0, "c": 5.0, "p": 1.2, "f": 2.5, "fi": 1.6, "price": 149, "img": "m-green-salad.jpg"},
+  {"cat": "Drinks", "code": "ZOCO0036", "name": "Lemonade", "desc": "Freshly made lemonade, tangy, sweet and served chilled. When life gives you lemons, order this.", "var": "200 ml", "k": 102.0, "c": 25.0, "p": 0.2, "f": 0.0, "fi": 0.2, "price": 199, "img": "m-lemonade.jpg"},
+  {"cat": "Drinks", "code": "ZOCO0037", "name": "Masala Cola", "desc": "Chilled cola with a spicy masala kick. Fizz with a little attitude.", "var": "200 ml", "k": 86.0, "c": 21.0, "p": 0.2, "f": 0.0, "fi": 0.3, "price": 199, "img": "m-masala-cola.jpg"},
+  {"cat": "Desserts", "code": "ZOCO0039", "name": "Date night mousse", "desc": "Dessert that loves you back. Silky chocolate mousse with whole eggs, unsweetened cocoa, date syrup and a hint of vanilla. Protein-rich. Contains egg and milk.", "var": "130 g", "k": 205.0, "c": 22.0, "p": 12.0, "f": 7.0, "fi": 2.1, "price": 299, "img": "m-date-night-mousse.jpg"},
+  {"cat": "Desserts", "code": "ZOCO0039", "name": "Date night mousse", "desc": "Dessert that loves you back. Silky chocolate mousse with whole eggs, unsweetened cocoa, date syrup and a hint of vanilla. Protein-rich. Contains egg and milk.", "var": "80 g", "k": 135.0, "c": 15.0, "p": 8.0, "f": 4.5, "fi": 2.1, "price": 199, "img": "m-date-night-mousse.jpg"},
+  {"cat": "Sauces", "code": "ZOCO0040", "name": "Classic Toum", "desc": "Garlic, unapologetically. Our small-batch toum, bold, creamy and pungent. Made without mayo.", "var": "35 g", "k": 214.0, "c": 1.5, "p": 0.4, "f": 23.0, "fi": 0.1, "price": 79, "img": "m-classic-toum.jpg"},
+  {"cat": "Sauces", "code": "ZOCO0041", "name": "Salsa Macha (Chilli Oil)", "desc": "Small-batch chilli oil with garlic, peanuts and imported spices. Crunchy, bold and fiery. Contains peanuts.", "var": "35 g", "k": 207.0, "c": 4.5, "p": 3.2, "f": 19.0, "fi": 2.4, "price": 99, "img": "m-salsa-macha-chilli-oil.jpg"},
+  {"cat": "Sauces", "code": "ZOCO0042", "name": "Signature Chipotle", "desc": "Smoky, creamy and a little bit extra. Small-batch Chipotle made with smoked chipotle in adobo and imported spices. No mayo.", "var": "35 g", "k": 101.0, "c": 4.5, "p": 1.9, "f": 8.0, "fi": 1.7, "price": 99, "img": "m-signature-chipotle.jpg"},
+  {"cat": "Sauces", "code": "ZOCO0043", "name": "Pine & Pimento", "desc": "Sweet meets heat. Small-batch pineapple chilli sauce, tangy, fruity and fiery. No mayo.", "var": "35 g", "k": 22.0, "c": 4.5, "p": 0.3, "f": 0.2, "fi": 0.6, "price": 79, "img": "m-pine-pimento.jpg"},
+  {"cat": "Sauces", "code": "ZOCO0044", "name": "Mango Fury", "desc": "Mango with a temper. Small-batch sweet and spicy mango chilli sauce, tangy, fruity and fiery. No mayo.", "var": "35 g", "k": 29.0, "c": 6.0, "p": 0.3, "f": 0.2, "fi": 0.7, "price": 79, "img": "m-mango-fury.jpg"},
+  {"cat": "Sauces", "code": "ZOCO0045", "name": "Avo Lime Crema", "desc": "Small-batch crema of avocado, lime and jalapeño, made with yogurt. Cool, creamy and zesty. No mayo.", "var": "35 g", "k": 71.0, "c": 3.0, "p": 0.7, "f": 6.0, "fi": 0.8, "price": 99, "img": "m-avo-lime-crema.jpg"},
+  {"cat": "Sauces", "code": "ZOCO0046", "name": "Whipped Sour Cream", "desc": "Light as a cloud, tangy as a comeback. Small-batch whipped sour cream made with yogurt. No mayo.", "var": "35 g", "k": 64.0, "c": 3.0, "p": 2.1, "f": 4.8, "fi": 0.0, "price": 79, "img": "m-whipped-sour-cream.jpg"},
+  {"cat": "Sauces", "code": "ZOCO0047", "name": "Cheesy Corn", "desc": "Small-batch creamy sauce of sweet corn and cheese, made with yogurt. Rich, comforting, a hug in a cup. No mayo.", "var": "35 g", "k": 49.0, "c": 4.0, "p": 1.4, "f": 2.8, "fi": 0.7, "price": 79, "img": "m-cheesy-corn.jpg"},
+  {"cat": "Sauces", "code": "ZOCO0048", "name": "Scarlet Spice", "desc": "Red means go. Small-batch fiery red chilli sauce made with yogurt and imported spices. Bold and spicy. No mayo.", "var": "35 g", "k": 51.0, "c": 3.5, "p": 0.8, "f": 3.5, "fi": 0.8, "price": 79, "img": "m-scarlet-spice.jpg"},
+  {"cat": "Sauces", "code": "ZOCO0049", "name": "Basil Bliss", "desc": "Small-batch creamy pesto with basil, walnuts, parmesan and yogurt. Fresh, nutty, blissful. No mayo.", "var": "35 g", "k": 92.0, "c": 3.0, "p": 2.1, "f": 8.0, "fi": 0.1, "price": 99, "img": "m-basil-bliss.jpg"},
+  {"cat": "Dips", "code": "ZOCO0050", "name": "Classic Hummus", "desc": "The OG. Smooth chickpea hummus blended with tahini, lemon and olive oil. Fresh and creamy. No mayo.", "var": "80 g", "k": 159.0, "c": 12.0, "p": 6.0, "f": 9.0, "fi": 4.0, "price": 149, "img": "m-classic-hummus.jpg"},
+  {"cat": "Dips", "code": "ZOCO0051", "name": "Pepper-azzi Hummus", "desc": "Ready for its close-up. Creamy chickpea hummus with smoky roasted red pepper, tahini and olive oil. No mayo.", "var": "80 g", "k": 153.0, "c": 12.0, "p": 5.6, "f": 8.5, "fi": 3.6, "price": 179, "img": "m-pepper-azzi-hummus.jpg"},
+  {"cat": "Dips", "code": "ZOCO0052", "name": "Pesto Hummus", "desc": "Creamy chickpea hummus swirled with fresh herby pesto and olive oil. Two favourites, one tub. No mayo.", "var": "80 g", "k": 181.0, "c": 10.0, "p": 6.0, "f": 12.0, "fi": 3.6, "price": 179, "img": "m-pesto-hummus.jpg"},
+  {"cat": "Dips", "code": "ZOCO0053", "name": "Smoky the Baba", "desc": "Smoky roasted aubergine blended with tahini, lemon and olive oil. Silky, rich and a little bit dramatic. No mayo.", "var": "80 g", "k": 107.0, "c": 5.5, "p": 2.0, "f": 8.0, "fi": 2.8, "price": 179, "img": "m-smoky-the-baba.jpg"},
+  {"cat": "Dips", "code": "ZOCO0054", "name": "Big Dill Energy", "desc": "Cool, creamy yogurt dip with cucumber, garlic and dill. Main-character freshness. No mayo.", "var": "80 g", "k": 73.0, "c": 6.0, "p": 4.0, "f": 3.5, "fi": 0.4, "price": 199, "img": "m-big-dill-energy.jpg"},
+  {"cat": "Dips", "code": "ZOCO0055", "name": "Spicy Roja Salsa", "desc": "Fresh tomato salsa with a smoky, spicy kick. Light, tangy and made for nachos.", "var": "80 g", "k": 38.0, "c": 6.0, "p": 1.0, "f": 0.8, "fi": 1.4, "price": 149, "img": "m-spicy-roja-salsa.jpg"},
+  {"cat": "Dips", "code": "ZOCO0056", "name": "Classic Guacamole", "desc": "Yes, guac is extra. Worth it. Fresh avocado with lime, onion, tomato and coriander. Creamy and wholesome.", "var": "80 g", "k": 132.0, "c": 3.0, "p": 1.6, "f": 11.5, "fi": 5.4, "price": 199, "img": "m-classic-guacamole.jpg"},
+  {"cat": "Dips", "code": "ZOCO0057", "name": "Spicy Guacamole", "desc": "Guac that bites back. Fresh avocado with lime and fiery chilli. Creamy, wholesome and spicy.", "var": "80 g", "k": 132.0, "c": 3.0, "p": 1.6, "f": 11.5, "fi": 5.4, "price": 199, "img": "m-spicy-guacamole.jpg"},
+  {"cat": "Dips", "code": "ZOCO0058", "name": "Classic Guacamole", "desc": "Yes, guac is extra. Worth it. Fresh avocado with lime, onion, tomato and coriander. Creamy and wholesome.", "var": "50 g", "k": 83.0, "c": 1.5, "p": 1.0, "f": 7.3, "fi": 3.4, "price": 149, "img": "m-classic-guacamole.jpg"},
+  {"cat": "Dips", "code": "ZOCO0059", "name": "Spicy Guacamole", "desc": "Guac that bites back. Fresh avocado with lime and fiery chilli. Creamy, wholesome and spicy.", "var": "50 g", "k": 83.0, "c": 1.5, "p": 1.0, "f": 7.3, "fi": 3.4, "price": 149, "img": "m-spicy-guacamole.jpg"},
+  {"cat": "Dips", "code": "ZOCO0060", "name": "Smoked Tropical Salsa", "desc": "A holiday in a tub. Smoky pineapple salsa with a hint of chilli and tricolour bell peppers. Sweet, tangy, refreshing.", "var": "80 g", "k": 51.0, "c": 11.0, "p": 0.6, "f": 0.2, "fi": 1.2, "price": 179, "img": "m-smoked-tropical-salsa.jpg"},
+  {"cat": "Pita Pockets", "code": "ZOCO0061", "name": "Paneer Pita Pocket", "desc": "Pocket-sized paneer joy, times three. Warm pitas stuffed with spiced paneer, fresh veggies and a creamy yogurt sauce. Protein-rich and great for sharing. No mayo.", "var": "Regular (3 pcs)", "k": 465.0, "c": 46.0, "p": 22.5, "f": 20.0, "fi": 6.4, "price": 349, "img": "m-paneer-pita-pocket.jpg"},
+  {"cat": "Pita Pockets", "code": "ZOCO0071", "name": "Paneer Pita Pocket", "desc": "Pocket-sized paneer joy, times two. Warm pitas stuffed with spiced paneer, fresh veggies and a creamy yogurt sauce. Protein-rich and great for sharing. No mayo.", "var": "Mini (2 pcs)", "k": 310.0, "c": 31.0, "p": 15.0, "f": 13.0, "fi": 4.3, "price": 199, "img": "m-paneer-pita-pocket.jpg"},
+  {"cat": "Sauces", "code": "ZOCO0083", "name": "Garlickin' good", "desc": "Finger-lickin', garlickin'. Small-batch garlic yogurt sauce with curd, yogurt and fresh garlic. Cool, creamy and tangy. No mayo.", "var": "35 g", "k": 29.0, "c": 2.0, "p": 1.8, "f": 1.5, "fi": 0.1, "price": 79, "img": "m-garlickin-good.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0062", "name": "Mexican Bowl - Chicken", "desc": "A whole fiesta in one bowl. Spiced baked chicken over Mexican rice with rajma, fajita veggies, pico de gallo, lettuce, sour cream and a sauce of your choice. No mayo.", "var": "Mini (50 g)", "k": 317.0, "c": 36.0, "p": 21.4, "f": 9.0, "fi": 3.8, "price": 279, "img": "m-mexican-bowl-chicken.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0063", "name": "Mexican Bowl - Paneer", "desc": "Spiced paneer over Mexican rice with rajma, fajita veggies, pico de gallo, lettuce, sour cream and a sauce of your choice. Hearty, wholesome, protein-packed. No mayo.", "var": "Mini (50 g)", "k": 331.0, "c": 36.0, "p": 16.4, "f": 12.0, "fi": 3.8, "price": 279, "img": "m-mexican-bowl-paneer.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0064", "name": "Mexican Bowl - Mushroom", "desc": "Meaty without the meat. Spiced mushrooms over Mexican rice with rajma, fajita veggies, pico de gallo, lettuce, sour cream and a sauce of your choice. No mayo.", "var": "Mini (50 g)", "k": 256.0, "c": 31.0, "p": 11.8, "f": 8.0, "fi": 3.7, "price": 279, "img": "m-mexican-bowl-mushroom.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0065", "name": "Pesto Bowl - Chicken", "desc": "Green with envy, in a good way. Pesto-tossed baked chicken over lemon cilantro rice with spiced chickpeas, pesto hummus, fajita veggies, bell peppers and creamy pesto. No mayo.", "var": "Mini (50 g)", "k": 352.0, "c": 31.0, "p": 22.0, "f": 15.0, "fi": 3.7, "price": 279, "img": "m-pesto-bowl-chicken.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0066", "name": "Pesto Bowl - Paneer", "desc": "Pesto-tossed paneer over lemon cilantro rice with spiced chickpeas, pesto hummus, fajita veggies, bell peppers and creamy pesto sauce. Fresh, herby, protein-packed. No mayo.", "var": "Mini (50 g)", "k": 356.0, "c": 31.0, "p": 17.6, "f": 17.0, "fi": 3.6, "price": 279, "img": "m-pesto-bowl-paneer.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0067", "name": "Arabian Bowl - Chicken", "desc": "Your shortcut to the Levant. Spiced baked chicken over Arabian rice with za'atar chickpeas, hummus, pickled veg, tabbouleh and garlic yogurt sauce. No mayo.", "var": "Mini (50 g)", "k": 335.0, "c": 33.0, "p": 22.5, "f": 12.0, "fi": 4.2, "price": 279, "img": "m-arabian-bowl-chicken.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0068", "name": "Arabian Bowl - Falafel", "desc": "Crisp falafel over Arabian rice with za'atar chickpeas, hummus, pickled veg, tabbouleh and garlic yogurt sauce. Plant-powered and full of flavour. No mayo.", "var": "Mini (50 g)", "k": 297.0, "c": 32.0, "p": 11.4, "f": 13.0, "fi": 4.2, "price": 249, "img": "m-arabian-bowl-falafel.jpg"},
+  {"cat": "Protein Bowls", "code": "ZOCO0069", "name": "Arabian Bowl - Paneer", "desc": "Spiced paneer over Arabian rice with za'atar chickpeas, hummus, pickled veg, tabbouleh and garlic yogurt sauce. Fresh, tangy, protein-packed. No mayo.", "var": "Mini (50 g)", "k": 346.0, "c": 30.0, "p": 17.6, "f": 16.0, "fi": 4.2, "price": 279, "img": "m-arabian-bowl-paneer.jpg"},
+  {"cat": "Quick Meals", "code": "ZOCO0078", "name": "Lime Cilantro Rice with Mexican Beans", "desc": "Lunch, sorted. Zesty lime cilantro rice topped with Mexican beans and lettuce, a drizzle of Scarlet Spice and a few nachos for crunch.", "var": "500 ml", "k": 394.0, "c": 65.0, "p": 8.8, "f": 12.0, "fi": 5.4, "price": 299, "img": "m-lime-cilantro-rice-with-mexican-beans.jpg"},
+  {"cat": "Quick Meals", "code": "ZOCO0079", "name": "Mexican Rice with Fajita Veggies", "desc": "Mexican red rice topped with fajita peppers and onions, lettuce, a drizzle of Scarlet Spice and a few nachos for crunch. Quick, hearty, satisfying.", "var": "500 ml", "k": 369.0, "c": 62.0, "p": 6.7, "f": 11.0, "fi": 3.9, "price": 299, "img": "m-mexican-rice-with-fajita-veggies.jpg"},
+  {"cat": "Quick Meals", "code": "ZOCO0080", "name": "Arabian Rice with Za'atar Chickpeas", "desc": "Arabian rice topped with za'atar chickpeas, a spoon of classic hummus, lettuce and pickled veg, finished with garlic yogurt sauce. Fast food, done right.", "var": "500 ml", "k": 350.0, "c": 60.0, "p": 10.3, "f": 7.0, "fi": 5.2, "price": 299, "img": "m-arabian-rice-with-za-atar-chickpeas.jpg"},
+  {"cat": "Quick Meals", "code": "ZOCO0081", "name": "Quinoa with Fajita Veggies", "desc": "The light-but-filling one. Fluffy quinoa with fajita peppers and onions, lettuce, a drizzle of Scarlet Spice and a few nachos for crunch.", "var": "500 ml", "k": 334.0, "c": 49.0, "p": 9.0, "f": 11.0, "fi": 7.1, "price": 299, "img": "m-quinoa-with-fajita-veggies.jpg"},
+  {"cat": "Quick Meals", "code": "ZOCO0082", "name": "Charred Corn and Mexican Bean Salad", "desc": "Charred corn and Mexican beans tossed with fresh pico de gallo, topped with lettuce, sour cream, Scarlet Spice and a few nachos. A salad that actually fills you up.", "var": "500 ml", "k": 262.0, "c": 37.0, "p": 8.7, "f": 10.0, "fi": 7.3, "price": 299, "img": "m-charred-corn-and-mexican-bean-salad.jpg"},
+  {"cat": "Desserts", "code": "ZOCO0084", "name": "Chia Crunch Pudding", "desc": "Layers worth digging for. Chia in coconut cream over banana and apple, with in-house granola, toasted coconut and almonds.", "var": "180 ml", "k": 430.0, "c": 48.0, "p": 8.0, "f": 23.0, "fi": 10.0, "price": 299, "img": "m-chia-crunch-pudding.jpg"}
 ];
+const EXTRA_M = {"Replace - Lemon cilantro rice|150 g": {"p": 3.8, "c": 42.0, "f": 4.2, "fi": 0.8}, "Replace - Mexican rice|150 g": {"p": 4.0, "c": 42.0, "f": 4.5, "fi": 1.2}, "Replace - Quinoa|150 g": {"p": 6.8, "c": 32.0, "f": 4.5, "fi": 4.2}, "Add on - Lemonade|100 ml": {"p": 0.0, "c": 6.5, "f": 0.0, "fi": 0.1}, "Add on - Masala Cola|100 ml": {"p": 0.0, "c": 10.0, "f": 0.0, "fi": 0.0}, "Add on - Salted Fries|45 g": {"p": 1.5, "c": 18.0, "f": 6.8, "fi": 1.7}, "Add on - Piri Piri Fries|45 g": {"p": 1.5, "c": 18.0, "f": 6.8, "fi": 1.7}, "Add on - Salted Fries + Lemonade|Mini": {"p": 1.5, "c": 25.0, "f": 6.8, "fi": 1.8}, "Add on - Piri Piri Fries + Lemonade|Mini": {"p": 1.5, "c": 25.0, "f": 6.8, "fi": 1.8}, "Add on - Salted Fries + Masala Cola|Mini": {"p": 1.5, "c": 29.0, "f": 6.8, "fi": 1.7}, "Add on - Piri Piri Fries + Masala Cola|Mini": {"p": 1.5, "c": 29.0, "f": 6.8, "fi": 1.7}, "Extra Chicken|30 g": {"p": 8.1, "c": 0.5, "f": 2.1, "fi": 0.1}, "Extra Paneer|30 g": {"p": 5.5, "c": 1.1, "f": 6.9, "fi": 0.1}, "Extra Mushroom|30 g": {"p": 1.5, "c": 1.5, "f": 1.8, "fi": 0.6}, "Extra Mexican Rice|50 g": {"p": 1.4, "c": 14.0, "f": 1.5, "fi": 0.4}, "Extra Lime Cilantro Rice|50 g": {"p": 1.2, "c": 14.0, "f": 1.4, "fi": 0.2}, "Extra Quinoa|50 g": {"p": 2.2, "c": 11.0, "f": 1.5, "fi": 1.4}, "Extra Mexican Beans|30 g": {"p": 2.6, "c": 6.6, "f": 0.6, "fi": 1.9}, "Extra Za'atar Chickpeas|30 g": {"p": 2.5, "c": 7.5, "f": 1.4, "fi": 2.1}};
 
 const byKey = {};
 ROWS.forEach(r=>{ byKey[r.name+'|'+r.var] = r; });
@@ -381,191 +364,144 @@ function R(name, v){
   if(!r) throw new Error('Menu row missing: '+name+' | '+v);
   return r;
 }
-const mac = r => ({p:r.p, c:r.c, f:r.f, fi:r.fi});
-const kcalOf = m => Math.round(4*m.p + 4*m.c + 9*m.f);
+const mac = r => ({k:r.k, p:r.p, c:r.c, f:r.f, fi:r.fi});
+const kcalOf = m => Math.round(m.k);
 const fmt = v => String(Math.round(v*10)/10);
 const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-function o(name, v, label, extra){
-  const r = R(name, v);
-  return Object.assign({n: label || `${name} (${v})`, p: r.price, m: mac(r)}, extra||{});
+
+/* ---- add-on options ---- */
+const scale = (m, x) => m && ({k:m.k*x, p:m.p*x, c:m.c*x, f:m.f*x, fi:m.fi*x});
+const addM = (...ms) => ms.reduce((a,b)=>({k:a.k+b.k, p:a.p+b.p, c:a.c+b.c, f:a.f+b.f, fi:a.fi+b.fi}));
+const dishM = (name, v) => mac(R(name, v));
+function extraM(key){
+  const r = EXTRA_M[key];
+  if(!r) throw new Error('Add-on nutrition missing: '+key);
+  return Object.assign({k: Math.round(4*r.p + 4*r.c + 9*r.f)}, r);
+}
+const O = (n, p, m) => ({n, p, m: m||null});
+
+const SIGNATURE = [['Salsa Macha (Chilli Oil)',99],['Signature Chipotle',99],['Pine & Pimento',79],['Mango Fury',79],['Avo Lime Crema',99],['Cheesy Corn',79],['Scarlet Spice',79],['Basil Bliss',99]];
+const SAUCE_FREE = SIGNATURE.map(([n])=>O(n, 0, dishM(n,'35 g')));
+const SAUCE_FREE_ARABIC = ["Garlickin' good",'Classic Toum'].map(n=>O(n, 0, dishM(n,'35 g')));
+const X_SAUCE_SIGNATURE = SIGNATURE.map(([n,p])=>O(`Extra ${n} (35 g)`, p, dishM(n,'35 g')));
+const smallDip = n => scale(dishM(n,'80 g'), 30/80);
+const hummusSet = (prices) => ['Classic Hummus','Pepper-azzi Hummus','Pesto Hummus','Big Dill Energy','Smoky the Baba'].map((n,i)=>O(`${n} (30 g)`, prices[i], smallDip(n)));
+const sauce35 = (n,p) => O(`Extra ${n} (35 g)`, p, dishM(n,'35 g'));
+const X_SAUCE_WRAP = [sauce35('Salsa Macha (Chilli Oil)',99), sauce35("Garlickin' good",79), sauce35('Classic Toum',79), ...hummusSet([49,59,79,59,59])];
+const X_SAUCE_ARABIAN = [sauce35('Salsa Macha (Chilli Oil)',99), sauce35("Garlickin' good",79), sauce35('Classic Toum',79), ...hummusSet([79,99,99,99,99])];
+
+const X_CHICKEN = O('Extra Chicken (30 g)',69,extraM('Extra Chicken|30 g'));
+const X_PANEER = O('Extra Paneer (30 g)',69,extraM('Extra Paneer|30 g'));
+const X_MUSHROOM = O('Extra Mushroom (30 g)',59,extraM('Extra Mushroom|30 g'));
+const X_FALAFEL = O('Extra Falafel (30 g)',59,null);
+const X_MEX_RICE = O('Extra Mexican Rice (50 g)',49,extraM('Extra Mexican Rice|50 g'));
+const X_LIME_RICE = O('Extra Lime Cilantro Rice (50 g)',49,extraM('Extra Lime Cilantro Rice|50 g'));
+const X_QUINOA = O('Extra Quinoa (50 g)',59,extraM('Extra Quinoa|50 g'));
+const X_BEANS = O('Extra Mexican Beans (30 g)',49,extraM('Extra Mexican Beans|30 g'));
+const X_CHICKPEAS = O('Extra Chickpeas (30 g)',49,extraM("Extra Za'atar Chickpeas|30 g"));
+const GUAC = [['Classic Guacamole','50 g',149],['Spicy Guacamole','50 g',149],['Classic Guacamole','80 g',199],['Spicy Guacamole','80 g',199]].map(([n,v,p])=>O(`${n} (${v})`, p, dishM(n,v)));
+
+const M_LEMONADE = dishM('Lemonade','200 ml'), M_COLA = dishM('Masala Cola','200 ml');
+const M_SALTED = extraM('Add on - Salted Fries|45 g'), M_PIRI = extraM('Add on - Piri Piri Fries|45 g');
+const MEAL = [
+  O('Green Salad (80 g)',99,dishM('Green Salad','80 g')), O('Tabbouleh Salad (80 g)',99,dishM('Tabbouleh Salad','80 g')),
+  O('Salted Fries (45 g)',59,M_SALTED), O('Piri Piri Fries (45 g)',59,M_PIRI),
+  O('Lemonade (200 ml)',49,M_LEMONADE), O('Masala Cola (200 ml)',49,M_COLA),
+  O('Salted Fries + Lemonade',99,addM(M_SALTED,M_LEMONADE)), O('Piri Piri Fries + Lemonade',99,addM(M_PIRI,M_LEMONADE)),
+  O('Salted Fries + Masala Cola',99,addM(M_SALTED,M_COLA)), O('Piri Piri Fries + Masala Cola',99,addM(M_PIRI,M_COLA)),
+];
+const DESSERT = [O('Date night mousse (80 g)',129,dishM('Date night mousse','80 g'))];
+const WRAP_ADDONS = [O('Fries inside the shawarma',29), O('Pickled veggies',29)];
+const mPita = dishM('Pita','15 pcs'), mNacho = dishM('Classic Nachos','24 pcs');
+const PITA_ADD = [O('15 pita pieces',149,mPita), O('20 pita pieces',199,scale(mPita,20/15))];
+const NACHO_ADD = [O('24 nachos',149,mNacho), O('32 nachos',199,scale(mNacho,32/24)), O('Cheesy Corn Drizzle',39)];
+const MEXICAN_DIPS = [O('Spicy Roja Salsa (80 g)',149,dishM('Spicy Roja Salsa','80 g')), O('Smoked Tropical Salsa (80 g)',179,dishM('Smoked Tropical Salsa','80 g'))];
+const MEZZE_DIPS = [['Classic Hummus',149],['Pepper-azzi Hummus',179],['Pesto Hummus',179],['Smoky the Baba',179],['Big Dill Energy',199]].map(([n,p])=>O(`${n} (80 g)`, p, dishM(n,'80 g')));
+
+/* rice: each bowl has its own rice; swapping changes the nutrition by the difference */
+const M_MEX = extraM('Replace - Mexican rice|150 g'), M_LIME = extraM('Replace - Lemon cilantro rice|150 g'), M_QUINOA = extraM('Replace - Quinoa|150 g');
+function riceGroup(base){
+  const names = base==='Arabian rice' ? ['Arabian rice','Lime cilantro rice','Quinoa'] : ['Mexican rice','Lime cilantro rice','Quinoa'];
+  const m = {'Mexican rice':M_MEX, 'Lime cilantro rice':M_LIME, 'Quinoa':M_QUINOA, 'Arabian rice':null};
+  return group('Rice','🍚','rice', names.map(n=>O(n, n==='Quinoa'?79:0, m[n])), {single:true, required:true, base, baseM:m[base], defaults:[base]});
 }
 
-/* ---- add-on options (names, prices and nutrition all come from the sheet rows) ---- */
-const TOUM = o('Toum','50 ml');
-const GPCO = o('Garlic Peanut Chilli Oil','50 ml');
-const SAUCES_ARABIC = [TOUM, GPCO];
-/* Garlic yogurt sauce is the house sauce on rolls, pockets and Arabian bowls. It is not a sheet row yet, so its nutrition is an estimate and it is priced like the other small-batch sauces. */
-const GARLIC_YOGURT = {n:'Garlic Yogurt Sauce', p:79, m:{p:4.2, c:2.7, f:7, fi:0.2}}; // ESTIMATE per 50 ml: ~40 g Greek yogurt, ~5 g olive oil, garlic and herbs. Replace with lab or recipe numbers.
-const SAUCES_ARABIC_FREE = [GARLIC_YOGURT, ...SAUCES_ARABIC];
-const SAUCES_SIGNATURE = [
-  o('Chipotle','50 ml'), o('Pineapple Chilli','50 ml'), o('Mango Chilli','50 ml'),
-  o('Avo Crema - Lime Jalapeño','50 ml'), o('Whipped Sour Cream','50 ml'), o('Cheesy Corn','50 ml'),
-  GPCO, o('Red Fiery','50 ml'),
-];
-const ALL_SAUCES = [TOUM, ...SAUCES_SIGNATURE];
-const DIPS_ARABIC = [
-  o('Hummus','80 g'), o('Hummus - Roasted Red Pepper','80 g'), o('Hummus - Pesto','80 g'),
-  o('Baba Ghanoush','80 g'), o('Tzatziki','80 g'),
-];
-const DIPS_SIGNATURE = [
-  o('Smoky Tomato Salsa','80 g'), o('Classic Guacamole','80 g'), o('Spicy Guacamole','80 g'), o('Pineapple Salsa','80 g'),
-];
-const ALL_DIPS = [...DIPS_ARABIC, ...DIPS_SIGNATURE];
-/* Bowls: guacamole is an add-on at the 50 g price, and cheddar is a flat Rs 29 extra (no nutrition data in the sheet yet). */
-const GUAC_50 = [o('Classic Guacamole','50 g'), o('Spicy Guacamole','50 g')];
-const DIPS_BOWL_SIGNATURE = [o('Smoky Tomato Salsa','80 g'), ...GUAC_50, o('Pineapple Salsa','80 g')];
-const DIPS_BOWL_ARABIAN = [...DIPS_ARABIC, ...GUAC_50];
-const DIPS_BOWL_PESTO = [...DIPS_ARABIC, o('Smoky Tomato Salsa','80 g'), ...GUAC_50, o('Pineapple Salsa','80 g')];
-const GARLIC_YOGURT_NAME = GARLIC_YOGURT.n, TOUM_NAME = TOUM.n, CHIPOTLE_NAME = 'Chipotle (50 ml)', PESTO_DIP_NAME = 'Hummus - Pesto (80 g)';
-const CHEDDAR = {n:'Cheddar Cheese', p:29, m:null};
-
-const FRIES = [
-  o('Add on - Salted Fries','45 g','Salted Fries (45 g)'),
-  o('Add on - Piri Piri Fries','45 g','Piri Piri Fries (45 g)'),
-];
-const DRINKS = [
-  o('Add on - Lemonade','100 ml','Lemonade (100 ml)'),
-  o('Add on - Masala Cola','100 ml','Masala Cola (100 ml)'),
-];
-function combo(rowName, label, parts){
-  const r = R(rowName, 'Mini');
-  const save = parts.reduce((s,x)=>s+x.p,0) - r.price;
-  return {n: save>0 ? `${label}, Save ₹${save}` : label, p: r.price, m: mac(r)};
-}
-const COMBOS = [
-  combo('Add on - Salted Fries + Lemonade','Salted Fries + Lemonade',[FRIES[0],DRINKS[0]]),
-  combo('Add on - Piri Piri Fries + Lemonade','Piri Piri Fries + Lemonade',[FRIES[1],DRINKS[0]]),
-  combo('Add on - Salted Fries + Masala Cola','Salted Fries + Masala Cola',[FRIES[0],DRINKS[1]]),
-  combo('Add on - Piri Piri Fries + Masala Cola','Piri Piri Fries + Masala Cola',[FRIES[1],DRINKS[1]]),
-];
-const DESSERTS = [
-  o('Saffron Bread with Mascarpone Filling','2 pcs','Saffron Bread with Mascarpone'),
-  o('Protein Chocolate Mousse','130g','Protein Chocolate Mousse'),
-];
-
-const X_CHICKEN = o('Extra Chicken','30 g');
-const X_PANEER = o('Extra Paneer','30 g');
-const X_MUSHROOM = o('Extra Mushroom','30 g');
-const X_MEX_RICE = o('Extra Mexican Rice','50 g');
-const X_LIME_RICE = o('Extra Lime Cilantro Rice','50 g');
-const X_QUINOA = o('Extra Quinoa','50 g');
-const X_BEANS = o('Extra Mexican Beans','30 g');
-const X_CHICKPEAS = o(Object.keys(byKey).map(k=>k.split('|')[0]).find(n=>/^Extra Za.atar Chickpeas$/.test(n)),'30 g');
-
-/* Rice swaps: "base" is the rice each bowl comes with, used to work out the nutrition change. */
-const RICE_LEMON = o('Replace - Lemon cilantro rice','150 g','Lemon Cilantro Rice (150 g)');
-const RICE_MEXICAN = o('Replace - Mexican rice','150 g','Mexican Rice (150 g)');
-const RICE_QUINOA = o('Replace - Quinoa','150 g','Quinoa (150 g)');
-const SWAP_MEXICAN = {base:{label:'Mexican rice', m:RICE_MEXICAN.m}, options:[RICE_LEMON, RICE_QUINOA]};
-const SWAP_PESTO = {base:{label:'lemon cilantro rice', m:RICE_LEMON.m}, options:[RICE_MEXICAN, RICE_QUINOA]};
-const SWAP_ARABIAN = {base:null, options:[RICE_LEMON, RICE_MEXICAN, RICE_QUINOA]};
-
-/* "Customize (free)" removals, matched to the ingredients in each bowl's description. */
-const REMOVE_MEXICAN = ["No Rice","No Rajma","No Corn","No Fajita Veggies","No Pico de Gallo","No Lettuce","No Sour Cream"];
-const REMOVE_PESTO = ["No Rice","No Chickpeas","No Corn","No Pesto Hummus","No Fajita Veggies","No Bell Peppers","No Pesto Sauce"];
-const REMOVE_ARABIAN = ["No Rice","No Chickpeas","No Hummus","No Pickled Veg","No Tabbouleh","No Garlic Yogurt Sauce"];
-
-const BOWL_PROTEIN = {
-  'Mexican Bowl - Chicken':[X_PANEER,X_MUSHROOM,X_CHICKEN],
-  'Mexican Bowl - Paneer':[X_PANEER,X_MUSHROOM],
-  'Mexican Bowl - Mushroom':[X_PANEER,X_MUSHROOM],
-  'Pesto Bowl - Chicken':[X_PANEER,X_CHICKEN],
-  'Pesto Bowl - Paneer':[X_PANEER],
-  'Arabian Bowl - Chicken':[X_PANEER,X_CHICKEN],
-  'Arabian Bowl - Falafel':[X_PANEER],
-  'Arabian Bowl - Paneer':[X_PANEER],
-};
+const REMOVE_MEXICAN = ['No rice','No pico de gallo','No sour cream','No Mexican beans','No lettuce','No charred corn','No fajita veggies'];
+const REMOVE_PESTO = ['No rice','No pico de gallo','No pesto hummus','No chickpeas','No lettuce','No charred corn','No bell peppers'];
+const REMOVE_ARABIAN = ['No rice','No tabbouleh salad','No hummus','No chickpeas','No lettuce','No pickled onions','No pickled veggies'];
 
 function group(label, icon, key, options, extra){
   return Object.assign({label, icon, key, type:'checkbox', options}, extra||{});
 }
-function buildGroups(c){
-  const g = [];
-  if(c.protein && c.protein.length) g.push(group('Extra Protein','🍗','protein',c.protein));
-  if(c.swap) g.push(group('Swap Your Rice','🍚','rice',c.swap.options,{single:true, base:c.swap.base, sub:'Pick one, or keep the rice it comes with'}));
-  if(c.extras && c.extras.length) g.push(group('Extras','➕','extras',c.extras));
-  if(c.sauces) g.push(group('Sauces','🌶️','sauces',c.sauces, c.freeSauce?{freeCount:c.freeSauce, noun:'sauce', defaults:c.defaultSauce||[]}:{}));
-  if(c.dips) g.push(group('Dips','🥣','dips',c.dips, c.freeDip?{freeCount:c.freeDip, noun:'dip', defaults:c.defaultDip||[]}:{}));
-  if(c.meal){
-    g.push(group('Make it a Meal (bundle & save)','🍽️','combo',COMBOS));
-    g.push(group('Add Fries','🍟','fries',FRIES));
-  }
-  if(c.drink) g.push(group('Add a Drink','🥤','drink',DRINKS));
-  if(c.dessert) g.push(group('Add Dessert','🍰','dessert',DESSERTS));
-  return g;
-}
-const FULL = {meal:true, drink:true, dessert:true};
+const freeSauce = (options, def) => group('Sauce it up','🌶️','sauce', options, {single:true, required:true, defaults:[def], sub:'One sauce comes with it. Pick yours.'});
+const xSauce = options => group('Extra sauce','➕','xsauce', options);
+const meal = () => group('Make it a meal','🍽️','meal', MEAL);
+const dessert = () => group('Add dessert','🍰','dessert', DESSERT, {single:true});
+
 function configFor(name){
-  // Rolls and pockets come with a free garlic yogurt sauce, added by default; customers can swap it for free.
-  const arabicWrap = Object.assign({sauces:SAUCES_ARABIC_FREE, dips:DIPS_ARABIC, freeSauce:1, defaultSauce:[GARLIC_YOGURT_NAME]}, FULL);
-  // Tacos and quesadillas come with one free dip, any dip the customer likes.
-  const signatureHandheld = Object.assign({sauces:SAUCES_SIGNATURE, dips:ALL_DIPS, freeDip:1}, FULL);
-  switch(name){
-    case 'Chicken Shawarma Roll': return Object.assign({protein:[X_CHICKEN]}, arabicWrap);
-    case 'Paneer Shawarma Roll': return Object.assign({protein:[X_PANEER]}, arabicWrap);
-    case 'Falafel Roll': return arabicWrap;
-    case 'Pita Pocket - Chicken': return Object.assign({protein:[X_CHICKEN]}, arabicWrap);
-    case 'Pita Pocket - Falafel': return arabicWrap;
-    case 'Chicken Taco': case 'Paneer Taco':
-    case 'Chicken Quesadilla + Chipotle Sauce': case 'Paneer Quesadilla + Chipotle Sauce': case 'Mushroom Quesadilla + Chipotle Sauce':
-      return signatureHandheld;
-    case 'Falafel Bites + Toum': return {sauces:SAUCES_ARABIC, dips:DIPS_ARABIC, drink:true};
-    case 'Chicken Skewers + Toum': return {dips:DIPS_ARABIC, drink:true};
-    case 'Salted Fries': case 'Piri Piri Fries': case 'Potato Garlic Shots':
-      return {sauces:SAUCES_SIGNATURE, dips:DIPS_SIGNATURE, drink:true};
-    case 'Pita': case 'Nachos (Regular)': return {dips:ALL_DIPS, drink:true};
-    case 'Tabbouleh Salad': return {drink:true};
-    case 'Green Salad': return {sauces:ALL_SAUCES, freeSauce:1, drink:true};
+  const chicken = /chicken/i.test(name);
+  if(name==='Chicken Skewers + Toum' || name==='Falafel Bites + Toum') return null;
+  if(/Shawarma Roll|Pita Pocket/.test(name)){
+    const g = [freeSauce(SAUCE_FREE_ARABIC, "Garlickin' good"), xSauce(X_SAUCE_WRAP),
+      group('Extra protein','🍗','protein', chicken?[X_CHICKEN,X_PANEER]:[X_PANEER])];
+    if(/Shawarma Roll/.test(name)) g.push(group('Shawarma add-ons','🌯','wrapadd', WRAP_ADDONS, {single:true, sub:'Pick up to one'}));
+    g.push(meal(), dessert());
+    return {groups:g};
   }
-  if(name.startsWith('Mexican Bowl')) return {remove:REMOVE_MEXICAN, protein:BOWL_PROTEIN[name], swap:SWAP_MEXICAN, extras:[X_MEX_RICE,X_LIME_RICE,X_QUINOA,X_BEANS,CHEDDAR], sauces:SAUCES_SIGNATURE, dips:DIPS_BOWL_SIGNATURE, freeSauce:1, defaultSauce:[CHIPOTLE_NAME], ...FULL};
-  if(name.startsWith('Pesto Bowl')) return {remove:REMOVE_PESTO, protein:BOWL_PROTEIN[name], swap:SWAP_PESTO, extras:[X_MEX_RICE,X_LIME_RICE,X_QUINOA,X_CHICKPEAS,CHEDDAR], sauces:SAUCES_SIGNATURE, dips:DIPS_BOWL_PESTO, freeDip:1, defaultDip:[PESTO_DIP_NAME], ...FULL};
-  if(name.startsWith('Arabian Bowl')) return {remove:REMOVE_ARABIAN, protein:BOWL_PROTEIN[name], swap:SWAP_ARABIAN, extras:[X_MEX_RICE,X_LIME_RICE,X_QUINOA,X_CHICKPEAS,CHEDDAR], sauces:SAUCES_ARABIC_FREE, dips:DIPS_BOWL_ARABIAN, freeSauce:1, defaultSauce:[GARLIC_YOGURT_NAME], ...FULL};
+  if(/Taco|Quesadilla/.test(name)) return {groups:[freeSauce(SAUCE_FREE,'Signature Chipotle'), xSauce(X_SAUCE_SIGNATURE),
+    group('Extra protein','🍗','protein', chicken?[X_CHICKEN,X_PANEER]:[X_PANEER]), meal(), dessert()]};
+  const bowlProtein = chicken?[X_CHICKEN,X_PANEER]:[X_PANEER];
+  if(name.startsWith('Mexican Bowl')) return {remove:REMOVE_MEXICAN, groups:[freeSauce(SAUCE_FREE,'Signature Chipotle'), riceGroup('Mexican rice'), xSauce(X_SAUCE_SIGNATURE),
+    group('Extra fun','➕','extras', [...GUAC, ...bowlProtein, X_MUSHROOM, X_MEX_RICE, X_LIME_RICE, X_QUINOA, X_BEANS]), meal(), dessert()]};
+  if(name.startsWith('Pesto Bowl')) return {remove:REMOVE_PESTO, groups:[freeSauce(SAUCE_FREE,'Basil Bliss'), riceGroup('Lime cilantro rice'), xSauce(X_SAUCE_SIGNATURE),
+    group('Extra fun','➕','extras', [...GUAC, ...bowlProtein, X_MUSHROOM, X_MEX_RICE, X_LIME_RICE, X_QUINOA, X_CHICKPEAS]), meal(), dessert()]};
+  if(name.startsWith('Arabian Bowl')) return {remove:REMOVE_ARABIAN, groups:[freeSauce(SAUCE_FREE_ARABIC,"Garlickin' good"), riceGroup('Arabian rice'), xSauce(X_SAUCE_ARABIAN),
+    group('Extra','➕','extras', [...bowlProtein, ...(/Falafel/.test(name)?[X_FALAFEL]:[]), X_MEX_RICE, X_LIME_RICE, X_QUINOA, X_CHICKPEAS]), meal(), dessert()]};
+  if(name==='Pita') return {groups:[group('Mezze dips','🥣','dips', MEZZE_DIPS, {min:1, sub:'Pick at least one'})]};
+  if(name==='Classic Nachos') return {groups:[group('Mexican dips','🥣','dips', MEXICAN_DIPS, {min:1, max:2, sub:'Pick one or two'})]};
+  if(/Hummus|Smoky the Baba|Big Dill/.test(name)) return {groups:[group('Add pita bread','🫓','bread', PITA_ADD, {single:true})]};
+  if(/Salsa|Guacamole/.test(name)) return {groups:[group('Add nachos','🌮','bread', NACHO_ADD, {single:true})]};
   return null;
 }
 
-/* Allergens are read from the ingredients named in the sheet's descriptions. */
+/* Allergens are read from the ingredients named in each description. */
 function allergensFor(name, desc){
-  // Pita and nachos mention dips only as serving ideas (sold separately), so judge those by the name alone.
   const t = (/dips ordered separately/i.test(desc) ? name : name+' '+desc).toLowerCase();
   const a = [];
-  if(/\b(roll|pocket|taco|quesadilla|pita|wrap)\b|tabbouleh|broken wheat/.test(t)) a.push('Gluten');
-  if(/hung[- ]curd|sour cream|cheese|paneer|mascarpone|whipped cream|milk|yogurt|pesto/.test(t)) a.push('Dairy');
-  if(/\begg/.test(t)) a.push('Eggs');
-  if(/hummus|tahini|baba ghanoush|falafel/.test(t)) a.push('Sesame');
+  if(/\b(roll|pocket|taco|quesadilla|pita|wrap)\b|tabbouleh|broken wheat|granola/.test(t)) a.push('Gluten');
+  if(/yogurt|curd|sour cream|cheese|cheesy|paneer|parmesan|milk|pesto|big dill/.test(t)) a.push('Dairy');
+  if(/\beggs?\b/.test(t)) a.push('Eggs');
+  if(/hummus|tahini|baba|falafel|za'atar/.test(t)) a.push('Sesame');
   if(/peanut/.test(t)) a.push('Peanuts');
-  if(/pesto/.test(t)) a.push('Nuts');
+  if(/pesto|walnut|almond/.test(t)) a.push('Nuts');
+  if(/coconut/.test(t)) a.push('Coconut');
   return a;
 }
-const cleanDesc = d => d.replace(/^Mini portion\s*:\s*/,'');
 
 function buildItem(name, vs){
   const first = vs[0];
   const item = {
     id: slugify(name), name,
-    veg: !/chicken/i.test(name),
+    veg: !/chicken/i.test(name) && !/mousse/i.test(name),
     allergens: allergensFor(name, vs.map(v=>v.desc).join(' ')),
     remove: [], groups: [],
   };
   if(vs.length>1){
     item.sizes = {};
-    vs.forEach(v=>{ item.sizes[v.var] = {price:v.price, macros:mac(v), desc:cleanDesc(v.desc), img:v.img}; });
-    item.desc = item.sizes[first.var].desc;
-    item.img = first.img;
+    vs.forEach(v=>{ item.sizes[v.var] = {price:v.price, macros:mac(v), desc:v.desc, img:v.img}; });
+    item.desc = first.desc; item.img = first.img;
   } else {
-    item.price = first.price;
-    item.macros = mac(first);
-    item.desc = cleanDesc(first.desc);
-    item.img = first.img;
+    item.price = first.price; item.macros = mac(first); item.desc = first.desc; item.img = first.img;
     if(first.var!=='Regular') item.vtag = first.var;
   }
   const c = configFor(name);
-  if(c){ item.remove = c.remove||[]; item.groups = buildGroups(c); }
-  // Garlic yogurt sauce (garlic, Greek yogurt, fresh herbs, olive oil) is included by default, so these dishes contain dairy.
-  if(c && (c.defaultSauce||[]).includes(GARLIC_YOGURT_NAME) && !item.allergens.includes('Dairy')) item.allergens.push('Dairy');
+  if(c){ item.remove = c.remove||[]; item.groups = c.groups||[]; }
+  // Garlickin' good comes with rolls, pockets and Arabian bowls by default, so these contain dairy.
+  if(item.groups.some(g=>(g.defaults||[]).includes("Garlickin' good")) && !item.allergens.includes('Dairy')) item.allergens.push('Dairy');
   return item;
 }
 
-const CAT_ORDER = ['Shawarma Rolls','Pita Pockets','Tacos','Protein Bowls','Quesadillas','Small Plates','Drinks','Desserts','Sauces','Dips'];
+const CAT_ORDER = ['Shawarma Rolls','Pita Pockets','Tacos','Protein Bowls','Quesadillas','Quick Meals','Small Plates','Drinks','Desserts','Sauces','Dips'];
 const MENU = CAT_ORDER.map(category=>{
   const names = [], by = {};
   ROWS.filter(r=>r.cat===category).forEach(r=>{
@@ -577,7 +513,7 @@ const MENU = CAT_ORDER.map(category=>{
 
 // Maps each browse category to the bucket used in order data / analysis.
 const CATEGORY_BUCKET = {
-  "Shawarma Rolls":"Mains", "Pita Pockets":"Mains", "Tacos":"Mains", "Protein Bowls":"Mains", "Quesadillas":"Mains",
+  "Shawarma Rolls":"Mains", "Pita Pockets":"Mains", "Tacos":"Mains", "Protein Bowls":"Mains", "Quesadillas":"Mains", "Quick Meals":"Mains",
   "Small Plates":"Sides", "Desserts":"Sides",
   "Drinks":"Beverages", "Sauces":"Sauces", "Dips":"Dips",
 };
@@ -643,9 +579,9 @@ const addItemBtn = document.getElementById('addItemBtn');
 /* ---- Nutrition calculator ----
    Totals the dish (at the chosen size) plus every add-on picked. A rice swap counts as the difference
    from the bowl's own rice, and only where the sheet gives us that rice (Regular Mexican and Pesto bowls). */
-const sumM = (a,b)=>({p:a.p+b.p, c:a.c+b.c, f:a.f+b.f, fi:a.fi+b.fi});
-const subM = (a,b)=>({p:a.p-b.p, c:a.c-b.c, f:a.f-b.f, fi:a.fi-b.fi});
-const ZERO_M = {p:0,c:0,f:0,fi:0};
+const sumM = (a,b)=>({k:a.k+b.k, p:a.p+b.p, c:a.c+b.c, f:a.f+b.f, fi:a.fi+b.fi});
+const subM = (a,b)=>({k:a.k-b.k, p:a.p-b.p, c:a.c-b.c, f:a.f-b.f, fi:a.fi-b.fi});
+const ZERO_M = {k:0,p:0,c:0,f:0,fi:0};
 const itemMacros = (item,size)=> item.sizes ? item.sizes[size].macros : item.macros;
 const itemImg = (item,size)=> item.sizes ? (item.sizes[size].img || item.img) : item.img;
 const itemDesc = (item,size)=> item.sizes ? item.sizes[size].desc : item.desc;
@@ -660,7 +596,8 @@ function calcNutrition(item, size, sel, removed){
     grp.options.forEach(opt=>{
       if(!set.has(opt.n)) return;
       if(grp.key==='rice'){
-        if(grp.base && size==='Regular') parts.push({label:`${opt.n}, instead of ${grp.base.label}`, m: subM(opt.m, grp.base.m)});
+        if(opt.n===grp.base) return;
+        if(grp.baseM) parts.push({label:`${opt.n}, instead of ${grp.base}`, m: subM(opt.m, grp.baseM)});
         else swapSkipped = true;
       } else if(!opt.m){
         noData.push(opt.n);
@@ -685,14 +622,14 @@ function renderNutrition(){
   const notes = [];
   if(n.hasRemovals) notes.push('Ingredients you remove are not subtracted from these numbers.');
   if(n.noData.length) notes.push(`Not counted (no nutrition data yet): ${n.noData.join(', ')}.`);
-  if(n.swapSkipped) notes.push('The rice swap is not reflected for this size, since the rice portion differs.');
-  notes.push('Approximate values per serving. Calories are calculated from the macros.');
+  if(n.swapSkipped) notes.push('The rice swap is not reflected in these numbers.');
+  notes.push('Approximate values per serving. ');
   el.innerHTML = `
     <div class="callout-label">🔥 Nutrition calculator${currentItem.sizes?` (${currentSize})`:''}</div>
     <div class="nut-kcal num">${kcal}<small>kcal${currentQty>1?' per serving':''}</small></div>
     <div class="macro-row">${macroLine(t)}</div>
-    ${currentQty>1?`<div class="nut-multi"><b>Total for ${currentQty}</b><div class="macro-row"><span>${Math.max(0,kcalOf({p:t.p*currentQty,c:t.c*currentQty,f:t.f*currentQty}))} kcal</span>${macroLine({p:t.p*currentQty,c:t.c*currentQty,f:t.f*currentQty,fi:t.fi*currentQty})}</div></div>`:''}
-    ${n.parts.length>1?`<details${wasOpen?' open':''}><summary>See what's counted</summary><ul class="nut-lines">${n.parts.map(x=>`<li><span>${x.label}</span><span class="num">${x.m.p||x.m.c||x.m.f?(kcalOf(x.m)>=0?'+':'')+kcalOf(x.m):'0'} kcal</span></li>`).join('')}</ul></details>`:''}
+    ${currentQty>1?`<div class="nut-multi"><b>Total for ${currentQty}</b><div class="macro-row"><span>${Math.max(0,kcalOf({k:t.k*currentQty}))} kcal</span>${macroLine({p:t.p*currentQty,c:t.c*currentQty,f:t.f*currentQty,fi:t.fi*currentQty})}</div></div>`:''}
+    ${n.parts.length>1?`<details${wasOpen?' open':''}><summary>See what's counted</summary><ul class="nut-lines">${n.parts.map(x=>`<li><span>${x.label}</span><span class="num">${x.m.k?(kcalOf(x.m)>=0?'+':'')+kcalOf(x.m):'0'} kcal</span></li>`).join('')}</ul></details>`:''}
     <div class="nut-note">${notes.join(' ')}</div>`;
 }
 
@@ -768,6 +705,7 @@ function openSheet(item){
       const row = document.createElement('label'); row.className='option-row';
       row.innerHTML = `<span class="opt-left"><input type="checkbox" data-group="${grp.key}" data-opt="${opt.n}" data-price="${opt.p}"> ${opt.n}</span><span class="opt-price num${opt.p?'':' free'}" data-pricelabel>${opt.p?'+₹'+opt.p:'Free'}</span>`;
       row.querySelector('input').onchange = (e)=>{
+        if(grp.required && grp.single && !e.target.checked){ e.target.checked = true; return; }
         if(grp.single && e.target.checked){
           currentSel[grp.key].clear();
           g.querySelectorAll('input').forEach(inp=>{ if(inp!==e.target) inp.checked = false; });
@@ -865,6 +803,10 @@ document.getElementById('sheetClose').onclick = ()=> overlay.classList.remove('o
 overlay.onclick = (e)=>{ if(e.target===overlay) overlay.classList.remove('open'); };
 
 addItemBtn.onclick = ()=>{
+  const missing = (currentItem.groups||[]).find(g=>g.min && currentSel[g.key].size < g.min);
+  if(missing){ alert('Please pick at least one from '+missing.label+'.'); return; }
+  const over = (currentItem.groups||[]).find(g=>g.max && currentSel[g.key].size > g.max);
+  if(over){ alert('Pick up to '+over.max+' from '+over.label+'.'); return; }
   const selCopy = {};
   Object.keys(currentSel).forEach(k=> selCopy[k] = new Set(currentSel[k]));
   const unit = currentUnitTotal();
@@ -887,166 +829,85 @@ addItemBtn.onclick = ()=>{
 const cartOverlay = document.getElementById('cartOverlay');
 const cartBar = document.getElementById('cartBar');
 const cartList = document.getElementById('cartList');
-const checkoutForm = document.getElementById('checkoutForm');
-const checkoutNote = document.getElementById('checkoutNote');
-const checkoutFoot = document.getElementById('checkoutFoot');
-const orderSuccess = document.getElementById('orderSuccess');
-const cartHeadTitle = document.getElementById('cartHeadTitle');
-const placeOrderBtn = document.getElementById('placeOrderBtn');
 const cartNutritionEl = document.getElementById('cartNutrition');
+const cartChargesEl = document.getElementById('cartCharges');
+const checkoutFoot = document.getElementById('checkoutFoot');
+const howNote = document.getElementById('howNote');
 
-// Paste your deployed Google Apps Script Web App URL here (see apps-script-order-backend.gs).
-const ORDERS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz0Rxz-eMm6strIopi4TXAsZxiXIPLp4hQ3l4_bpN85Dh_BJ3FJzuQFwHqiKiBMd8WX/exec';
+/* ---- Ordering happens on the apps; this page only builds a list to copy across. ---- */
+const APPS = {
+  ownly:  {label:'Ownly',  url:'https://ownly.food/app/brand/BR510232'},
+  zomato: {label:'Zomato', url:''},   // paste the Zomato restaurant link here and the Zomato buttons appear
+};
+const DIRECT_MIN = 2000;
+const PHONE = '7207913443';
+document.querySelectorAll('[data-app="zomato"]').forEach(a=>{ if(APPS.zomato.url){ a.href = APPS.zomato.url; a.hidden = false; } });
 
 function renderCartBar(){
   const count = cart.reduce((s,c)=>s+c.qty,0);
-  const total = cart.reduce((s,c)=>s+c.unit*c.qty,0);
+  const total = cartSubtotal();
   document.getElementById('cbCount').textContent = count;
   document.getElementById('cbTotal').textContent = '₹'+total;
   cartBar.classList.toggle('show', count>0);
   const sc = document.getElementById('stickyCart');
-  if(sc){ sc.style.display = count>0 ? 'flex' : 'none'; document.getElementById('scText').textContent = count+' item'+(count>1?'s':'')+' · ₹'+total; }
+  sc.style.display = count>0 ? 'flex' : 'none';
+  document.getElementById('scText').textContent = count+' item'+(count>1?'s':'')+' · ₹'+total;
 }
+const cartSubtotal = ()=> cart.reduce((s,c)=>s+c.unit*c.qty,0);
 
 document.getElementById('cartBarInner').onclick = ()=>{ renderCartDrawer(); cartOverlay.classList.add('open'); };
 document.getElementById('stickyCart').onclick = ()=>{ renderCartDrawer(); cartOverlay.classList.add('open'); };
 document.getElementById('cartClose').onclick = ()=> cartOverlay.classList.remove('open');
 cartOverlay.onclick = (e)=>{ if(e.target===cartOverlay) cartOverlay.classList.remove('open'); };
 
-// Add-on group keys route to their own bucket, independent of the parent
-// dish's category. "protein" (Extra Chicken/Paneer/etc) stays bundled with
-// the base dish line since it modifies the dish itself rather than being a
-// separately-served item. "combo" (Make it a Meal) is a fries+drink bundle,
-// bucketed as Sides since fries lead the bundle.
-const GROUP_KEY_BUCKET = {
-  sauces: 'Sauces', dips: 'Dips', drink: 'Beverages', dessert: 'Sides', fries: 'Sides', combo: 'Sides',
-};
-
-// These groups change the dish itself (extra protein, rice swap, extra rice/sides), so they stay on the dish line.
-const BUNDLED_KEYS = ['protein','rice','extras'];
-
-function optionPrice_(c, key, optName){
-  const grp = (c.groups||[]).find(g=>g.key===key);
-  const opt = grp && grp.options.find(o=>o.n===optName);
-  return opt ? opt.p : 0;
-}
-
-function cartByBucket(){
-  const buckets = {Mains:[], Sauces:[], Dips:[], Beverages:[], Sides:[]};
-  cart.forEach(c=>{
-    const itemBucket = CATEGORY_BUCKET[c.category] || 'Sides';
-
-    let baseParts = [`${c.qty}x ${c.name} (₹${c.unit*c.qty})`];
-    if(c.removed && c.removed.size) baseParts.push('without ' + [...c.removed].join(', '));
-    BUNDLED_KEYS.forEach(k=>{ if(c.selections[k] && c.selections[k].size) baseParts.push([...c.selections[k]].join(', ')); });
-    buckets[itemBucket].push(baseParts.join(' | '));
-
-    Object.keys(c.selections).forEach(key=>{
-      if(BUNDLED_KEYS.includes(key)) return;
-      const set = c.selections[key];
-      if(!set || !set.size) return;
-      const bucket = GROUP_KEY_BUCKET[key] || 'Sides';
-      [...set].forEach(optName=>{
-        const price = optionPrice_(c, key, optName);
-        buckets[bucket].push(`${c.qty}x ${optName} (₹${price*c.qty}) · with ${c.name}`);
-      });
-    });
-  });
-  return buckets;
-}
-
-/* ---- Checkout: details -> WhatsApp ---- */
-// WhatsApp number that takes website orders (country code + number, digits only).
-const WHATSAPP_NUMBER = '917207913443';
-const GST_RATE = 0.05;             // added on top of menu prices
-// Website order perks: a discount that grows with the order, plus a small delivery fee.
-const TIERS = [{min:500, pct:0.15}, {min:0, pct:0.10}];   // items under ₹500: 10% off, ₹500 and above: 15% off
-const DELIVERY_FEE = 70;   // delivery and packaging
-const PAYMENT_QR = 'brand/zoco-payment-qr.png';
-
-let step = 'cart';
-let lastWaUrl = '';
-
-const custNameEl = document.getElementById('custName');
-const custPhoneEl = document.getElementById('custPhone');
-const custAddressEl = document.getElementById('custAddress');
-const formErrorEl = document.getElementById('formError');
-const cartChargesEl = document.getElementById('cartCharges');
-const backLinkEl = document.getElementById('backLink');
-const cartSheetBodyEl = document.getElementById('cartSheetBody');
-
-const cartSubtotal = ()=> cart.reduce((s,c)=>s+c.unit*c.qty,0);
-function tierFor(sub){ return TIERS.find(x=>sub>=x.min); }
-// Items, tiered discount, 5% GST on the discounted items, then the flat delivery fee.
-/* Whitespace Alpha staff offer: 18-20 Nov 2026 (IST). Address mentions wsa / whitespace alpha.
-   50% off bowls, wraps, quesadillas, tacos and pita pockets only, max ₹250. Replaces the tier discount. */
-const WSA = {from:'2026-11-18', to:'2026-11-20', pct:0.5, max:250, cats:['Protein Bowls','Shawarma Rolls','Quesadillas','Tacos','Pita Pockets']};
-const wsaDateOk = ()=>{ const d = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}); return d>=WSA.from && d<=WSA.to; };
-const wsaMatch = a => /(^|[^a-z])wsa/i.test(a) || /white[\s\-_.]*space[\s\-_.]*alpha/i.test(a);
-const wsaActive = ()=> wsaDateOk() && wsaMatch(custAddressEl.value);
-function orderMoney(){
-  const sub = cartSubtotal(), wsa = wsaActive();
-  let pct, disc;
-  if(wsa){
-    const elig = cart.filter(c=>WSA.cats.includes(c.category)).reduce((s,c)=>s+c.unit*c.qty,0);
-    disc = Math.min(WSA.max, Math.round(elig*WSA.pct)); pct = sub ? disc/sub : 0;
-  } else {
-    const tier = tierFor(sub); pct = tier ? tier.pct : 0; disc = Math.round(sub*pct);
-  }
-  const net = sub-disc, gst = Math.round(sub*GST_RATE);   // GST on the subtotal, before discount
-  return {sub, pct, disc, net, gst, wsa, fee: DELIVERY_FEE, total: net+gst+DELIVERY_FEE};
-}
-
-function renderCharges(){
-  const m = orderMoney();
-  const next = (m.sub < 500 && !m.wsa) ? `<div class="charge-note pack-nudge">Add ₹${500-m.sub} more to get 15% off instead of 10%.</div>` : '';
-  cartChargesEl.innerHTML = `
-    <div class="charge-row"><span>Items</span><span class="num">₹${m.sub}</span></div>
-    <div class="charge-row pack"><span>${m.wsa?'Whitespace Alpha offer (50%, max ₹250)':`Website discount (${Math.round(m.pct*100)}%)`}</span><span class="num">−₹${m.disc}</span></div>
-    <div class="charge-row"><span>GST (${Math.round(GST_RATE*100)}%)</span><span class="num">₹${m.gst}</span></div>
-    <div class="charge-row"><span>Delivery &amp; packaging</span><span class="num">₹${m.fee}</span></div>
-    <div class="charge-row total"><span>Total</span><span class="num">₹${m.total}</span></div>
-    ${next}`;
-}
-
-/* ---- cart drawer steps: cart -> details -> done ---- */
-const show = (el, on, disp)=>{ el.style.display = on ? (disp||'block') : 'none'; };
-function setStep(s){
-  step = s;
-  show(cartList, s==='cart', '');
-  show(cartNutritionEl, s==='cart' && cart.length>0);
-  show(cartChargesEl, (s==='cart' || s==='details') && cart.length>0);
-  show(checkoutForm, s==='details');
-  show(checkoutNote, s==='details');
-  show(orderSuccess, s==='done');
-  show(checkoutFoot, s!=='done' && cart.length>0, 'flex');
-  show(backLinkEl, s==='details');
-  cartHeadTitle.textContent = {cart:'Your Order', details:'Your details', done:'Send your order'}[s];
-  placeOrderBtn.textContent = {cart:'Continue', details:'Place order on WhatsApp'}[s] || '';
-  placeOrderBtn.onclick = {cart:goToDetails, details:submitOrder}[s] || null;
-  cartSheetBodyEl.scrollTop = 0;
-}
-backLinkEl.onclick = ()=> setStep('cart');
-
 function cartDetailParts(c){
   const parts = [];
-  if(c.removed && c.removed.size) parts.push('Without: '+[...c.removed].join(', '));
-  Object.keys(c.selections).forEach(k=>{
-    const set = c.selections[k];
-    if(set.size) parts.push([...set].join(', '));
+  (c.groups||[]).forEach(g=>{
+    const set = c.selections[g.key];
+    if(set && set.size) parts.push(`${g.label}: ${[...set].join(', ')}`);
   });
+  if(c.removed && c.removed.size) parts.push([...c.removed].join(', '));
   return parts;
+}
+function orderText(){
+  const lines = cart.map(c=>[`${c.qty} x ${c.name}`, ...cartDetailParts(c).map(p=>'   - '+p)].join('\n'));
+  return `My Zoco order\n${lines.join('\n')}`;
+}
+function copyText(t){
+  if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+  return new Promise((ok,no)=>{
+    const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
+    const done = document.execCommand('copy'); a.remove(); done ? ok() : no();
+  });
+}
+
+function renderFoot(){
+  checkoutFoot.querySelectorAll('.order-btn').forEach(b=>b.remove());
+  const total = cartSubtotal(), direct = total > DIRECT_MIN;
+  howNote.innerHTML = direct
+    ? `<b>Above ₹2,000:</b> order direct with us. Call <a href="tel:+91${PHONE}">72079 13443</a> and read out your list.`
+    : `Your choices can't be sent into the app for you. Tap below to copy your list and open the app, then add the same items there and pay.`;
+  const add = (tag, text, cls, href)=>{
+    const b = document.createElement(tag); b.className = 'order-btn'+cls; b.textContent = text;
+    if(href){ b.href = href; if(href.startsWith('http')){ b.target = '_blank'; b.rel = 'noopener'; } }
+    checkoutFoot.appendChild(b); return b;
+  };
+  if(direct) add('a','Call 72079 13443',' alt',`tel:+91${PHONE}`);
+  Object.values(APPS).filter(a=>a.url).forEach(app=>{
+    const link = add('a', `Copy list & open ${app.label}`, '', app.url);
+    link.onclick = ()=>{ copyText(orderText()).then(()=>{ link.textContent = `Copied. Opening ${app.label}…`; }).catch(()=>{ link.textContent = `Open ${app.label} (copy failed)`; }); };
+  });
+  const copy = add('button','Copy list only',' alt');
+  copy.onclick = ()=> copyText(orderText()).then(()=>{ copy.textContent = 'Copied'; }).catch(()=>{ copy.textContent = 'Could not copy'; });
 }
 
 function renderCartDrawer(){
-  orderSuccess.style.display = 'none';
-  placeOrderBtn.disabled = false;
   cartList.innerHTML = '';
-  if(cart.length===0){
-    cartList.innerHTML = '<div class="empty-cart">Your order is empty. Add something delicious.</div>';
-    setStep('cart');
-    return;
-  }
+  const has = cart.length>0;
+  cartNutritionEl.style.display = has ? 'block' : 'none';
+  cartChargesEl.style.display = has ? 'block' : 'none';
+  checkoutFoot.style.display = has ? 'flex' : 'none';
+  if(!has){ cartList.innerHTML = '<div class="empty-cart">Your list is empty. Add something delicious.</div>'; return; }
   cart.forEach((c,idx)=>{
     const row = document.createElement('div'); row.className='cart-row';
     const detailParts = cartDetailParts(c);
@@ -1054,133 +915,15 @@ function renderCartDrawer(){
       <div class="cart-row-top"><span>${c.name} × ${c.qty}</span><span class="num">₹${c.unit*c.qty}</span></div>
       ${detailParts.length?`<div class="cart-row-detail">${detailParts.join(' · ')}</div>`:''}
       <div class="cart-row-detail num">≈ ${Math.max(0,kcalOf(c.nut))} kcal each · P ${fmt(Math.max(0,c.nut.p))}g · C ${fmt(Math.max(0,c.nut.c))}g · F ${fmt(Math.max(0,c.nut.f))}g</div>
-      <div class="cart-row-bottom">
-        <button class="remove-link" data-idx="${idx}">Remove</button>
-      </div>
-    `;
+      <div class="cart-row-bottom"><button class="remove-link">Remove</button></div>`;
     row.querySelector('.remove-link').onclick = ()=>{ cart.splice(idx,1); renderCartDrawer(); renderCartBar(); };
     cartList.appendChild(row);
   });
-  const orderNut = cart.reduce((s,c)=>sumM(s,{p:c.nut.p*c.qty,c:c.nut.c*c.qty,f:c.nut.f*c.qty,fi:c.nut.fi*c.qty}), ZERO_M);
+  const orderNut = cart.reduce((s,c)=>sumM(s,{k:c.nut.k*c.qty,p:c.nut.p*c.qty,c:c.nut.c*c.qty,f:c.nut.f*c.qty,fi:c.nut.fi*c.qty}), ZERO_M);
   cartNutritionEl.innerHTML = `<div class="callout-label">🔥 Nutrition for your whole order</div><div class="macro-row"><span>${Math.max(0,kcalOf(orderNut))} kcal</span>${macroLine(orderNut)}</div>`;
-  renderCharges();
-  setStep('cart');
+  cartChargesEl.innerHTML = `<div class="charge-row total"><span>Menu total</span><span class="num">₹${cartSubtotal()}</span></div><div class="charge-note">The final price, taxes and delivery are what the app shows at checkout.</div>`;
+  renderFoot();
 }
-
-let wsaShown = false;
-function checkWsa(){
-  const hit = wsaActive();
-  renderCharges();
-  if(hit && !wsaShown){ wsaShown = true; document.getElementById('wsaPopup').classList.add('open'); }
-  if(!hit) wsaShown = false;
-}
-custAddressEl.addEventListener('input', checkWsa);
-document.getElementById('wsaOk').onclick = ()=> document.getElementById('wsaPopup').classList.remove('open');
-
-function goToDetails(){
-  setStep('details');
-  formErrorEl.style.display = 'none';
-  renderCharges();
-}
-
-const joinList = a => a.length<2 ? a.join('') : a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-
-function readDetails(){
-  const name = custNameEl.value.trim();
-  let digits = custPhoneEl.value.replace(/\D/g,'');
-  if(digits.length===12 && digits.startsWith('91')) digits = digits.slice(2);
-  if(digits.length===11 && digits.startsWith('0')) digits = digits.slice(1);
-  const address = custAddressEl.value.trim();
-  const errs = [];
-  if(name.length<2) errs.push('your name');
-  if(!/^[6-9]\d{9}$/.test(digits)) errs.push('a 10-digit WhatsApp number');
-  if(address.length<10) errs.push('your full delivery address');
-  return {name, phone:digits, address, errs};
-}
-
-/* ---- the order message that goes to the kitchen's WhatsApp ---- */
-function buildWhatsAppMessage(d){
-  const m = orderMoney();
-  const lines = ['*New Zoco order (website)*', '', '*Order*'];
-  cart.forEach((c,i)=>{
-    lines.push(`${i+1}. ${c.name} × ${c.qty} (₹${c.unit*c.qty})`);
-    const parts = cartDetailParts(c);
-    if(parts.length) lines.push('    '+parts.join(' | '));
-  });
-  lines.push('', `Items: ₹${m.sub}`);
-  lines.push(m.wsa ? `Whitespace Alpha offer (50%, max ₹250): -₹${m.disc}` : `Website discount (${Math.round(m.pct*100)}%): -₹${m.disc}`);
-  lines.push(`GST (${Math.round(GST_RATE*100)}%): ₹${m.gst}`);
-  lines.push(`Delivery & packaging: ₹${m.fee}`);
-  lines.push(`*Total to pay: ₹${m.total}*`);
-  lines.push('', '*Delivery details*', `Name: ${d.name}`, `WhatsApp: +91 ${d.phone.slice(0,5)} ${d.phone.slice(5)}`, `Address: ${d.address}`);
-  return lines.join('\n');
-}
-
-function renderDone(payable){
-  orderSuccess.innerHTML = `
-    <div class="order-success-title">Send your order on WhatsApp</div>
-    <p>WhatsApp should have opened with your order ready to go. Tap <b>Send</b> to place it with us. Your order isn't with us until you send it.</p>
-    <a class="wa-btn" href="${lastWaUrl}" target="_blank" rel="noopener">Open WhatsApp again</a>
-    <div class="pay-box">
-      <div class="pay-title">Pay <span class="num">₹${payable}</span> to confirm</div>
-      <img src="${PAYMENT_QR}" alt="Zoco payment QR code" width="760" height="1216">
-      <p>Scan with any UPI app, then send the payment screenshot on WhatsApp.</p>
-    </div>`;
-  setStep('done');
-}
-
-function submitOrder(){
-  const d = readDetails();
-  if(d.errs.length){ formErrorEl.textContent='Please add '+joinList(d.errs)+'.'; formErrorEl.style.display='block'; formErrorEl.scrollIntoView({behavior:'smooth', block:'nearest'}); return; }
-  formErrorEl.style.display = 'none';
-  const m = orderMoney();
-  const msg = buildWhatsAppMessage(d);
-  lastWaUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-  // Open WhatsApp straight from the tap so the browser doesn't block it.
-  window.open(lastWaUrl, '_blank');
-
-  // Quietly log the order to the sheet too (best effort).
-  const buckets = cartByBucket();
-  const payload = {
-    name: d.name, phone: d.phone, notes: 'Address: '+d.address, address: d.address,
-    total: m.total, discount: m.disc, deliveryFee: m.fee,
-    mainsText: buckets.Mains.join('\n'), saucesText: buckets.Sauces.join('\n'), dipsText: buckets.Dips.join('\n'),
-    beveragesText: buckets.Beverages.join('\n'), sidesText: buckets.Sides.join('\n'),
-  };
-  if(ORDERS_ENDPOINT){
-    try{ fetch(ORDERS_ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(payload), keepalive:true}).catch(()=>{}); }catch(e){}
-  }
-
-  cart = [];
-  renderCartBar();
-  renderDone(m.total);
-}
-
-/* Floating category bar: highlights the section you're in and keeps the active tab in view. */
-(function(){
-  const bar = document.getElementById('menuSticky');
-  const tabs = [...document.querySelectorAll('#tabs .tab')];
-  const secs = tabs.map((_,i)=>document.getElementById('cat-'+i));
-  let ticking = false;
-  function spy(){
-    ticking = false;
-    bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 1);
-    const line = bar.offsetHeight + 24;
-    let cur = 0;
-    secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top <= line) cur = i; });
-    tabs.forEach((tb,i)=>{
-      const on = i===cur;
-      if(on && !tb.classList.contains('active')){
-        const row = document.getElementById('tabs');
-        row.scrollTo({left: tb.offsetLeft - row.clientWidth/2 + tb.clientWidth/2, behavior:'smooth'});
-      }
-      tb.classList.toggle('active', on);
-    });
-  }
-  window.addEventListener('scroll', ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(spy); } }, {passive:true});
-  window.addEventListener('resize', spy);
-  spy();
-})();
 </script>
 </body>
 </html>
