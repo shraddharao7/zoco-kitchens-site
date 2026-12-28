@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let Zoco pick · Zoco</title>
+<meta name="description" content="Pick a goal, pull, and let Zoco choose your meal today.">
+<link rel="icon" href="brand/favicon.png">
+<link rel="preload" href="fonts/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/home.css?v=20261229b">
+<link rel="stylesheet" href="css/index.css?v=9">
+<link rel="stylesheet" href="css/slot.css?v=2">
+</head>
+<body class="zh">
+
+<header class="zh-header" id="zhHeader">
+  <a href="index.html" class="zh-word" aria-label="Zoco home"><img src="brand/zoco-logo-purple.png" alt="Zoco" width="520" height="168"></a>
+  <nav class="zh-nav">
+    <a href="menu.html">Menu</a>
+    <a href="receipts.html">Receipts</a>
+    <a href="slot.html">Play</a>
+    <a href="catering.html">Experiences</a>
+    <a href="about.html">About</a>
+    <a href="careers.html">Careers</a>
+    <a href="index.html#visit">Visit</a>
+  </nav>
+  <a href="index.html#perks" class="zh-pill zh-pill-order">Order</a>
+  <button class="zh-burger" id="zhBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<main class="sl">
+  <h1>Let Zoco pick</h1>
+  <div class="sl-goals" role="group" aria-label="Your goal">
+    <button type="button" data-g="protein">Max protein</button>
+    <button type="button" data-g="light">Least calories</button>
+    <button type="button" data-g="fibre">Protein + fibre</button>
+    <button type="button" data-g="flavour">Protein + flavour</button>
+    <label class="sl-veg"><input type="checkbox" id="veg"> Veg only</label>
+  </div>
+  <div class="sl-stage">
+    <div class="sl-reels" aria-hidden="true"><div class="sl-reel"><div class="sl-strip"></div></div><div class="sl-reel"><div class="sl-strip"></div></div><div class="sl-reel"><div class="sl-strip"></div></div></div>
+    <div class="sl-shout" id="shout" role="status" aria-live="polite"><p></p></div>
+  </div>
+  <div class="sl-bar"><button type="button" class="n-btn n-orange" id="pull">Pull</button></div>
+  <div class="sl-out" id="out"></div>
+  <div class="sl-end" id="end" hidden>
+    <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener" class="n-btn n-yellow">Order on Ownly</a>
+    <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener" class="n-btn n-line">Order on Zomato</a>
+    <p>Sample orders, not bills. Nutrition is approximate. Menu prices before GST and delivery; app prices may differ.</p>
+  </div>
+</main>
+
+<script>
+const POOL={"protein0":[{"d":"Chicken skewers + toum","cat":"Small Plates","p":349,"img":"m-chicken-skewers-toum.jpg","s":"Classic Toum","si":"m-classic-toum.jpg","a":[],"t":349,"m":{"k":634,"p":54,"c":10,"f":42,"fi":1},"veg":false},{"d":"Arabian chicken bowl, Large","cat":"Protein Bowls","p":429,"img":"m-arabian-bowl-chicken.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Chicken 30 g",69],["Extra Paneer 30 g",69]],"t":567,"m":{"k":720,"p":51,"c":62,"f":29,"fi":6},"veg":false},{"d":"Pesto chicken bowl, Large","cat":"Protein Bowls","p":429,"img":"m-pesto-bowl-chicken.jpg","s":"Basil Bliss","si":"m-basil-bliss.jpg","a":[["Extra Chicken 30 g",69],["Extra Paneer 30 g",69]],"t":567,"m":{"k":798,"p":50,"c":62,"f":38,"fi":5},"veg":false},{"d":"Chicken shawarma roll","cat":"Shawarma Rolls","p":379,"img":"m-chicken-shawarma-roll.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Chicken 30 g",69],["Extra Paneer 30 g",69]],"t":517,"m":{"k":615,"p":44,"c":47,"f":27,"fi":7},"veg":false},{"d":"Chicken pita pocket, 3 pcs","cat":"Pita Pockets","p":379,"img":"m-chicken-pita-pocket.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Chicken 30 g",69],["Extra Paneer 30 g",69]],"t":517,"m":{"k":568,"p":42,"c":48,"f":22,"fi":7},"veg":false},{"d":"Chicken quesadilla, 3 pcs","cat":"Quesadillas","p":379,"img":"m-chicken-quesadilla.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[["Extra Chicken 30 g",69],["Extra Paneer 30 g",69]],"t":517,"m":{"k":624,"p":41,"c":41,"f":31,"fi":7},"veg":false}],"light0":[{"d":"Mexican mushroom bowl, Mini","cat":"Protein Bowls","p":279,"img":"m-mexican-bowl-mushroom.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[["Swap to quinoa",79]],"t":358,"m":{"k":249,"p":15,"c":26,"f":8,"fi":7},"veg":true},{"d":"Charred corn and Mexican bean salad","cat":"Quick Meals","p":299,"img":"m-charred-corn-and-mexican-bean-salad.jpg","s":null,"si":"","a":[],"t":299,"m":{"k":262,"p":9,"c":37,"f":10,"fi":7},"veg":true},{"d":"Chicken taco, 2 pcs","cat":"Tacos","p":199,"img":"m-chicken-taco.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[],"t":199,"m":{"k":267,"p":18,"c":29,"f":8,"fi":4},"veg":false},{"d":"Mushroom quesadilla, 2 pcs","cat":"Quesadillas","p":199,"img":"m-mushroom-quesadilla.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[],"t":199,"m":{"k":287,"p":13,"c":28,"f":13,"fi":5},"veg":true},{"d":"Chicken pita pocket, 2 pcs","cat":"Pita Pockets","p":199,"img":"m-chicken-pita-pocket.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[],"t":199,"m":{"k":294,"p":20,"c":31,"f":9,"fi":4},"veg":false},{"d":"Paneer taco, 2 pcs","cat":"Tacos","p":199,"img":"m-paneer-taco.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[],"t":199,"m":{"k":309,"p":15,"c":31,"f":13,"fi":4},"veg":true}],"fibre0":[{"d":"Mexican chicken bowl, Large","cat":"Protein Bowls","p":429,"img":"m-mexican-bowl-chicken.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[["Swap to quinoa",79],["Classic Guacamole 80 g",199]],"t":707,"m":{"k":663,"p":39,"c":61,"f":27,"fi":15},"veg":false},{"d":"Pesto chicken bowl, Large","cat":"Protein Bowls","p":429,"img":"m-pesto-bowl-chicken.jpg","s":"Basil Bliss","si":"m-basil-bliss.jpg","a":[["Swap to quinoa",79],["Classic Guacamole 80 g",199]],"t":707,"m":{"k":763,"p":41,"c":53,"f":41,"fi":14},"veg":false},{"d":"Chicken shawarma roll","cat":"Shawarma Rolls","p":379,"img":"m-chicken-shawarma-roll.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Chicken 30 g",69],["Tabbouleh Salad 80 g",99]],"t":547,"m":{"k":616,"p":40,"c":55,"f":24,"fi":10},"veg":false},{"d":"Chicken pita pocket, 3 pcs","cat":"Pita Pockets","p":379,"img":"m-chicken-pita-pocket.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Chicken 30 g",69],["Tabbouleh Salad 80 g",99]],"t":547,"m":{"k":569,"p":39,"c":56,"f":19,"fi":9},"veg":false},{"d":"Chicken quesadilla, 3 pcs","cat":"Quesadillas","p":379,"img":"m-chicken-quesadilla.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[["Extra Chicken 30 g",69],["Tabbouleh Salad 80 g",99]],"t":547,"m":{"k":625,"p":38,"c":49,"f":29,"fi":10},"veg":false},{"d":"Paneer shawarma roll","cat":"Shawarma Rolls","p":349,"img":"m-paneer-shawarma-roll.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Paneer 30 g",69],["Tabbouleh Salad 80 g",99]],"t":517,"m":{"k":726,"p":35,"c":56,"f":38,"fi":10},"veg":true}],"protein1":[{"d":"Pesto paneer bowl, Large","cat":"Protein Bowls","p":399,"img":"m-pesto-bowl-paneer.jpg","s":"Basil Bliss","si":"m-basil-bliss.jpg","a":[["Swap to quinoa",79],["Extra Paneer 30 g",69]],"t":547,"m":{"k":738,"p":38,"c":49,"f":42,"fi":9},"veg":true},{"d":"Arabian paneer bowl, Large","cat":"Protein Bowls","p":399,"img":"m-arabian-bowl-paneer.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Paneer 30 g",69],["Extra Chickpeas 30 g",49]],"t":517,"m":{"k":746,"p":38,"c":68,"f":35,"fi":8},"veg":true},{"d":"Paneer shawarma roll","cat":"Shawarma Rolls","p":349,"img":"m-paneer-shawarma-roll.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Paneer 30 g",69]],"t":418,"m":{"k":636,"p":33,"c":47,"f":33,"fi":7},"veg":true},{"d":"Paneer quesadilla, 3 pcs","cat":"Quesadillas","p":349,"img":"m-paneer-quesadilla.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[["Extra Paneer 30 g",69]],"t":418,"m":{"k":619,"p":31,"c":40,"f":36,"fi":7},"veg":true},{"d":"Paneer pita pocket, 3 pcs","cat":"Pita Pockets","p":349,"img":"m-paneer-pita-pocket.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Paneer 30 g",69]],"t":418,"m":{"k":583,"p":30,"c":49,"f":28,"fi":7},"veg":true},{"d":"Paneer taco, 3 pcs","cat":"Tacos","p":349,"img":"m-paneer-taco.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[["Extra Paneer 30 g",69]],"t":418,"m":{"k":542,"p":27,"c":45,"f":27,"fi":5},"veg":true}],"light1":[{"d":"Mexican mushroom bowl, Mini","cat":"Protein Bowls","p":279,"img":"m-mexican-bowl-mushroom.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[["Swap to quinoa",79]],"t":358,"m":{"k":249,"p":15,"c":26,"f":8,"fi":7},"veg":true},{"d":"Charred corn and Mexican bean salad","cat":"Quick Meals","p":299,"img":"m-charred-corn-and-mexican-bean-salad.jpg","s":null,"si":"","a":[],"t":299,"m":{"k":262,"p":9,"c":37,"f":10,"fi":7},"veg":true},{"d":"Mushroom quesadilla, 2 pcs","cat":"Quesadillas","p":199,"img":"m-mushroom-quesadilla.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[],"t":199,"m":{"k":287,"p":13,"c":28,"f":13,"fi":5},"veg":true},{"d":"Paneer taco, 2 pcs","cat":"Tacos","p":199,"img":"m-paneer-taco.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[],"t":199,"m":{"k":309,"p":15,"c":31,"f":13,"fi":4},"veg":true},{"d":"Mexican paneer bowl, Mini","cat":"Protein Bowls","p":279,"img":"m-mexican-bowl-paneer.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[["Swap to quinoa",79]],"t":358,"m":{"k":324,"p":20,"c":31,"f":12,"fi":7},"veg":true},{"d":"Quinoa with fajita veggies","cat":"Quick Meals","p":299,"img":"m-quinoa-with-fajita-veggies.jpg","s":null,"si":"","a":[],"t":299,"m":{"k":334,"p":9,"c":49,"f":11,"fi":7},"veg":true}],"fibre1":[{"d":"Mexican paneer bowl, Large","cat":"Protein Bowls","p":399,"img":"m-mexican-bowl-paneer.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[["Swap to quinoa",79],["Classic Guacamole 80 g",199]],"t":677,"m":{"k":695,"p":31,"c":61,"f":34,"fi":15},"veg":true},{"d":"Pesto paneer bowl, Large","cat":"Protein Bowls","p":399,"img":"m-pesto-bowl-paneer.jpg","s":"Basil Bliss","si":"m-basil-bliss.jpg","a":[["Swap to quinoa",79],["Classic Guacamole 80 g",199]],"t":677,"m":{"k":781,"p":34,"c":51,"f":47,"fi":14},"veg":true},{"d":"Paneer shawarma roll","cat":"Shawarma Rolls","p":349,"img":"m-paneer-shawarma-roll.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Paneer 30 g",69],["Tabbouleh Salad 80 g",99]],"t":517,"m":{"k":726,"p":35,"c":56,"f":38,"fi":10},"veg":true},{"d":"Paneer quesadilla, 3 pcs","cat":"Quesadillas","p":349,"img":"m-paneer-quesadilla.jpg","s":"Pine & Pimento","si":"m-pine-pimento.jpg","a":[["Extra Paneer 30 g",69],["Tabbouleh Salad 80 g",99]],"t":517,"m":{"k":709,"p":33,"c":49,"f":41,"fi":10},"veg":true},{"d":"Falafel shawarma roll","cat":"Shawarma Rolls","p":349,"img":"m-falafel-shawarma-roll.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Paneer 30 g",69],["Tabbouleh Salad 80 g",99]],"t":517,"m":{"k":766,"p":29,"c":74,"f":37,"fi":11},"veg":true},{"d":"Paneer pita pocket, 3 pcs","cat":"Pita Pockets","p":349,"img":"m-paneer-pita-pocket.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Paneer 30 g",69],["Tabbouleh Salad 80 g",99]],"t":517,"m":{"k":673,"p":32,"c":58,"f":33,"fi":9},"veg":true}],"flavour0":[{"d":"Mexican chicken bowl, Large","cat":"Protein Bowls","p":429,"img":"m-mexican-bowl-chicken.jpg","s":"Signature Chipotle","si":"m-signature-chipotle.jpg","a":[["Extra Chicken 30 g",69]],"t":498,"m":{"k":692,"p":45,"c":68,"f":25,"fi":8},"veg":false},{"d":"Chicken quesadilla, 3 pcs","cat":"Quesadillas","p":379,"img":"m-chicken-quesadilla.jpg","s":"Scarlet Spice","si":"m-scarlet-spice.jpg","a":[],"t":379,"m":{"k":511,"p":28,"c":39,"f":26,"fi":7},"veg":false},{"d":"Chicken taco, 3 pcs","cat":"Tacos","p":379,"img":"m-chicken-taco.jpg","s":"Mango Fury","si":"m-mango-fury.jpg","a":[["Extra Chicken 30 g",69]],"t":448,"m":{"k":450,"p":36,"c":43,"f":14,"fi":5},"veg":false},{"d":"Pesto chicken bowl, Large","cat":"Protein Bowls","p":429,"img":"m-pesto-bowl-chicken.jpg","s":"Basil Bliss","si":"m-basil-bliss.jpg","a":[],"t":429,"m":{"k":656,"p":37,"c":60,"f":29,"fi":5},"veg":false},{"d":"Chicken shawarma roll","cat":"Shawarma Rolls","p":379,"img":"m-chicken-shawarma-roll.jpg","s":"Classic Toum","si":"m-classic-toum.jpg","a":[],"t":379,"m":{"k":658,"p":29,"c":45,"f":39,"fi":7},"veg":false},{"d":"Arabian chicken bowl, Large","cat":"Protein Bowls","p":429,"img":"m-arabian-bowl-chicken.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Chicken 30 g",69]],"t":498,"m":{"k":631,"p":46,"c":61,"f":22,"fi":6},"veg":false}],"flavour1":[{"d":"Mexican paneer bowl, Large","cat":"Protein Bowls","p":399,"img":"m-mexican-bowl-paneer.jpg","s":"Signature Chipotle","si":"m-signature-chipotle.jpg","a":[["Extra Paneer 30 g",69]],"t":468,"m":{"k":760,"p":34,"c":69,"f":37,"fi":8},"veg":true},{"d":"Paneer quesadilla, 3 pcs","cat":"Quesadillas","p":349,"img":"m-paneer-quesadilla.jpg","s":"Mango Fury","si":"m-mango-fury.jpg","a":[],"t":349,"m":{"k":537,"p":25,"c":40,"f":29,"fi":7},"veg":true},{"d":"Paneer taco, 3 pcs","cat":"Tacos","p":349,"img":"m-paneer-taco.jpg","s":"Scarlet Spice","si":"m-scarlet-spice.jpg","a":[["Extra Paneer 30 g",69]],"t":418,"m":{"k":571,"p":28,"c":44,"f":30,"fi":5},"veg":true},{"d":"Pesto paneer bowl, Large","cat":"Protein Bowls","p":399,"img":"m-pesto-bowl-paneer.jpg","s":"Basil Bliss","si":"m-basil-bliss.jpg","a":[],"t":399,"m":{"k":674,"p":30,"c":58,"f":35,"fi":5},"veg":true},{"d":"Paneer shawarma roll","cat":"Shawarma Rolls","p":349,"img":"m-paneer-shawarma-roll.jpg","s":"Classic Toum","si":"m-classic-toum.jpg","a":[],"t":349,"m":{"k":732,"p":26,"c":46,"f":48,"fi":7},"veg":true},{"d":"Arabian paneer bowl, Large","cat":"Protein Bowls","p":399,"img":"m-arabian-bowl-paneer.jpg","s":"Garlickin' good","si":"m-garlickin-good.jpg","a":[["Extra Paneer 30 g",69]],"t":468,"m":{"k":693,"p":35,"c":60,"f":33,"fi":6},"veg":true}]};
+const IMG='c-45e2f99752e0/', FOOD=['bowl','shawarma','taco','quesadilla','pita','skewer','nachos','guacamole','hummus','fries'];
+const MARK={'Protein Bowls':'bowl','Shawarma Rolls':'shawarma','Pita Pockets':'pita','Tacos':'taco','Quesadillas':'quesadilla','Small Plates':'skewer','Quick Meals':'bowl'};
+const GOAL={
+ protein:["Your biceps just sent a thank you note.","Protein shake? Never met her.","The gym called. It wants its dumbbells back.","Gains, but make it lunch.","Somewhere, a plain boiled chicken breast is crying."],
+ light:["Light on calories, heavy on personality.","Small number. Big mouth energy.","No sad salads were consulted.","All flavour, very little drama.","Proof that light doesn't mean lonely."],
+ fibre:["Your gut is writing us a five-star review.","Things are about to run very smoothly.","Protein and fibre walked into a kitchen. You win.","Your insides just did a little dance.","Somewhere, a nutritionist is slow clapping."],
+ flavour:["Plain food has left the chat.","Warning: may cause humming while chewing.","Your taste buds have requested a moment.","Boring didn't make the guest list.","You'll want to eat this one slowly. You won't."]};
+const DISH={
+ 'Protein Bowls':["Fork at the ready. That's how we bowl.","Go big or go bowl.","You bowl us over."],
+ 'Shawarma Rolls':["And that's a wrap.","You're on a roll.","This is how we roll."],
+ 'Pita Pockets':["Finally, pockets that hold something useful.","Pita the fool who skips lunch.","Deep pockets, you."],
+ 'Tacos':["Let's taco 'bout it.","It's Taco Tuesday somewhere.","We don't just taco good game."],
+ 'Quesadillas':["Queso closed.","Que-sa-dilla? Que-sa-definitely.","In queso emergency, eat this."],
+ 'Small Plates':["Stick with us.","High stakes. Well, high skewers."],
+ 'Quick Meals':["Fast food, done right.","Lunch, sorted. Next problem?"]};
+const $=s=>document.querySelector(s), strips=[...document.querySelectorAll('.sl-strip')];
+const wait=ms=>new Promise(r=>setTimeout(r,ms)), rnd=a=>a[Math.floor(Math.random()*a.length)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let goal='protein', seen=[], said=[], busy=false, round=0;
+const photo=f=>`<div class="sl-cell"><img src="${IMG+f}" alt=""></div>`;
+const stamp=s=>`<div class="sl-cell sl-st"><img src="brand/stamps/${s}.webp" alt=""></div>`;
+const words=(t,i)=>`<div class="sl-cell sl-words w${i%3}"><b>${t}</b></div>`;
+let n=0; const next=()=>FOOD[(n+=3)%10];
+const fresh=(list)=>{ const l=list.filter(x=>!said.includes(x)); const x=rnd(l.length?l:list); said.push(x); return x; };
+const all=Object.values(POOL).flat(), dishes=[...new Set(all.map(m=>m.img))], sauces=[...new Set(all.map(m=>m.si).filter(Boolean))];
+const extra=m=>m.a.length?m.a.map(a=>a[0].replace(/ \d+ g$/,'')).map(a=>a.replace('Swap to quinoa','Quinoa')).join('<i>+</i>'):'Nothing.<br>It\'s perfect.';
+
+function idle(){
+  strips[0].innerHTML=stamp('quesadilla')+stamp('shawarma')+stamp('nachos');
+  strips[1].innerHTML=stamp('fries')+stamp('bowl')+stamp('pita');
+  strips[2].innerHTML=stamp('hummus')+stamp('taco')+stamp('guacamole');
+}
+function reset(){
+  round++; seen=[]; said=[]; $('#out').innerHTML=''; $('#end').hidden=true; $('#pull').textContent='Pull';
+  document.querySelectorAll('.sl-goals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===goal));
+}
+function spin(strip,cell,filler,ms){
+  const n=calm?2:16+Math.round(ms/260);
+  strip.innerHTML=filler()+cell+Array.from({length:n},filler).join('')+strip.innerHTML;
+  const total=strip.children.length, h=strip.children[0].offsetHeight, from=-(total-3)*h;
+  const done=()=>{ while(strip.children.length>3) strip.lastElementChild.remove(); };
+  if(calm){ done(); return Promise.resolve(); }
+  return strip.animate([{transform:`translateY(${from}px)`},{transform:`translateY(${h*.09}px)`,offset:.93},{transform:'none'}],{duration:ms,easing:'cubic-bezier(.16,.6,.3,1)'}).finished.then(done);
+}
+async function shout(text){
+  const s=$('#shout'); s.firstElementChild.textContent=text; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on');
+  await wait(Math.max(2100,900+text.length*42));
+}
+function receipt(m,quip){
+  const row=(a,b)=>`<li><span>${a}</span><span>${b}</span></li>`, big={protein:[m.m.p+'g','protein'],light:[m.m.k,'kcal'],fibre:[m.m.p+'g',`protein, ${m.m.fi}g fibre`],flavour:[m.m.p+'g','protein']}[goal];
+  const d=document.createElement('div'); d.className='sl-slip';
+  d.innerHTML=`<article class="rc"><img class="sl-mark" src="brand/stamps/${MARK[m.cat]}.webp" alt=""><p class="rc-tag">Zoco picked</p><h3>${m.d}</h3><p class="rc-big"><b>${big[0]}</b> ${big[1]}</p>
+   <ul>${row(m.d,'₹'+m.p)}${m.s?row('+ '+m.s,'incl.'):''}${m.a.map(a=>row('+ '+a[0],'₹'+a[1])).join('')}</ul>
+   <p class="rc-total"><span>Total</span><span>₹${m.t}</span></p>
+   <p class="rc-mac">${m.m.k} kcal · ${m.m.p}g protein · ${m.m.c}g carbs · ${m.m.f}g fat · ${m.m.fi}g fibre</p>
+   <p class="sl-quip">${quip}</p><button type="button" class="sl-copy">Copy this order</button></article>`;
+  d.querySelector('.sl-copy').onclick=async e=>{ const t=[m.d,m.s&&'+ '+m.s,...m.a.map(a=>'+ '+a[0])].filter(Boolean).join('\n');
+    try{ await navigator.clipboard.writeText(t); e.target.textContent='Copied'; }catch(_){ e.target.textContent='Copy not available here'; } };
+  return d;
+}
+async function pull(){
+  if(busy) return;
+  if(seen.length===3) reset();
+  busy=true; const btn=$('#pull'), veg=$('#veg'); btn.disabled=veg.disabled=true; document.querySelectorAll('.sl-goals button').forEach(b=>b.disabled=true);
+  $('#shout').classList.remove('on');
+  document.querySelector('.sl-goals').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  const pool=POOL[goal+(veg.checked?1:0)].filter(m=>!seen.includes(m)), m=rnd(pool); seen.push(m);
+  btn.textContent='Hold on…';
+  await Promise.all([
+    spin(strips[0],photo(m.img),()=>stamp(next()),1900),
+    spin(strips[1],m.si?photo(m.si):words('Comes<br>dressed',1),()=>stamp(next()),2700),
+    spin(strips[2],words(extra(m),seen.length),()=>stamp(next()),3500)]);
+  await wait(650);
+  const a=fresh(GOAL[goal]), b=fresh(DISH[m.cat]);
+  await shout(b); await shout(a);
+  $('#shout').classList.remove('on');
+  const slip=receipt(m,b); $('#out').prepend(slip);
+  slip.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+  const full=slip.firstElementChild.offsetHeight+30;
+  if(!calm) await slip.animate([{height:'0px'},{height:full+'px'}],{duration:1700,easing:'steps(16,end)'}).finished;
+  slip.style.height='auto'; $('#end').hidden=false;
+  btn.textContent=seen.length<3?`Pull again (${3-seen.length} left)`:'Start over';
+  btn.disabled=veg.disabled=false; document.querySelectorAll('.sl-goals button').forEach(x=>x.disabled=false); busy=false;
+}
+document.querySelectorAll('.sl-goals button').forEach(b=>b.onclick=()=>{ goal=b.dataset.g; reset(); });
+$('#veg').onchange=reset; $('#pull').onclick=pull; $('.sl-reels').onclick=pull;
+idle(); reset();
+[...FOOD.map(f=>`brand/stamps/${f}.webp`),...[...dishes,...sauces].map(f=>IMG+f)].forEach(f=>{ const i=new Image(); i.src=f; });
+</script>
+
+<footer class="zh-footer">
+  <img class="zh-footer-logo" src="brand/zoco-logo-orange.png" alt="Zoco" width="1000" height="322">
+  <img class="zh-footer-tagline-img" src="brand/tagline-white.png" alt="Never eat boring" width="364" height="420">
+  <div class="zh-footer-cols">
+    <div><a href="menu.html">Menu</a><br><a href="catering.html">Experiences</a><br>Delivery</div>
+    <div>Halal sourcing<br>Allergens<br><a href="careers.html">Careers</a></div>
+    <div><a href="mailto:hi@zocokitchens.com">hi@zocokitchens.com</a><br><a href="tel:+917207913443">+91 72079 13443</a><br><a href="https://instagram.com/zocokitchens" target="_blank" rel="noopener">@zocokitchens</a></div>
+    <div class="zh-copyright">© 2026 Constellation Brands LLP</div>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('zhBurger'), header = document.getElementById('zhHeader');
+  burger?.addEventListener('click', () => header.classList.toggle('open'));
+</script>
+</body>
+</html>
