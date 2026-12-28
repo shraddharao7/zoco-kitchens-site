@@ -1,10 +1,10 @@
+@font-face{font-family:'Shrikhand';src:url('../fonts/Shrikhand.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Shrikhand';src:url('../fonts/Shrikhand-ext.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:'Fredoka';src:url('../fonts/Fredoka.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Fredoka';src:url('../fonts/Fredoka-ext.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
 /* Brand type: Concert One (primary) + Arimo (secondary), self-hosted. Concert One has a single weight, so the face
    is declared across the whole weight range to stop browsers from faking bold. */
-@font-face{font-family:'Concert One';src:url('../fonts/ConcertOne-Regular.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Arimo';src:url('../fonts/Arimo-Regular.woff2') format('woff2');font-weight:300 400;font-style:normal;font-display:swap}
-@font-face{font-family:'Arimo';src:url('../fonts/Arimo-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:'XOXO Glow';src:url('../fonts/XOXOGlowRegular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Arimo';src:url('../fonts/Arimo-Bold.woff2') format('woff2');font-weight:600 800;font-style:normal;font-display:swap}
 
 :root{
   /* Zoco palette. Primary: orange and purple (the logo colours). Elements: indigo, purple, magenta, yellow.
@@ -19,10 +19,10 @@
   --cream:color-mix(in srgb,var(--lime) 22%,#fff);
   /* functional colours for veg / non-veg marks, not part of the decorative palette */
   --veg:#019C4A; --nonveg:#6A1015;
-  --font-display:'Concert One','Arimo',Arial,sans-serif;
-  --font-serif:'Concert One','Arimo',Arial,sans-serif;
-  --font-sans:'Arimo',Arial,sans-serif;
-  --font-num:'Arimo',Arial,sans-serif;
+  --font-display:'Shrikhand','Fredoka',cursive;
+  --font-serif:'Fredoka',Arial,sans-serif;
+  --font-sans:'Fredoka',Arial,sans-serif;
+  --font-num:'Fredoka',Arial,sans-serif;
   --font-tagline:'XOXO Glow','Concert One',cursive;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -556,3 +556,61 @@ img{max-width:100%;display:block}
 @media(max-width:900px){.hx-loyal{grid-template-columns:1fr}.hx-ownly{flex-direction:column;text-align:center}}
 .hx-perks-note{margin-top:24px;font-size:16px;opacity:.9;max-width:70ch}
 @media(max-width:900px){.hx-perks{padding:52px 22px}.hx-perk-grid{grid-template-columns:1fr}}
+
+/* ================= fun layer ================= */
+body{font-weight:400;font-synthesis:none}
+h1,h2,h3,h4,.zh-event-tag,.hx-pillar b,.hx-fav b,.cat-title{font-synthesis:none}
+h2,.cat-title,.hx-pillar b,.zh-role-top h3{font-family:var(--font-display)!important;font-weight:400!important;text-transform:none!important}
+.hx-sec-head h2,.hx-build-head h2,.hx-nutri h2,.hx-cater h2{font-size:clamp(36px,5vw,72px);line-height:1.12}
+.hx-promise h2{font-size:clamp(30px,4.2vw,62px);line-height:1.2}
+.px-bigcard h2,.px-story-text h2{line-height:1.15}
+.hx-glow,.hx-sec-head h2 .hx-glow,.hx-build-head h2 .hx-glow,.hx-nutri h2 .hx-glow,.hx-cater h2 .hx-glow,.px-bigcard h2 .hx-glow,.px-story-text h2 .hx-glow{font-family:var(--font-display);text-transform:none;font-size:1em;display:inline-block;transform:rotate(-3deg)}
+.px-title,.px-statement p,.px-num,.px-story-tag,.hx-step-n,.hx-sticker span,.hx-marquee-track{font-family:var(--font-display);text-transform:none}
+.px-title{font-size:clamp(40px,5.6vw,88px);line-height:1.12;text-shadow:4px 5px 0 var(--indigo)}
+.px-slim .px-title{font-size:clamp(44px,6vw,90px)}
+.px-statement p{font-size:clamp(36px,6vw,92px);line-height:1.18}
+.px-num{font-size:44px}.hx-step-n{font-size:48px}.hx-sticker span{font-size:30px}
+.hx-marquee-track{font-size:26px}
+/* the one place XOXO Glow stays: never eat boring */
+.neb,.hx-marquee-track .neb{font-family:var(--font-tagline);text-transform:lowercase;font-weight:400}
+.hx-marquee-track .neb{font-size:38px;color:var(--lime)}
+/* chunky buttons */
+.zh-pill,.order-btn,.add-btn,.add-item-btn,.cartbar-view{font-family:var(--font-sans);font-weight:600!important;border:2.5px solid var(--indigo)!important;box-shadow:4px 4px 0 var(--indigo);transition:transform .15s,box-shadow .15s}
+.zh-pill:hover,.order-btn:hover,.add-btn:hover{transform:translate(-2px,-2px) rotate(-1.5deg);box-shadow:7px 7px 0 var(--indigo)}
+.zh-pill:active,.order-btn:active,.add-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--indigo)}
+.zh .hx-pill-ghost{border-color:#fff!important;box-shadow:4px 4px 0 rgba(24,1,97,.45)}
+.zh-pill,.zh-nav{letter-spacing:.06em}
+.zh-eyebrow,.px-eyebrow{letter-spacing:.14em;font-weight:700}
+.zh-header{border-bottom:3px solid var(--indigo)}
+/* sticker-like cards */
+.hx-pillar,.hx-step,.px-card,.px-bigcard,.hx-ownly,.hx-loyal-copy,.zh-role,.zh-cater-why-col{border:3px solid var(--indigo);box-shadow:8px 8px 0 var(--indigo)}
+.hx-build .hx-step{border-color:#fff;box-shadow:8px 8px 0 var(--magenta)}
+.hx-pillar,.hx-step,.px-card{transition:transform .2s}
+.hx-pillar:nth-child(odd),.px-card:nth-child(odd){transform:rotate(-1.2deg)}
+.hx-pillar:nth-child(even),.px-card:nth-child(even){transform:rotate(1.2deg)}
+.hx-pillar:hover,.px-card:hover,.hx-step:hover{transform:rotate(0) translateY(-6px)}
+.hx-fav{border:3px solid var(--indigo);box-shadow:8px 8px 0 var(--indigo);transition:transform .2s}
+.hx-fav:nth-child(odd){transform:rotate(-1deg)}.hx-fav:nth-child(even){transform:rotate(1deg)}
+.hx-fav:hover{transform:rotate(0) scale(1.02)}
+.hx-tile,.px-strip img{border:4px solid #fff}
+.hx-tile-a{transform:rotate(2deg)}.hx-tile-b{transform:rotate(-2deg)}
+.px-strip img:nth-child(odd){transform:rotate(-5deg)}.px-strip img:nth-child(even){transform:rotate(5deg)}
+.hx-loyal{gap:26px}.hx-fav-grid,.hx-pillars,.hx-build-grid,.px-cards3,.px-cards4,.px-two{gap:26px}
+/* wavy bottom edge on the colour blocks */
+.hx-marquee{transform:rotate(-1.4deg) scale(1.03);border-block:3px solid var(--indigo);position:relative;z-index:3}
+/* illustration stamps */
+.zst{position:absolute;width:clamp(58px,8vw,108px);height:auto;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(24,1,97,.35));transform:rotate(var(--r,0deg));animation:zbob 5s ease-in-out infinite;z-index:2}
+@keyframes zbob{50%{translate:0 -9px}}
+.zst-host{position:relative}
+.zstrip{display:flex;justify-content:center;gap:clamp(6px,2vw,22px);padding:34px 14px;background:var(--white);overflow:hidden}
+.zstrip img{width:clamp(56px,10vw,118px);height:auto;transform:rotate(-7deg);transition:transform .2s}
+.zstrip img:nth-child(even){transform:rotate(6deg) translateY(10px)}
+.zstrip img:hover{transform:rotate(0) scale(1.12)}
+.zstrip img:nth-child(n+7){display:block}
+@media(prefers-reduced-motion:reduce){.zst{animation:none}}
+@media(max-width:900px){.zstrip img:nth-child(n+6){display:none}.px-title{font-size:clamp(38px,11vw,70px)}}
+html{overflow-x:clip}
+.hx-loyal h3 .hx-glow{text-transform:none}
+.hx-fav b,.hx-visit-address{font-family:var(--font-sans);font-weight:600}
+.item-desc{font-weight:400!important}
+@media(max-width:900px){.hx-fav{display:flex;flex-direction:column;background:#fff}.hx-fav div{position:static;padding:10px 10px 12px;border-radius:0}.hx-fav b{font-size:15px;line-height:1.2}}

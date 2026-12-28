@@ -6,8 +6,8 @@
 <title>Menu and nutrition · Zoco</title>
 <meta name="description" content="Zoco's full menu: shawarma rolls, pita pockets, tacos, protein bowls, quesadillas, small plates, sauces and dips. Build your own order with live pricing and nutrition. Halal, Hyderabad.">
 <link rel="icon" href="brand/favicon.png">
-<link rel="preload" href="fonts/ConcertOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/home.css?v=20261116c">
+<link rel="preload" href="fonts/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/home.css?v=20261228b">
 <style>
   body{padding-bottom:96px}
   .num{font-family:var(--font-num)}
@@ -162,6 +162,21 @@
   .call-line a{color:inherit}
   .how-note{font-size:14px;line-height:1.5;color:var(--ink)}
   #checkoutFoot .order-btn{width:100%}
+  .item-card{border:3px solid var(--indigo);box-shadow:6px 6px 0 var(--indigo);margin-top:22px}
+  .item-media{border:3px solid #fff;transform:rotate(-2.5deg);box-shadow:0 10px 18px -12px rgba(24,1,97,.8)}
+  .item-card:nth-child(even) .item-media{transform:rotate(2.5deg)}
+  .item-name{font-size:23px}
+  .cat-title{font-size:clamp(28px,3.6vw,42px);color:var(--purple)}
+  .cat-title::after{content:"";display:inline-block;width:42px;height:48px;margin-left:14px;vertical-align:middle;background:var(--st) center/contain no-repeat;transform:rotate(10deg)}
+  .cat-section:nth-child(8n+1){--st:url(brand/stamps/chilli.webp)}.cat-section:nth-child(8n+2){--st:url(brand/stamps/lemon.webp)}
+  .cat-section:nth-child(8n+3){--st:url(brand/stamps/tomato.webp)}.cat-section:nth-child(8n+4){--st:url(brand/stamps/pepper.webp)}
+  .cat-section:nth-child(8n+5){--st:url(brand/stamps/corn.webp)}.cat-section:nth-child(8n+6){--st:url(brand/stamps/onion.webp)}
+  .cat-section:nth-child(8n+7){--st:url(brand/stamps/cilantro.webp)}.cat-section:nth-child(8n){--st:url(brand/stamps/pomegranate.webp)}
+  .goal{background:#fff;border:3px solid var(--indigo);border-radius:16px;padding:12px 14px;font-weight:600}
+  .goal-bar{height:12px;border-radius:99px;background:var(--cream);border:2px solid var(--indigo);margin-top:8px;overflow:hidden}
+  .goal-bar i{display:block;height:100%;background:var(--orange)}
+  .order-btn.wa{background:#128C4A;font-size:17px}
+  .cart-prompt{display:block;font-size:12.5px;color:var(--yellow);font-weight:600}
 </style>
 </head>
 <body class="zh">
@@ -181,13 +196,13 @@
 
 <section class="px-hero px-orange px-slim" id="menutop">
   <div class="px-copy">
-    <h1 class="px-title">our <em>menu</em></h1>
-    <p class="px-lede">Build your plate and watch the calories and protein update as you go. Then order on Ownly or Zomato.</p>
+    <h1 class="px-title">pick your <em>happy</em></h1>
+    <p class="px-lede">Load up your list and watch the calories and protein add up as you go. Order on Ownly or Zomato, or send it to us on WhatsApp if it's above ₹2,000.</p>
     <div class="order-links">
       <a class="order-btn" data-app="ownly" href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Order on Ownly</a>
       <a class="order-btn" data-app="zomato" href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener">Order on Zomato</a>
     </div>
-    <p class="call-line">Ordering above ₹2,000? Order direct: call <a href="tel:+917207913443">72079 13443</a></p>
+    <p class="call-line">We take direct website orders only above ₹2,000.</p>
   </div>
   <div class="px-strip">
     <img src="img/home/mexican-bowl-chicken-regular.jpg" alt="" width="720" height="720">
@@ -222,7 +237,7 @@
         <span id="qtyVal">1</span>
         <button id="qtyPlus">+</button>
       </div>
-      <button class="add-item-btn" id="addItemBtn">Add Item</button>
+      <button class="add-item-btn" id="addItemBtn">Toss it in</button>
     </div>
   </div>
 </div>
@@ -230,7 +245,7 @@
 <div class="overlay" id="cartOverlay">
   <div class="sheet">
     <div class="sheet-head">
-      <div><h3>Your List</h3></div>
+      <div><h3>Your feast so far</h3></div>
       <button class="sheet-close" id="cartClose">✕</button>
     </div>
     <div class="sheet-body" id="cartSheetBody">
@@ -246,7 +261,7 @@
 
 <div class="cartbar" id="cartBar">
   <div class="cartbar-inner" id="cartBarInner">
-    <div class="cartbar-info"><span id="cbCount">0</span> items · <b class="num" id="cbTotal">₹0</b></div>
+    <div class="cartbar-info"><span id="cbCount">0</span> items · <b class="num" id="cbTotal">₹0</b><span class="cart-prompt" id="cbPrompt"></span></div>
     <button class="cartbar-view">View List</button>
   </div>
 </div>
@@ -562,7 +577,7 @@ MENU.forEach((cat,i)=>{
         <div class="item-allergen">${allergenText}</div>
         ${item.note?`<div class="item-note">${item.note}</div>`:''}
       </div>
-      <button class="add-btn">${hasCustom?'Customize':'Add'}</button>
+      <button class="add-btn">${hasCustom?'Customise':'Add'}</button>
     `;
     card.querySelector('.add-btn').onclick = ()=>openSheet(item);
     section.appendChild(card);
@@ -683,7 +698,7 @@ function openSheet(item){
 
   if(item.remove && item.remove.length){
     const g = document.createElement('div'); g.className='group';
-    g.innerHTML = `<div class="group-label">✏️ Customize (free)</div>`;
+    g.innerHTML = `<div class="group-label">✏️ Customise (free)</div>`;
     item.remove.forEach(r=>{
       const row = document.createElement('label'); row.className='option-row';
       row.innerHTML = `<span class="opt-left"><input type="checkbox" data-remove="${r}"> ${r}</span><span class="opt-price free">Free</span>`;
@@ -839,7 +854,7 @@ const APPS = {
   ownly:  {label:'Ownly',  url:'https://ownly.food/app/brand/BR510232'},
   zomato: {label:'Zomato', url:'https://zomato.onelink.me/xqzv/0hrv7rhu'},
 };
-const DIRECT_MIN = 2000;
+const DIRECT_MIN = 2000; // direct website orders only ABOVE this
 const PHONE = '7207913443';
 document.querySelectorAll('[data-app="zomato"]').forEach(a=>{ if(APPS.zomato.url){ a.href = APPS.zomato.url; a.hidden = false; } });
 
@@ -849,6 +864,7 @@ function renderCartBar(){
   document.getElementById('cbCount').textContent = count;
   document.getElementById('cbTotal').textContent = '₹'+total;
   cartBar.classList.toggle('show', count>0);
+  document.getElementById('cbPrompt').textContent = total > DIRECT_MIN ? 'Yay! You can send this to us on WhatsApp.' : `₹${DIRECT_MIN+1-total} more to order from us directly.`;
   const sc = document.getElementById('stickyCart');
   sc.style.display = count>0 ? 'flex' : 'none';
   document.getElementById('scText').textContent = count+' item'+(count>1?'s':'')+' · ₹'+total;
@@ -881,24 +897,30 @@ function copyText(t){
   });
 }
 
+function waText(){
+  const lines = cart.map(c=>[`${c.qty} x ${c.name} (₹${c.unit*c.qty})`, ...cartDetailParts(c).map(p=>'   - '+p)].join('\n'));
+  return `Hi Zoco! I'd like to order:\n\n${lines.join('\n')}\n\nMenu total: ₹${cartSubtotal()} (before taxes and delivery)\n\nName:\nDelivery address:`;
+}
+
 function renderFoot(){
   checkoutFoot.querySelectorAll('.order-btn').forEach(b=>b.remove());
   const total = cartSubtotal(), direct = total > DIRECT_MIN;
   howNote.innerHTML = direct
-    ? `<b>Above ₹2,000:</b> order direct with us. Call <a href="tel:+91${PHONE}">72079 13443</a> and read out your list.`
-    : `Your choices can't be sent into the app for you. Tap below to copy your list and open the app, then add the same items there and pay.`;
+    ? `<div class="goal">🎉 You're above ₹2,000. Send us your list on WhatsApp and we'll confirm the final price and delivery.</div>`
+    : `<div class="goal">We accept direct website orders only above ₹2,000. Add ₹${DIRECT_MIN+1-total} more, or order on Ownly or Zomato.<div class="goal-bar"><i style="width:${Math.min(100,total/DIRECT_MIN*100)}%"></i></div></div><p style="margin-top:10px">The apps can't read your list, so we copy it for you. Add the same items there and pay.</p>`;
   const add = (tag, text, cls, href)=>{
     const b = document.createElement(tag); b.className = 'order-btn'+cls; b.textContent = text;
     if(href){ b.href = href; if(href.startsWith('http')){ b.target = '_blank'; b.rel = 'noopener'; } }
     checkoutFoot.appendChild(b); return b;
   };
-  if(direct) add('a','Call 72079 13443',' alt',`tel:+91${PHONE}`);
+  if(direct){
+    add('a','Send my order on WhatsApp',' wa',`https://wa.me/91${PHONE}?text=${encodeURIComponent(waText())}`);
+    return;
+  }
   Object.values(APPS).filter(a=>a.url).forEach(app=>{
     const link = add('a', `Copy list & open ${app.label}`, '', app.url);
     link.onclick = ()=>{ copyText(orderText()).then(()=>{ link.textContent = `Copied. Opening ${app.label}…`; }).catch(()=>{ link.textContent = `Open ${app.label} (copy failed)`; }); };
   });
-  const copy = add('button','Copy list only',' alt');
-  copy.onclick = ()=> copyText(orderText()).then(()=>{ copy.textContent = 'Copied'; }).catch(()=>{ copy.textContent = 'Could not copy'; });
 }
 
 function renderCartDrawer(){
@@ -921,7 +943,7 @@ function renderCartDrawer(){
   });
   const orderNut = cart.reduce((s,c)=>sumM(s,{k:c.nut.k*c.qty,p:c.nut.p*c.qty,c:c.nut.c*c.qty,f:c.nut.f*c.qty,fi:c.nut.fi*c.qty}), ZERO_M);
   cartNutritionEl.innerHTML = `<div class="callout-label">🔥 Nutrition for your whole order</div><div class="macro-row"><span>${Math.max(0,kcalOf(orderNut))} kcal</span>${macroLine(orderNut)}</div>`;
-  cartChargesEl.innerHTML = `<div class="charge-row total"><span>Menu total</span><span class="num">₹${cartSubtotal()}</span></div><div class="charge-note">The final price, taxes and delivery are what the app shows at checkout.</div>`;
+  cartChargesEl.innerHTML = `<div class="charge-row total"><span>Menu total</span><span class="num">₹${cartSubtotal()}</span></div><div class="charge-note">Taxes and delivery are extra.</div>`;
   renderFoot();
 }
 </script>
