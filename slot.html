@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/home.css?v=20261229b">
 <link rel="stylesheet" href="css/index.css?v=9">
-<link rel="stylesheet" href="css/slot.css?v=2">
+<link rel="stylesheet" href="css/slot.css?v=3">
 </head>
 <body class="zh">
 
@@ -88,7 +88,7 @@ function reset(){
   document.querySelectorAll('.sl-goals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===goal));
 }
 function spin(strip,cell,filler,ms){
-  const n=calm?2:16+Math.round(ms/260);
+  const n=calm?2:16+Math.round(ms/220);
   strip.innerHTML=filler()+cell+Array.from({length:n},filler).join('')+strip.innerHTML;
   const total=strip.children.length, h=strip.children[0].offsetHeight, from=-(total-3)*h;
   const done=()=>{ while(strip.children.length>3) strip.lastElementChild.remove(); };
@@ -97,7 +97,7 @@ function spin(strip,cell,filler,ms){
 }
 async function shout(text){
   const s=$('#shout'); s.firstElementChild.textContent=text; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on');
-  await wait(Math.max(2100,900+text.length*42));
+  await wait(Math.max(1300,700+text.length*20));
 }
 function receipt(m,quip){
   const row=(a,b)=>`<li><span>${a}</span><span>${b}</span></li>`, big={protein:[m.m.p+'g','protein'],light:[m.m.k,'kcal'],fibre:[m.m.p+'g',`protein, ${m.m.fi}g fibre`],flavour:[m.m.p+'g','protein']}[goal];
@@ -120,17 +120,17 @@ async function pull(){
   const pool=POOL[goal+(veg.checked?1:0)].filter(m=>!seen.includes(m)), m=rnd(pool); seen.push(m);
   btn.textContent='Hold on…';
   await Promise.all([
-    spin(strips[0],photo(m.img),()=>stamp(next()),1900),
-    spin(strips[1],m.si?photo(m.si):words('Comes<br>dressed',1),()=>stamp(next()),2700),
-    spin(strips[2],words(extra(m),seen.length),()=>stamp(next()),3500)]);
-  await wait(650);
-  const a=fresh(GOAL[goal]), b=fresh(DISH[m.cat]);
-  await shout(b); await shout(a);
+    spin(strips[0],photo(m.img),()=>stamp(next()),1100),
+    spin(strips[1],m.si?photo(m.si):words('Comes<br>dressed',1),()=>stamp(next()),1500),
+    spin(strips[2],words(extra(m),seen.length),()=>stamp(next()),1900)]);
+  await wait(200);
+  const line=fresh([...GOAL[goal],...DISH[m.cat]]);
+  await shout(line);
   $('#shout').classList.remove('on');
-  const slip=receipt(m,b); $('#out').prepend(slip);
+  const slip=receipt(m,line); $('#out').prepend(slip);
   slip.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
   const full=slip.firstElementChild.offsetHeight+30;
-  if(!calm) await slip.animate([{height:'0px'},{height:full+'px'}],{duration:1700,easing:'steps(16,end)'}).finished;
+  if(!calm) await slip.animate([{height:'0px'},{height:full+'px'}],{duration:900,easing:'steps(16,end)'}).finished;
   slip.style.height='auto'; $('#end').hidden=false;
   btn.textContent=seen.length<3?`Pull again (${3-seen.length} left)`:'Start over';
   btn.disabled=veg.disabled=false; document.querySelectorAll('.sl-goals button').forEach(x=>x.disabled=false); busy=false;
