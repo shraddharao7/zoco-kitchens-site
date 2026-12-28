@@ -7,8 +7,8 @@
 <meta name="description" content="Zoco's full menu: shawarma rolls, pita pockets, tacos, protein bowls, quesadillas, small plates, sauces and dips. Build your own order with live pricing and nutrition. Halal, Hyderabad.">
 <link rel="icon" href="brand/favicon.png">
 <link rel="preload" href="fonts/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/home.css?v=20261228f">
-<link rel="stylesheet" href="css/melt.css?v=20261228f">
+<link rel="stylesheet" href="css/home.css?v=20261229b">
+<link rel="stylesheet" href="css/melt.css?v=20261229a">
 </head>
 <body class="zh">
 
@@ -372,7 +372,7 @@ function renderTotal(){
       <div><b>${g1(t.p)}</b><span>protein</span></div>
       <div><b>${g1(t.fi)}</b><span>fibre</span></div>
     </div>
-    <div class="total-rest">${whole(t.k)} kcal · ${g1(t.c)} carbs · ${g1(t.f)} fat</div>
+    <div class="total-rest"><div><b>${whole(t.k)}</b> kcal</div><div><b>${g1(t.c)}</b> carbs</div><div><b>${g1(t.f)}</b> fat</div></div>
     <button type="button" class="blob-btn" id="addPlate">Add to my plate</button>
     <p class="total-note">Approximate, per serving.${cur.allergens.length?' Contains: '+cur.allergens.join(', ')+'.':''}</p>
     <div class="total-plate" id="totalPlate"></div>`;

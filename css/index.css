@@ -66,12 +66,13 @@
 .rc-tag{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
 .rc h3{font:400 30px/1.15 var(--font-display);margin:4px 0 8px;color:var(--purple)}
 .rc-big{font-size:17px;padding-bottom:14px;border-bottom:2px dashed var(--indigo)}
-.rc-big b{font:400 46px var(--font-display)}
+.rc-big b{font:400 54px/1.1 var(--font-num)}
 .rc ul{list-style:none;margin:0;padding:14px 0;border-bottom:2px dashed var(--indigo);font-size:15px}
 .rc li,.rc-total{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
-.rc-total{font-weight:700;font-size:20px;margin-top:12px}
-.rc-mac{font-size:13px;line-height:1.5;margin-top:6px}
+.rc-total{font:400 24px var(--font-num);margin-top:12px}
+.rc-mac{font-size:15.5px;font-weight:500;line-height:1.5;margin-top:6px}
 .rc-note{font-size:13px;max-width:60ch;margin:34px auto 18px}
 .rc-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:10px}
 .rc-jump a{border:2px solid #fff;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:600}
 .rc-head{font:400 clamp(32px,4.4vw,52px)/1.15 var(--font-display);color:var(--yellow);margin:44px 0 22px;scroll-margin-top:110px}
+.n-bowls b,.n-bowls span{position:relative;z-index:1}
