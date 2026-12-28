@@ -7,7 +7,8 @@
 <meta name="description" content="Zoco is a quick-service kitchen in Banjara Hills, Hyderabad, serving Mediterranean and Mexican food. Started by a home cook turned founder, halal-sourced, made fresh daily.">
 <link rel="icon" href="brand/favicon.png">
 <link rel="preload" href="fonts/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/home.css?v=20261228b">
+<link rel="stylesheet" href="css/home.css?v=20261228c">
+<link rel="stylesheet" href="css/melt.css?v=20261228c">
 </head>
 <body class="zh">
 
@@ -24,10 +25,10 @@
   <button class="zh-burger" id="zhBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 
-<section class="px-hero px-orange">
+<section class="px-hero px-orange melt">
   <div class="px-copy">
     <div class="px-eyebrow">Hi, we're Zoco</div>
-    <h1 class="px-title">good for you, and <em>actually fun.</em></h1>
+    <h1 class="px-title bend">good for you, and <em>actually fun.</em></h1>
     <p class="px-lede">It started with bowls and rolls for one family's dinner table, because food that's good for you should also be the food you're excited about.</p>
     <div class="px-cta"><a href="menu.html" class="zh-pill hx-pill-main">Feed me</a><a href="#story" class="zh-pill hx-pill-ghost">Our story</a></div>
   </div>
@@ -48,7 +49,7 @@
   </div>
 </section>
 
-<section class="px-statement">
+<section class="px-statement melt">
   <p>a market where cultures meet and <em>good food</em> gets shared.</p>
 </section>
 
@@ -99,5 +100,6 @@
   const burger = document.getElementById('zhBurger'), header = document.getElementById('zhHeader');
   burger?.addEventListener('click', () => header.classList.toggle('open'));
 </script>
+<script src="js/melt.js?v=20261228c"></script>
 </body>
 </html>

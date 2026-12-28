@@ -8,7 +8,8 @@
 <link rel="icon" href="brand/favicon.png">
 <link rel="preload" href="fonts/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/home/mexican-bowl-chicken-regular.jpg" as="image">
-<link rel="stylesheet" href="css/home.css?v=20261228b">
+<link rel="stylesheet" href="css/home.css?v=20261228c">
+<link rel="stylesheet" href="css/melt.css?v=20261228c">
 </head>
 <body class="zh">
 
@@ -25,12 +26,12 @@
   <button class="zh-burger" id="zhBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 
-<section class="hx-hero">
+<section class="hx-hero melt">
   <div class="hx-hero-copy">
     <h1 class="hx-hero-title"><span>never</span><span>eat</span><span>boring!</span></h1>
     <p class="hx-hero-p">Big Mexican and Mediterranean flavour, loads of protein, zero sad salads.</p>
     <div class="hx-hero-cta">
-      <a href="menu.html" class="zh-pill hx-pill-light">Feed me</a>
+      <a href="menu.html#calc" class="zh-pill hx-pill-light">Build my plate</a>
       <a href="#favourites" class="zh-pill hx-pill-ghost">Show me the hits</a>
     </div>
     <div class="hx-hero-meta">On Ownly and Zomato · 12pm to 12am, every day</div>
@@ -51,10 +52,10 @@
   </div>
 </div>
 
-<section class="hx-perks" id="perks">
+<section class="hx-perks melt" id="perks">
   <div class="hx-perks-head">
     <div class="zh-eyebrow">Hungry already?</div>
-    <h2>Come and <span class="hx-glow">get it</span></h2>
+    <h2 class="bend">Come and <span class="hx-glow">get it</span></h2>
   </div>
   <div class="hx-loyal">
     <a class="hx-ownly" href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">
@@ -73,13 +74,13 @@
         <p>Point your camera, or just tap.</p>
       </div>
     </a>
-    <div class="hx-loyal-copy" style="grid-column:1/-1">
-      <div class="hx-loyal-tag">Feeding a crowd?</div>
-      <h3>Above ₹2,000? <span class="hx-glow">WhatsApp us</span></h3>
-      <p>Build your list on the menu and send it straight to us. We take direct website orders only above ₹2,000; anything smaller goes through Ownly or Zomato.</p>
-      <p><a href="menu.html" class="zh-pill hx-pill-light">Build my list</a></p>
-    </div>
   </div>
+</section>
+
+<section class="bulk melt">
+  <h2 class="bend">ordering in bulk?</h2>
+  <p>Office lunch, house party, the whole cricket team. Send us a message on WhatsApp and we'll sort it out with you.</p>
+  <a class="blob-btn" href="https://wa.me/917207913443?text=Hi%20Zoco%21%20I%27d%20like%20to%20place%20a%20bulk%20order.%0A%0ADate%20needed%3A%0ANumber%20of%20people%3A%0AArea%3A" target="_blank" rel="noopener">WhatsApp us</a>
 </section>
 
 <div class="zstrip" aria-hidden="true"><img src="brand/stamps/chilli.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/lemon.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/onion.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/tomato.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/corn.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/pomegranate.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/cilantro.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/pepper.webp" alt="" width="420" height="480" loading="lazy"></div>
@@ -95,7 +96,7 @@
   </div>
 </section>
 
-<section class="hx-favs" id="favourites">
+<section class="hx-favs melt" id="favourites">
   <div class="hx-sec-head">
     <div>
       <div class="zh-eyebrow">The ones people come back for</div>
@@ -113,7 +114,7 @@
   </div>
 </section>
 
-<section class="hx-build" id="build">
+<section class="hx-build melt" id="build">
   <div class="hx-build-head">
     <div class="zh-eyebrow">You're the chef (we do the chopping)</div>
     <h2>Mix it, <span class="hx-glow">match it</span></h2>
@@ -136,12 +137,12 @@
   <p class="hx-build-note">Rolls, pockets, tacos, quesadillas and bowls come with a sauce. Swap it, add more, take things out. It's your meal.</p>
 </section>
 
-<section class="hx-nutri">
+<section class="hx-nutri melt">
   <div class="hx-nutri-copy">
     <div class="zh-eyebrow">Know what you're eating</div>
     <h2>Every dish, <span class="hx-glow">counted</span>.</h2>
     <p>Add a sauce, swap the rice, double the protein, and watch the numbers move. Calories, protein, carbs, fat and fibre, all out in the open.</p>
-    <a href="menu.html" class="zh-pill hx-pill-main">Do the maths for me</a>
+    <a href="menu.html#calc" class="zh-pill hx-pill-main">Do the maths for me</a>
   </div>
   <div class="hx-nutri-img">
     <img src="img/home/pesto-bowl-paneer-regular.jpg" alt="Pesto paneer bowl" width="720" height="720" >
@@ -149,7 +150,7 @@
   </div>
 </section>
 
-<section class="hx-cater">
+<section class="hx-cater melt">
   <div class="hx-cater-copy">
     <div class="zh-eyebrow">Zoco Experiences</div>
     <h2>Throwing a <span class="hx-glow">party?</span></h2>
@@ -170,7 +171,7 @@
   <div class="hx-visit-info">
     <p><b>Open</b> 12pm to 12am, every day</p>
     <p><b>Order</b> on <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Ownly</a> or <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener">Zomato</a></p>
-    <p><b>Above ₹2,000</b> <a href="menu.html">send your list on WhatsApp</a></p>
+    <p><b>Bulk orders</b> <a href="https://wa.me/917207913443?text=Hi%20Zoco%21%20I%27d%20like%20to%20place%20a%20bulk%20order.%0A%0ADate%20needed%3A%0ANumber%20of%20people%3A%0AArea%3A" target="_blank" rel="noopener">message us on WhatsApp</a></p>
     <p><b>Parties</b> <a href="catering.html">Catering available</a> for events</p>
   </div>
 </section>
@@ -190,5 +191,6 @@
   const burger = document.getElementById('zhBurger'), header = document.getElementById('zhHeader');
   burger?.addEventListener('click', () => header.classList.toggle('open'));
 </script>
+<script src="js/melt.js?v=20261228c"></script>
 </body>
 </html>

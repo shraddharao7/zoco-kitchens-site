@@ -7,177 +7,8 @@
 <meta name="description" content="Zoco's full menu: shawarma rolls, pita pockets, tacos, protein bowls, quesadillas, small plates, sauces and dips. Build your own order with live pricing and nutrition. Halal, Hyderabad.">
 <link rel="icon" href="brand/favicon.png">
 <link rel="preload" href="fonts/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/home.css?v=20261228b">
-<style>
-  body{padding-bottom:96px}
-  .num{font-family:var(--font-num)}
-
-
-  .mwrap{max-width:760px;margin:0 auto;padding:0 44px}
-
-  .legend{display:flex;gap:20px;font-size:14px;margin:28px 0 4px;flex-wrap:wrap;align-items:center;font-weight:300}
-  .legend span{display:flex;align-items:center;gap:8px}
-
-  .menu-sticky{position:sticky;top:0;z-index:35;background:var(--white);display:flex;align-items:center;gap:14px;margin-top:10px;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
-  .menu-sticky.stuck{box-shadow:0 6px 18px -8px color-mix(in srgb,var(--ink) 35%,transparent)}
-  .sticky-cart{flex:none;display:flex;flex-direction:column;align-items:flex-end;background:var(--orange);color:#fff;border:none;border-radius:14px;padding:6px 12px;font-family:var(--font-sans);font-size:12px;line-height:1.3;cursor:pointer;white-space:nowrap}
-  .sticky-cart b{font-size:13px}
-  .tabs{flex:1;min-width:0;display:flex;gap:26px;overflow-x:auto;padding:16px 0 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:none;background:none;padding:4px 0;font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ink);opacity:.55;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
-  .tab.active{opacity:1;color:var(--coral);border-bottom-color:var(--coral)}
-
-  .cat-section{margin-top:44px;scroll-margin-top:64px}
-  .cat-title{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(26px,3.4vw,40px);color:var(--ink)}
-
-  .item-card{border-radius:22px;padding:26px 30px;margin-top:14px;display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
-  .item-card:nth-child(3n+1){background:var(--cream)}
-  .item-card:nth-child(3n+2){background:var(--pink)}
-  .item-card:nth-child(3n+3){background:var(--gold)}
-  .item-left{flex:1}
-  .veg-dot{display:inline-block;width:13px;height:13px;border:1.5px solid var(--veg);border-radius:3px;position:relative;vertical-align:middle;margin-right:8px}
-  .veg-dot::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--veg)}
-  .veg-dot.nonveg{border-color:var(--nonveg)}
-  .veg-dot.nonveg::after{background:var(--nonveg)}
-  .item-name{font-family:var(--font-serif);font-weight:600;font-size:22px}
-  .item-price{font-weight:600;color:var(--ink);margin-top:8px;font-size:20px}
-  .item-desc{font-family:var(--font-sans);font-size:16px;color:var(--ink);opacity:.75;margin-top:8px;line-height:1.5;max-width:42ch;font-weight:300}
-  .item-allergen{font-size:12.5px;color:var(--ink);opacity:.62;margin-top:8px;font-weight:500;letter-spacing:.02em}
-  .item-allergen b{font-weight:700;opacity:.85}
-  .size-tag{font-size:14px;color:var(--ink);opacity:.55;font-weight:300}
-  .add-btn{flex:none;background:var(--ink);color:var(--white);font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:11px 22px;cursor:pointer;height:fit-content}
-  .add-btn:hover{filter:brightness(1.2)}
-
-  .overlay{position:fixed;inset:0;background:rgba(43,18,16,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
-  .overlay.open{display:flex}
-  .sheet{background:var(--white);width:100%;max-width:640px;max-height:88vh;border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden}
-  .sheet-head{background:var(--ink);color:var(--white);padding:22px 30px;display:flex;justify-content:space-between;align-items:center;flex:none}
-  .sheet-head h3{font-family:var(--font-serif);font-size:22px;font-weight:600}
-  .sheet-head .sheet-sub{font-size:13px;opacity:.7;margin-top:2px;font-weight:400}
-  .sheet-close{background:none;border:none;color:var(--white);font-size:1.4rem;cursor:pointer;line-height:1;padding:2px 6px}
-  .sheet-body{overflow-y:auto;padding:22px 24px 10px;flex:1;background:var(--cream)}
-
-  /* customize-sheet groups: cycling colour cards for visual hierarchy */
-  .group{border-radius:18px;padding:18px 20px;margin-bottom:14px}
-  .group:nth-of-type(6n+1){background:var(--white)}
-  .group:nth-of-type(6n+2){background:var(--pink)}
-  .group:nth-of-type(6n+3){background:rgba(255,213,21,.4)}
-  .group:nth-of-type(6n+4){background:rgba(81,22,134,.1)}
-  .group:nth-of-type(6n+5){background:rgba(237,55,120,.1)}
-  .group:nth-of-type(6n+6){background:rgba(255,84,41,.12)}
-  .group-label{font-family:var(--font-serif);font-weight:600;font-size:17px;color:var(--ink);margin-bottom:2px;display:flex;align-items:center;gap:8px}
-  .group-sub{font-size:13px;color:var(--ink);opacity:.6;margin-bottom:8px}
-  .option-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(43,18,16,.08)}
-  .option-row:last-child{border-bottom:none}
-  .opt-left{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:300}
-  .opt-price{font-family:var(--font-num);font-size:15px;color:var(--coral);font-weight:600}
-  .opt-price.free{color:var(--purple)}
-  .size-macro{font-size:14px;color:var(--ink);opacity:.55;font-weight:300}
-  input[type=checkbox],input[type=radio]{width:19px;height:19px;accent-color:var(--coral);cursor:pointer;flex:none}
-
-  /* nutrition + allergen callouts, shown inside the customize sheet */
-  .info-callout{border-radius:18px;padding:16px 20px;margin-bottom:14px;font-size:14px;line-height:1.6}
-  .info-callout.nutrition{background:var(--ink);color:var(--white)}
-  .info-callout.allergen{background:var(--gold)}
-  .info-callout .callout-label{font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-  .info-callout .macro-row{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--font-num);font-weight:600;font-size:15px}
-
-  .sheet-foot{flex:none;padding:18px 24px;background:var(--white);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-  .qty-stepper{display:flex;align-items:center;background:var(--cream);border-radius:999px;overflow:hidden}
-  .qty-stepper button{background:none;border:none;width:38px;height:40px;font-size:1.2rem;color:var(--coral);cursor:pointer;font-weight:700}
-  .qty-stepper span{width:28px;text-align:center;font-weight:700;font-family:var(--font-num)}
-  .add-item-btn{flex:1;background:var(--coral);color:var(--white);border:none;border-radius:999px;padding:15px;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-  .add-item-btn:hover{filter:brightness(1.08)}
-  .skip-link{background:none;border:none;color:var(--ink);opacity:.55;font-size:13px;text-decoration:underline;cursor:pointer;width:100%;text-align:center;padding-top:2px}
-
-  .cartbar{position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:var(--white);z-index:40;display:none;justify-content:center}
-  .cartbar.show{display:flex}
-  .cartbar-inner{max-width:760px;width:100%;padding:18px 44px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-  .cartbar-info{font-size:15px;font-weight:300}
-  .cartbar-info b{font-family:var(--font-num);color:var(--gold)}
-  .cartbar-view{background:var(--coral);color:var(--white);border:none;border-radius:999px;padding:11px 22px;font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-
-  .cart-list{padding:0}
-  .cart-row{background:var(--white);border-radius:16px;padding:18px 20px;margin-bottom:12px}
-  .cart-row-top{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:17px;font-family:var(--font-serif)}
-  .cart-row-detail{font-size:14px;color:var(--ink);opacity:.6;margin-top:6px;line-height:1.5;font-weight:300}
-  .cart-row-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-  .remove-link{color:var(--coral);font-size:14px;font-weight:600;cursor:pointer;background:none;border:none}
-  .cart-total-row{display:flex;justify-content:space-between;font-family:var(--font-num);font-weight:700;font-size:22px;padding:18px 0 6px;margin-top:6px}
-  .empty-cart{text-align:center;color:var(--ink);opacity:.55;padding:50px 20px;font-size:16px;font-weight:300}
-
-  .field-label{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--ink);opacity:.65;margin-top:16px}
-  .field-label:first-child{margin-top:0}
-  .field-input{display:block;width:100%;margin-top:6px;background:var(--cream);border:none;border-radius:12px;padding:13px 16px;font-family:var(--font-sans);font-size:16px;color:var(--ink);font-weight:400;resize:vertical}
-  .field-input:focus{outline:2px solid var(--coral)}
-  .charge-row{display:flex;justify-content:space-between;font-size:15px;padding:6px 0;color:var(--ink)}
-  .charge-row.total{font-family:var(--font-num);font-weight:700;font-size:22px;padding-top:14px;margin-top:6px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-  .charge-row.pack{color:var(--purple);font-weight:700}
-  .pack-nudge{color:var(--purple);opacity:1;font-weight:700}
-  .charge-note{font-size:13px;line-height:1.5;opacity:.7;margin-top:6px}
-  .back-link{background:none;border:none;color:var(--purple);font-size:14px;font-weight:700;cursor:pointer;padding:0 0 10px;font-family:var(--font-sans)}
-  .form-error{display:none;background:color-mix(in srgb,var(--magenta) 14%,#fff);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:16px}
-  .pay-box{margin-top:22px;background:var(--cream);border-radius:18px;padding:18px}
-  .pay-box img{width:min(100%,260px);height:auto;border-radius:12px;display:block;margin:12px auto}
-  .pay-title{font-family:var(--font-serif);font-size:20px;color:var(--ink)}
-  .wa-btn{display:inline-block;margin-top:14px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px}
-
-  /* survey step */
-
-  /* item photos */
-  .item-media{flex:none;width:128px;height:128px;border-radius:16px;overflow:hidden;background:rgba(43,18,16,.06)}
-  .item-media img{width:100%;height:100%;object-fit:cover;display:block}
-  .sheet-hero{border-radius:18px;overflow:hidden;margin-bottom:14px;aspect-ratio:16/10;background:rgba(43,18,16,.06)}
-  .sheet-hero img{width:100%;height:100%;object-fit:cover;display:block}
-  .sheet-desc{font-size:15px;line-height:1.5;font-weight:300;color:var(--ink);opacity:.8;margin:0 2px 14px}
-
-  /* nutrition calculator */
-  .info-callout.nutrition .nut-kcal{font-size:34px;line-height:1;font-weight:700;margin:2px 0 10px}
-  .info-callout.nutrition .nut-kcal small{font-size:15px;font-weight:500;opacity:.75;margin-left:6px}
-  .nut-multi{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);font-size:13.5px}
-  .nut-multi .macro-row{font-size:14px;margin-top:4px}
-  .info-callout.nutrition details{margin-top:12px;font-size:13.5px}
-  .info-callout.nutrition summary{cursor:pointer;font-weight:600;letter-spacing:.02em}
-  .nut-lines{list-style:none;margin:8px 0 0;padding:0}
-  .nut-lines li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-  .nut-lines li:last-child{border-bottom:none}
-  .nut-lines .num{white-space:nowrap;opacity:.85}
-  .nut-note{font-size:12px;opacity:.65;margin-top:10px;line-height:1.5}
-  .cart-nutrition{background:var(--ink);color:var(--white);border-radius:16px;padding:14px 18px;margin-top:14px;font-size:14px}
-  .cart-nutrition .callout-label{font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
-  .cart-nutrition .macro-row{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--font-num);font-weight:600;font-size:15px}
-  .allergen-note{font-size:13px;color:var(--ink);opacity:.6;margin-top:10px;font-weight:300}
-
-  @media (max-width:600px){
-    .mwrap{padding:0 24px}
-    .item-card{flex-direction:column}
-    .item-media{width:100%;height:auto;aspect-ratio:16/10}
-    .add-btn{align-self:flex-end}
-  }
-  .order-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .order-btn{display:inline-block;background:var(--ink);color:#fff!important;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;text-align:center;font-family:inherit}
-  .order-btn[hidden]{display:none}
-  .order-btn.alt{background:var(--coral)}
-  .call-line{margin-top:14px;font-weight:700}
-  .call-line a{color:inherit}
-  .how-note{font-size:14px;line-height:1.5;color:var(--ink)}
-  #checkoutFoot .order-btn{width:100%}
-  .item-card{border:3px solid var(--indigo);box-shadow:6px 6px 0 var(--indigo);margin-top:22px}
-  .item-media{border:3px solid #fff;transform:rotate(-2.5deg);box-shadow:0 10px 18px -12px rgba(24,1,97,.8)}
-  .item-card:nth-child(even) .item-media{transform:rotate(2.5deg)}
-  .item-name{font-size:23px}
-  .cat-title{font-size:clamp(28px,3.6vw,42px);color:var(--purple)}
-  .cat-title::after{content:"";display:inline-block;width:42px;height:48px;margin-left:14px;vertical-align:middle;background:var(--st) center/contain no-repeat;transform:rotate(10deg)}
-  .cat-section:nth-child(8n+1){--st:url(brand/stamps/chilli.webp)}.cat-section:nth-child(8n+2){--st:url(brand/stamps/lemon.webp)}
-  .cat-section:nth-child(8n+3){--st:url(brand/stamps/tomato.webp)}.cat-section:nth-child(8n+4){--st:url(brand/stamps/pepper.webp)}
-  .cat-section:nth-child(8n+5){--st:url(brand/stamps/corn.webp)}.cat-section:nth-child(8n+6){--st:url(brand/stamps/onion.webp)}
-  .cat-section:nth-child(8n+7){--st:url(brand/stamps/cilantro.webp)}.cat-section:nth-child(8n){--st:url(brand/stamps/pomegranate.webp)}
-  .goal{background:#fff;border:3px solid var(--indigo);border-radius:16px;padding:12px 14px;font-weight:600}
-  .goal-bar{height:12px;border-radius:99px;background:var(--cream);border:2px solid var(--indigo);margin-top:8px;overflow:hidden}
-  .goal-bar i{display:block;height:100%;background:var(--orange)}
-  .order-btn.wa{background:#128C4A;font-size:17px}
-  .cart-prompt{display:block;font-size:12.5px;color:var(--yellow);font-weight:600}
-</style>
+<link rel="stylesheet" href="css/home.css?v=20261228c">
+<link rel="stylesheet" href="css/melt.css?v=20261228c">
 </head>
 <body class="zh">
 
@@ -190,80 +21,42 @@
     <a href="careers.html">Careers</a>
     <a href="index.html#visit">Visit</a>
   </nav>
-  <a href="#menutop" class="zh-pill zh-pill-order">Order</a>
+  <a href="#calc" class="zh-pill zh-pill-order">Calculate</a>
   <button class="zh-burger" id="zhBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 
-<section class="px-hero px-orange px-slim" id="menutop">
-  <div class="px-copy">
-    <h1 class="px-title">pick your <em>happy</em></h1>
-    <p class="px-lede">Load up your list and watch the calories and protein add up as you go. Order on Ownly or Zomato, or send it to us on WhatsApp if it's above ₹2,000.</p>
-    <div class="order-links">
-      <a class="order-btn" data-app="ownly" href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Order on Ownly</a>
-      <a class="order-btn" data-app="zomato" href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener">Order on Zomato</a>
-    </div>
-    <p class="call-line">We take direct website orders only above ₹2,000.</p>
-  </div>
-  <div class="px-strip">
-    <img src="img/home/mexican-bowl-chicken-regular.jpg" alt="" width="720" height="720">
-    <img src="img/home/chicken-taco.jpg" alt="" width="720" height="720">
-    <img src="img/home/chicken-shawarma-roll.jpg" alt="" width="720" height="720">
+<section class="calc-hero melt" id="calc">
+  <h1 class="bend">build your plate</h1>
+  <p>Pick a dish, pile things on, and watch the numbers move.</p>
+</section>
+
+<section class="calc">
+  <aside class="calc-total melt" id="calcTotal" aria-live="polite"></aside>
+  <div class="calc-pick">
+    <h2>1. Pick your dish</h2>
+    <div class="chips" id="catChips"></div>
+    <div class="dishes" id="dishRow"></div>
+    <div id="calcOptions"></div>
+    <div class="plate" id="plate"></div>
   </div>
 </section>
 
+<section class="bulk melt">
+  <h2 class="bend">ordering in bulk?</h2>
+  <p>Office lunch, house party, the whole cricket team. Send us a message on WhatsApp and we'll sort it out with you.</p>
+  <a class="blob-btn" href="https://wa.me/917207913443?text=Hi%20Zoco%21%20I%27d%20like%20to%20place%20a%20bulk%20order.%0A%0ADate%20needed%3A%0ANumber%20of%20people%3A%0AArea%3A" target="_blank" rel="noopener">WhatsApp us</a>
+</section>
+
 <div class="mwrap">
+  <h2 class="menu-head bend">the whole menu</h2>
   <div class="legend">
     <span><span class="veg-dot"></span> Vegetarian</span>
     <span><span class="veg-dot nonveg"></span> Non-vegetarian</span>
+    <span>Order on <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Ownly</a> or <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener">Zomato</a></span>
   </div>
-  <div class="allergen-note">Allergen info is based on the ingredients we list. If you have an allergy, mention it in your order notes.</div>
-  <div class="menu-sticky" id="menuSticky">
-    <div class="tabs" id="tabs"></div>
-    <button class="sticky-cart" id="stickyCart" type="button" style="display:none"><span id="scText">0 items · ₹0</span><b>View list</b></button>
-  </div>
+  <div class="allergen-note">Allergen info is based on the ingredients we list. If you have an allergy, tell us.</div>
+  <div class="menu-sticky"><div class="tabs" id="tabs"></div></div>
   <main id="menu"></main>
-</div>
-
-<div class="overlay" id="overlay">
-  <div class="sheet">
-    <div class="sheet-head">
-      <h3 id="sheetTitle"></h3>
-      <button class="sheet-close" id="sheetClose">✕</button>
-    </div>
-    <div class="sheet-body" id="sheetBody"></div>
-    <div class="sheet-foot">
-      <div class="qty-stepper">
-        <button id="qtyMinus">−</button>
-        <span id="qtyVal">1</span>
-        <button id="qtyPlus">+</button>
-      </div>
-      <button class="add-item-btn" id="addItemBtn">Toss it in</button>
-    </div>
-  </div>
-</div>
-
-<div class="overlay" id="cartOverlay">
-  <div class="sheet">
-    <div class="sheet-head">
-      <div><h3>Your feast so far</h3></div>
-      <button class="sheet-close" id="cartClose">✕</button>
-    </div>
-    <div class="sheet-body" id="cartSheetBody">
-      <div class="cart-list" id="cartList"></div>
-      <div class="cart-nutrition" id="cartNutrition" style="display:none"></div>
-      <div id="cartCharges" style="display:none"></div>
-    </div>
-    <div class="sheet-foot" id="checkoutFoot" style="display:none;flex-direction:column;gap:10px">
-      <div class="how-note" id="howNote"></div>
-    </div>
-  </div>
-</div>
-
-<div class="cartbar" id="cartBar">
-  <div class="cartbar-inner" id="cartBarInner">
-    <div class="cartbar-info"><span id="cbCount">0</span> items · <b class="num" id="cbTotal">₹0</b><span class="cart-prompt" id="cbPrompt"></span></div>
-    <button class="cartbar-view">View List</button>
-  </div>
 </div>
 
 <footer class="zh-footer">
@@ -533,419 +326,135 @@ const CATEGORY_BUCKET = {
   "Drinks":"Beverages", "Sauces":"Sauces", "Dips":"Dips",
 };
 
-let cart = [];
-let currentItem = null;
-let currentSel = {};
-let currentRemove = new Set();
-let currentQty = 1;
-let currentSize = '';
+/* ---- Menu list + nutrition calculator. No ordering here. ---- */
+const itemMacros = (item,size)=> item.sizes ? item.sizes[size].macros : item.macros;
+const itemImg = (item,size)=> item.sizes ? (item.sizes[size].img || item.img) : item.img;
+const ZERO_M = {k:0,p:0,c:0,f:0,fi:0};
+const sumM = (a,b)=>({k:a.k+b.k, p:a.p+b.p, c:a.c+b.c, f:a.f+b.f, fi:a.fi+b.fi});
+const subM = (a,b)=>({k:a.k-b.k, p:a.p-b.p, c:a.c-b.c, f:a.f-b.f, fi:a.fi-b.fi});
+const whole = v => Math.max(0, Math.round(v));
+const g1 = v => fmt(Math.max(0,v))+'g';
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
+const press = (cls, html, on, fn)=>{ const b=el('button', cls+(on?' on':''), html); b.type='button'; b.setAttribute('aria-pressed', on); b.onclick=fn; return b; };
 
-const tabsEl = document.getElementById('tabs');
-const menuEl = document.getElementById('menu');
+MENU.forEach(cat=>cat.items.forEach(i=>i.category=cat.category));
+let cur, size, sel, catIdx, plate = [];
 
+function usable(grp){ // only options we can actually count
+  if(grp.key==='rice') return grp.baseM ? grp.options.filter(o=>o.n===grp.base||o.m) : [];
+  return grp.options.filter(o=>o.m);
+}
+function pickDish(item){
+  cur = item; size = item.sizes ? Object.keys(item.sizes)[0] : ''; sel = {};
+  catIdx = MENU.findIndex(c=>c.category===item.category);
+  (item.groups||[]).forEach(g=>sel[g.key]=new Set(g.defaults||[]));
+  renderCalc();
+}
+function total(){
+  const parts=[itemMacros(cur,size)];
+  (cur.groups||[]).forEach(g=>usable(g).forEach(o=>{
+    if(!sel[g.key].has(o.n)) return;
+    if(g.key==='rice'){ if(o.n!==g.base) parts.push(subM(o.m,g.baseM)); }
+    else parts.push(o.m);
+  }));
+  return parts.reduce(sumM, ZERO_M);
+}
+const plateName = ()=> cur.name + (size?` (${size})`:'');
+
+function renderTotal(){
+  const t = total();
+  $('calcTotal').innerHTML = `
+    <img src="${IMG_BASE+itemImg(cur,size)}" alt="" class="total-pic">
+    <div class="total-name">${cur.name}</div>
+    <div class="total-kcal">${whole(t.k)}<small>kcal</small></div>
+    <div class="total-macros">
+      <span><b>${g1(t.p)}</b>protein</span><span><b>${g1(t.c)}</b>carbs</span><span><b>${g1(t.f)}</b>fat</span><span><b>${g1(t.fi)}</b>fibre</span>
+    </div>
+    <button type="button" class="blob-btn" id="addPlate">Add to my plate</button>
+    <p class="total-note">Approximate, per serving.${cur.allergens.length?' Contains: '+cur.allergens.join(', ')+'.':''}</p>`;
+  $('addPlate').onclick = ()=>{ plate.push({name:plateName(), m:total()}); renderPlate(); $('plate').scrollIntoView({behavior:'smooth',block:'nearest'}); };
+}
+
+function renderCalc(){
+  const cc=$('catChips'); cc.innerHTML='';
+  MENU.forEach((c,i)=>cc.appendChild(press('chip', c.category, i===catIdx, ()=>pickDish(c.items[0]))));
+  const row=$('dishRow'), keep=row.scrollLeft, same=row.dataset.cat===String(catIdx);
+  row.innerHTML=''; row.dataset.cat=catIdx;
+  MENU[catIdx].items.forEach(i=>{
+    const s = i.sizes ? Object.keys(i.sizes)[0] : '';
+    row.appendChild(press('dish', `<span class="blob"><img src="${IMG_BASE+itemImg(i,s)}" alt="" loading="lazy"></span><b>${i.name}</b><small>${whole(itemMacros(i,s).k)} kcal</small>`, i===cur, ()=>pickDish(i)));
+  });
+  row.scrollLeft = same?keep:0;
+  renderOptions(); renderTotal();
+}
+
+function renderOptions(){
+  const box=$('calcOptions'); box.innerHTML=''; let step=2;
+  const block=(title)=>{ box.appendChild(el('h2',null,`${step++}. ${title}`)); const c=el('div','chips'); box.appendChild(c); return c; };
+  if(cur.sizes){
+    const c=block('Pick a size');
+    Object.keys(cur.sizes).forEach(n=>c.appendChild(press('chip', `${n}<small>${whole(cur.sizes[n].macros.k)} kcal</small>`, n===size, ()=>{ size=n; renderCalc(); })));
+  }
+  (cur.groups||[]).forEach(g=>{
+    const opts=usable(g); if(!opts.length) return;
+    const c=block(g.label);
+    opts.forEach(o=>{
+      let note;
+      if(g.key==='rice') note = o.n===g.base ? 'comes with it' : (d=>(d>0?'+':'')+d+' kcal')(Math.round(o.m.k-g.baseM.k));
+      else note = '+'+whole(o.m.k)+' kcal';
+      c.appendChild(press('chip', `${o.n}<small>${note}</small>`, sel[g.key].has(o.n), ()=>{
+        const set=sel[g.key];
+        if(set.has(o.n)){ if(g.key!=='rice') set.delete(o.n); }
+        else { if(g.single) set.clear(); set.add(o.n); }
+        renderOptions(); renderTotal();
+      }));
+    });
+  });
+}
+
+function renderPlate(){
+  const box=$('plate'); box.innerHTML='';
+  if(!plate.length) return;
+  const t=plate.reduce((s,x)=>sumM(s,x.m), ZERO_M);
+  box.appendChild(el('h2',null,'My plate'));
+  const ul=el('ul');
+  plate.forEach((x,i)=>{
+    const li=el('li',null,`<span>${x.name}</span><span>${whole(x.m.k)} kcal · ${g1(x.m.p)} protein</span>`);
+    const b=el('button',null,'✕'); b.type='button'; b.setAttribute('aria-label','Remove '+x.name); b.onclick=()=>{ plate.splice(i,1); renderPlate(); };
+    li.appendChild(b); ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  box.appendChild(el('p','plate-total',`<b>${whole(t.k)} kcal</b> · ${g1(t.p)} protein · ${g1(t.c)} carbs · ${g1(t.f)} fat · ${g1(t.fi)} fibre`));
+}
+
+const tabsEl=$('tabs'), menuEl=$('menu');
 MENU.forEach((cat,i)=>{
-  const tab = document.createElement('div');
-  tab.className = 'tab' + (i===0?' active':'');
-  tab.textContent = cat.category;
-  tab.onclick = ()=>{
-    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-    tab.classList.add('active');
-    document.getElementById('cat-'+i).scrollIntoView({behavior:'smooth', block:'start'});
-  };
+  const tab=press('tab', cat.category, false, ()=>$('cat-'+i).scrollIntoView({behavior:'smooth'}));
   tabsEl.appendChild(tab);
-
-  const section = document.createElement('div');
-  section.className = 'cat-section';
-  section.id = 'cat-'+i;
-  section.innerHTML = `<div class="cat-title">${cat.category}</div>`;
-
+  const section=el('div','cat-section'); section.id='cat-'+i;
+  section.appendChild(el('h3','cat-title',cat.category));
   cat.items.forEach(item=>{
-    item.category = cat.category;
-    const card = document.createElement('div');
-    card.className = 'item-card';
-    const isSized = !!item.sizes;
-    const firstSize = isSized ? Object.keys(item.sizes)[0] : null;
-    const displayPrice = isSized ? item.sizes[firstSize].price : item.price;
-    const hasCustom = (item.groups && item.groups.length>0) || (item.remove && item.remove.length>0) || isSized;
-    const allergenText = (item.allergens && item.allergens.length) ? `<b>Contains:</b> ${item.allergens.join(', ')}` : `<b>Allergens:</b> none listed`;
-    card.innerHTML = `
-      ${item.img?`<div class="item-media"><img src="${IMG_BASE+item.img}" alt="${item.name}" width="128" height="128" loading="lazy" decoding="async"></div>`:''}
+    const first=item.sizes?Object.keys(item.sizes)[0]:'';
+    const price=item.sizes?item.sizes[first].price:item.price;
+    const card=el('article','item-card',`
+      <div class="item-media"><img src="${IMG_BASE+item.img}" alt="${item.name}" width="200" height="200" loading="lazy"></div>
       <div class="item-left">
         <span class="veg-dot${item.veg?'':' nonveg'}"></span><span class="item-name">${item.name}</span>
-        <div class="item-price num">₹${displayPrice}${isSized?` <span class="size-tag">(${firstSize})</span>`:(item.vtag?` <span class="size-tag">· ${item.vtag}</span>`:'')}</div>
+        <div class="item-price">₹${price}${first?` <span class="size-tag">(${first})</span>`:(item.vtag?` <span class="size-tag">· ${item.vtag}</span>`:'')} <span class="size-tag">· ${whole(itemMacros(item,first).k)} kcal</span></div>
         <div class="item-desc">${item.desc||''}</div>
-        <div class="item-allergen">${allergenText}</div>
-        ${item.note?`<div class="item-note">${item.note}</div>`:''}
-      </div>
-      <button class="add-btn">${hasCustom?'Customise':'Add'}</button>
-    `;
-    card.querySelector('.add-btn').onclick = ()=>openSheet(item);
+        <div class="item-allergen">${item.allergens.length?'<b>Contains:</b> '+item.allergens.join(', '):'<b>Allergens:</b> none listed'}</div>
+      </div>`);
+    const b=el('button','count-btn','Count it'); b.type='button';
+    b.onclick=()=>{ pickDish(item); document.querySelector('.calc').scrollIntoView({behavior:'smooth'}); };
+    card.querySelector('.item-left').appendChild(b);
     section.appendChild(card);
   });
   menuEl.appendChild(section);
 });
 
-const overlay = document.getElementById('overlay');
-const sheetBody = document.getElementById('sheetBody');
-const sheetTitle = document.getElementById('sheetTitle');
-const qtyVal = document.getElementById('qtyVal');
-const addItemBtn = document.getElementById('addItemBtn');
-
-/* ---- Nutrition calculator ----
-   Totals the dish (at the chosen size) plus every add-on picked. A rice swap counts as the difference
-   from the bowl's own rice, and only where the sheet gives us that rice (Regular Mexican and Pesto bowls). */
-const sumM = (a,b)=>({k:a.k+b.k, p:a.p+b.p, c:a.c+b.c, f:a.f+b.f, fi:a.fi+b.fi});
-const subM = (a,b)=>({k:a.k-b.k, p:a.p-b.p, c:a.c-b.c, f:a.f-b.f, fi:a.fi-b.fi});
-const ZERO_M = {k:0,p:0,c:0,f:0,fi:0};
-const itemMacros = (item,size)=> item.sizes ? item.sizes[size].macros : item.macros;
-const itemImg = (item,size)=> item.sizes ? (item.sizes[size].img || item.img) : item.img;
-const itemDesc = (item,size)=> item.sizes ? item.sizes[size].desc : item.desc;
-
-function calcNutrition(item, size, sel, removed){
-  const parts = [{label: item.name + (item.sizes?` (${size})`:''), m: itemMacros(item,size)}];
-  let swapSkipped = false;
-  const noData = [];
-  (item.groups||[]).forEach(grp=>{
-    const set = sel[grp.key];
-    if(!set || !set.size) return;
-    grp.options.forEach(opt=>{
-      if(!set.has(opt.n)) return;
-      if(grp.key==='rice'){
-        if(opt.n===grp.base) return;
-        if(grp.baseM) parts.push({label:`${opt.n}, instead of ${grp.base}`, m: subM(opt.m, grp.baseM)});
-        else swapSkipped = true;
-      } else if(!opt.m){
-        noData.push(opt.n);
-      } else {
-        parts.push({label: opt.n, m: opt.m});
-      }
-    });
-  });
-  const total = parts.reduce((s,x)=>sumM(s,x.m), ZERO_M);
-  return {parts, total, swapSkipped, noData, hasRemovals: !!(removed && removed.size)};
-}
-
-const macroLine = m => `<span>P ${fmt(Math.max(0,m.p))}g</span><span>C ${fmt(Math.max(0,m.c))}g</span><span>F ${fmt(Math.max(0,m.f))}g</span><span>Fibre ${fmt(Math.max(0,m.fi))}g</span>`;
-
-function renderNutrition(){
-  const el = document.getElementById('nutritionBox');
-  if(!el || !currentItem) return;
-  const wasOpen = !!el.querySelector('details[open]');
-  const n = calcNutrition(currentItem, currentSize, currentSel, currentRemove);
-  const t = n.total;
-  const kcal = Math.max(0, kcalOf(t));
-  const notes = [];
-  if(n.hasRemovals) notes.push('Ingredients you remove are not subtracted from these numbers.');
-  if(n.noData.length) notes.push(`Not counted (no nutrition data yet): ${n.noData.join(', ')}.`);
-  if(n.swapSkipped) notes.push('The rice swap is not reflected in these numbers.');
-  notes.push('Approximate values per serving. ');
-  el.innerHTML = `
-    <div class="callout-label">🔥 Nutrition calculator${currentItem.sizes?` (${currentSize})`:''}</div>
-    <div class="nut-kcal num">${kcal}<small>kcal${currentQty>1?' per serving':''}</small></div>
-    <div class="macro-row">${macroLine(t)}</div>
-    ${currentQty>1?`<div class="nut-multi"><b>Total for ${currentQty}</b><div class="macro-row"><span>${Math.max(0,kcalOf({k:t.k*currentQty}))} kcal</span>${macroLine({p:t.p*currentQty,c:t.c*currentQty,f:t.f*currentQty,fi:t.fi*currentQty})}</div></div>`:''}
-    ${n.parts.length>1?`<details${wasOpen?' open':''}><summary>See what's counted</summary><ul class="nut-lines">${n.parts.map(x=>`<li><span>${x.label}</span><span class="num">${x.m.k?(kcalOf(x.m)>=0?'+':'')+kcalOf(x.m):'0'} kcal</span></li>`).join('')}</ul></details>`:''}
-    <div class="nut-note">${notes.join(' ')}</div>`;
-}
-
-function setSheetVisual(){
-  const img = itemImg(currentItem, currentSize);
-  const hero = document.getElementById('sheetHero');
-  hero.style.display = img ? '' : 'none';
-  if(img) hero.innerHTML = `<img src="${IMG_BASE+img}" alt="${currentItem.name}" decoding="async">`;
-  document.getElementById('sheetDesc').textContent = itemDesc(currentItem, currentSize) || '';
-}
-
-function openSheet(item){
-  currentItem = item;
-  currentSel = {};
-  currentRemove = new Set();
-  currentQty = 1;
-  currentSize = item.sizes ? Object.keys(item.sizes)[0] : '';
-  qtyVal.textContent = '1';
-  sheetTitle.textContent = item.name;
-  sheetBody.innerHTML = '';
-
-  const hero = document.createElement('div'); hero.className = 'sheet-hero'; hero.id = 'sheetHero';
-  sheetBody.appendChild(hero);
-  const descEl = document.createElement('div'); descEl.className = 'sheet-desc'; descEl.id = 'sheetDesc';
-  sheetBody.appendChild(descEl);
-  setSheetVisual();
-
-  if(item.sizes){
-    const g = document.createElement('div'); g.className='group';
-    g.innerHTML = `<div class="group-label">🍽️ Size</div>`;
-    Object.keys(item.sizes).forEach((sizeName, idx)=>{
-      const s = item.sizes[sizeName];
-      const row = document.createElement('label'); row.className='option-row';
-      row.innerHTML = `<span class="opt-left"><input type="radio" name="sizeChoice" ${idx===0?'checked':''}> ${sizeName} <span class="size-macro num">(${kcalOf(s.macros)} kcal)</span></span><span class="opt-price num">₹${s.price}</span>`;
-      row.querySelector('input').onchange = ()=>{ currentSize = sizeName; setSheetVisual(); updateAddButton(); renderNutrition(); };
-      g.appendChild(row);
-    });
-    sheetBody.appendChild(g);
-  }
-
-  // Nutrition calculator: totals the dish plus everything picked below, and updates live.
-  const nutritionBox = document.createElement('div');
-  nutritionBox.className = 'info-callout nutrition';
-  nutritionBox.id = 'nutritionBox';
-  sheetBody.appendChild(nutritionBox);
-
-  const allergenBox = document.createElement('div');
-  allergenBox.className = 'info-callout allergen';
-  allergenBox.innerHTML = `<div class="callout-label">⚠️ Allergens</div><div>${(item.allergens&&item.allergens.length)?item.allergens.join(', '):'None listed for this dish'}</div>`;
-  sheetBody.appendChild(allergenBox);
-
-  if(item.remove && item.remove.length){
-    const g = document.createElement('div'); g.className='group';
-    g.innerHTML = `<div class="group-label">✏️ Customise (free)</div>`;
-    item.remove.forEach(r=>{
-      const row = document.createElement('label'); row.className='option-row';
-      row.innerHTML = `<span class="opt-left"><input type="checkbox" data-remove="${r}"> ${r}</span><span class="opt-price free">Free</span>`;
-      row.querySelector('input').onchange = e=>{
-        if(e.target.checked) currentRemove.add(r); else currentRemove.delete(r);
-        renderNutrition();
-      };
-      g.appendChild(row);
-    });
-    sheetBody.appendChild(g);
-  }
-
-  (item.groups||[]).forEach(grp=>{
-    currentSel[grp.key] = new Set();
-    const g = document.createElement('div'); g.className='group';
-    const subText = grp.freeCount ? `${grp.freeCount} ${grp.noun||'sauce'}${grp.freeCount>1?'s':''} free${grp.defaults&&grp.defaults.length?', already added for you. Swap it for any other, no extra charge':'. Pick any, even the priciest'}` : (grp.sub||'');
-    g.innerHTML = `<div class="group-label">${grp.icon||''} ${grp.label}</div>${subText?`<div class="group-sub">${subText}</div>`:''}`;
-    grp.options.forEach(opt=>{
-      const row = document.createElement('label'); row.className='option-row';
-      row.innerHTML = `<span class="opt-left"><input type="checkbox" data-group="${grp.key}" data-opt="${opt.n}" data-price="${opt.p}"> ${opt.n}</span><span class="opt-price num${opt.p?'':' free'}" data-pricelabel>${opt.p?'+₹'+opt.p:'Free'}</span>`;
-      row.querySelector('input').onchange = (e)=>{
-        if(grp.required && grp.single && !e.target.checked){ e.target.checked = true; return; }
-        if(grp.single && e.target.checked){
-          currentSel[grp.key].clear();
-          g.querySelectorAll('input').forEach(inp=>{ if(inp!==e.target) inp.checked = false; });
-        }
-        // Picking something else while only the included default is selected swaps it out (free swap).
-        if(grp.defaults && grp.defaults.length && e.target.checked && !grp.defaults.includes(opt.n)){
-          const sel = currentSel[grp.key];
-          if(grp.defaults.every(d=>sel.has(d)) && sel.size===grp.defaults.length){
-            grp.defaults.forEach(d=>{
-              sel.delete(d);
-              const di = g.querySelector(`input[data-opt="${d}"]`); if(di) di.checked = false;
-            });
-          }
-        }
-        toggleOption(grp.key, opt.n, e.target.checked);
-        renderFreeDipsPricing(grp, g);
-        updateAddButton();
-        renderNutrition();
-      };
-      g.appendChild(row);
-    });
-    (grp.defaults||[]).forEach(dn=>{
-      const inp = g.querySelector(`input[data-opt="${dn}"]`);
-      if(inp){ inp.checked = true; currentSel[grp.key].add(dn); }
-    });
-    renderFreeDipsPricing(grp, g);
-    sheetBody.appendChild(g);
-  });
-
-  updateAddButton();
-  renderNutrition();
-  overlay.classList.add('open');
-  sheetBody.scrollTop = 0;
-}
-
-function toggleOption(groupKey, optName, on){
-  const set = currentSel[groupKey];
-  if(on) set.add(optName); else set.delete(optName);
-}
-
-// The free pick(s) go to the most expensive of what was chosen, so a customer can swap to any sauce at no extra charge.
-function freePicks(grp, sel){
-  return grp.options.filter(o=>sel.has(o.n)).sort((a,b)=>b.p-a.p).slice(0, grp.freeCount);
-}
-
-function renderFreeDipsPricing(grp, groupEl){
-  if(!grp.freeCount) return;
-  const sel = currentSel[grp.key];
-  const freeNames = new Set(freePicks(grp, sel).map(o=>o.n));
-  groupEl.querySelectorAll('.option-row').forEach(row=>{
-    const input = row.querySelector('input');
-    const optName = input.dataset.opt;
-    const priceLabel = row.querySelector('[data-pricelabel]');
-    if(!sel.has(optName)){
-      priceLabel.textContent = '+₹'+input.dataset.price;
-      priceLabel.classList.remove('free');
-    } else if(freeNames.has(optName)){
-      priceLabel.textContent = 'Free';
-      priceLabel.classList.add('free');
-    } else {
-      priceLabel.textContent = '+₹'+input.dataset.price;
-      priceLabel.classList.remove('free');
-    }
-  });
-}
-
-function computeAddonsCost(item, sel){
-  let cost = 0;
-  (item.groups||[]).forEach(grp=>{
-    const set = sel[grp.key];
-    if(!set) return;
-    if(grp.freeCount){
-      const free = new Set(freePicks(grp, set).map(o=>o.n));
-      grp.options.forEach(o=>{ if(set.has(o.n) && !free.has(o.n)) cost += o.p; });
-    } else {
-      grp.options.forEach(o=>{ if(set.has(o.n)) cost += o.p; });
-    }
-  });
-  return cost;
-}
-
-function currentUnitTotal(){
-  const base = currentItem.sizes ? currentItem.sizes[currentSize].price : currentItem.price;
-  return base + computeAddonsCost(currentItem, currentSel);
-}
-
-function updateAddButton(){
-  const unit = currentUnitTotal();
-  addItemBtn.textContent = `Add Item | ₹${unit * currentQty}`;
-}
-
-document.getElementById('qtyMinus').onclick = ()=>{ if(currentQty>1){currentQty--; qtyVal.textContent=currentQty; updateAddButton(); renderNutrition();} };
-document.getElementById('qtyPlus').onclick = ()=>{ currentQty++; qtyVal.textContent=currentQty; updateAddButton(); renderNutrition(); };
-document.getElementById('sheetClose').onclick = ()=> overlay.classList.remove('open');
-overlay.onclick = (e)=>{ if(e.target===overlay) overlay.classList.remove('open'); };
-
-addItemBtn.onclick = ()=>{
-  const missing = (currentItem.groups||[]).find(g=>g.min && currentSel[g.key].size < g.min);
-  if(missing){ alert('Please pick at least one from '+missing.label+'.'); return; }
-  const over = (currentItem.groups||[]).find(g=>g.max && currentSel[g.key].size > g.max);
-  if(over){ alert('Pick up to '+over.max+' from '+over.label+'.'); return; }
-  const selCopy = {};
-  Object.keys(currentSel).forEach(k=> selCopy[k] = new Set(currentSel[k]));
-  const unit = currentUnitTotal();
-  const nut = calcNutrition(currentItem, currentSize, currentSel, currentRemove).total;
-  cart.push({
-    itemId: currentItem.id,
-    name: currentItem.name + (currentItem.sizes ? ` (${currentSize})` : ''),
-    category: currentItem.category,
-    unit: unit,
-    nut: nut,
-    qty: currentQty,
-    selections: selCopy,
-    groups: currentItem.groups||[],
-    removed: new Set(currentRemove),
-  });
-  overlay.classList.remove('open');
-  renderCartBar();
-};
-
-const cartOverlay = document.getElementById('cartOverlay');
-const cartBar = document.getElementById('cartBar');
-const cartList = document.getElementById('cartList');
-const cartNutritionEl = document.getElementById('cartNutrition');
-const cartChargesEl = document.getElementById('cartCharges');
-const checkoutFoot = document.getElementById('checkoutFoot');
-const howNote = document.getElementById('howNote');
-
-/* ---- Ordering happens on the apps; this page only builds a list to copy across. ---- */
-const APPS = {
-  ownly:  {label:'Ownly',  url:'https://ownly.food/app/brand/BR510232'},
-  zomato: {label:'Zomato', url:'https://zomato.onelink.me/xqzv/0hrv7rhu'},
-};
-const DIRECT_MIN = 2000; // direct website orders only ABOVE this
-const PHONE = '7207913443';
-document.querySelectorAll('[data-app="zomato"]').forEach(a=>{ if(APPS.zomato.url){ a.href = APPS.zomato.url; a.hidden = false; } });
-
-function renderCartBar(){
-  const count = cart.reduce((s,c)=>s+c.qty,0);
-  const total = cartSubtotal();
-  document.getElementById('cbCount').textContent = count;
-  document.getElementById('cbTotal').textContent = '₹'+total;
-  cartBar.classList.toggle('show', count>0);
-  document.getElementById('cbPrompt').textContent = total > DIRECT_MIN ? 'Yay! You can send this to us on WhatsApp.' : `₹${DIRECT_MIN+1-total} more to order from us directly.`;
-  const sc = document.getElementById('stickyCart');
-  sc.style.display = count>0 ? 'flex' : 'none';
-  document.getElementById('scText').textContent = count+' item'+(count>1?'s':'')+' · ₹'+total;
-}
-const cartSubtotal = ()=> cart.reduce((s,c)=>s+c.unit*c.qty,0);
-
-document.getElementById('cartBarInner').onclick = ()=>{ renderCartDrawer(); cartOverlay.classList.add('open'); };
-document.getElementById('stickyCart').onclick = ()=>{ renderCartDrawer(); cartOverlay.classList.add('open'); };
-document.getElementById('cartClose').onclick = ()=> cartOverlay.classList.remove('open');
-cartOverlay.onclick = (e)=>{ if(e.target===cartOverlay) cartOverlay.classList.remove('open'); };
-
-function cartDetailParts(c){
-  const parts = [];
-  (c.groups||[]).forEach(g=>{
-    const set = c.selections[g.key];
-    if(set && set.size) parts.push(`${g.label}: ${[...set].join(', ')}`);
-  });
-  if(c.removed && c.removed.size) parts.push([...c.removed].join(', '));
-  return parts;
-}
-function orderText(){
-  const lines = cart.map(c=>[`${c.qty} x ${c.name}`, ...cartDetailParts(c).map(p=>'   - '+p)].join('\n'));
-  return `My Zoco order\n${lines.join('\n')}`;
-}
-function copyText(t){
-  if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
-  return new Promise((ok,no)=>{
-    const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
-    const done = document.execCommand('copy'); a.remove(); done ? ok() : no();
-  });
-}
-
-function waText(){
-  const lines = cart.map(c=>[`${c.qty} x ${c.name} (₹${c.unit*c.qty})`, ...cartDetailParts(c).map(p=>'   - '+p)].join('\n'));
-  return `Hi Zoco! I'd like to order:\n\n${lines.join('\n')}\n\nMenu total: ₹${cartSubtotal()} (before taxes and delivery)\n\nName:\nDelivery address:`;
-}
-
-function renderFoot(){
-  checkoutFoot.querySelectorAll('.order-btn').forEach(b=>b.remove());
-  const total = cartSubtotal(), direct = total > DIRECT_MIN;
-  howNote.innerHTML = direct
-    ? `<div class="goal">🎉 You're above ₹2,000. Send us your list on WhatsApp and we'll confirm the final price and delivery.</div>`
-    : `<div class="goal">We accept direct website orders only above ₹2,000. Add ₹${DIRECT_MIN+1-total} more, or order on Ownly or Zomato.<div class="goal-bar"><i style="width:${Math.min(100,total/DIRECT_MIN*100)}%"></i></div></div><p style="margin-top:10px">The apps can't read your list, so we copy it for you. Add the same items there and pay.</p>`;
-  const add = (tag, text, cls, href)=>{
-    const b = document.createElement(tag); b.className = 'order-btn'+cls; b.textContent = text;
-    if(href){ b.href = href; if(href.startsWith('http')){ b.target = '_blank'; b.rel = 'noopener'; } }
-    checkoutFoot.appendChild(b); return b;
-  };
-  if(direct){
-    add('a','Send my order on WhatsApp',' wa',`https://wa.me/91${PHONE}?text=${encodeURIComponent(waText())}`);
-    return;
-  }
-  Object.values(APPS).filter(a=>a.url).forEach(app=>{
-    const link = add('a', `Copy list & open ${app.label}`, '', app.url);
-    link.onclick = ()=>{ copyText(orderText()).then(()=>{ link.textContent = `Copied. Opening ${app.label}…`; }).catch(()=>{ link.textContent = `Open ${app.label} (copy failed)`; }); };
-  });
-}
-
-function renderCartDrawer(){
-  cartList.innerHTML = '';
-  const has = cart.length>0;
-  cartNutritionEl.style.display = has ? 'block' : 'none';
-  cartChargesEl.style.display = has ? 'block' : 'none';
-  checkoutFoot.style.display = has ? 'flex' : 'none';
-  if(!has){ cartList.innerHTML = '<div class="empty-cart">Your list is empty. Add something delicious.</div>'; return; }
-  cart.forEach((c,idx)=>{
-    const row = document.createElement('div'); row.className='cart-row';
-    const detailParts = cartDetailParts(c);
-    row.innerHTML = `
-      <div class="cart-row-top"><span>${c.name} × ${c.qty}</span><span class="num">₹${c.unit*c.qty}</span></div>
-      ${detailParts.length?`<div class="cart-row-detail">${detailParts.join(' · ')}</div>`:''}
-      <div class="cart-row-detail num">≈ ${Math.max(0,kcalOf(c.nut))} kcal each · P ${fmt(Math.max(0,c.nut.p))}g · C ${fmt(Math.max(0,c.nut.c))}g · F ${fmt(Math.max(0,c.nut.f))}g</div>
-      <div class="cart-row-bottom"><button class="remove-link">Remove</button></div>`;
-    row.querySelector('.remove-link').onclick = ()=>{ cart.splice(idx,1); renderCartDrawer(); renderCartBar(); };
-    cartList.appendChild(row);
-  });
-  const orderNut = cart.reduce((s,c)=>sumM(s,{k:c.nut.k*c.qty,p:c.nut.p*c.qty,c:c.nut.c*c.qty,f:c.nut.f*c.qty,fi:c.nut.fi*c.qty}), ZERO_M);
-  cartNutritionEl.innerHTML = `<div class="callout-label">🔥 Nutrition for your whole order</div><div class="macro-row"><span>${Math.max(0,kcalOf(orderNut))} kcal</span>${macroLine(orderNut)}</div>`;
-  cartChargesEl.innerHTML = `<div class="charge-row total"><span>Menu total</span><span class="num">₹${cartSubtotal()}</span></div><div class="charge-note">Taxes and delivery are extra.</div>`;
-  renderFoot();
-}
+pickDish(MENU.flatMap(c=>c.items).find(i=>i.name==='Mexican Bowl - Chicken'));
 </script>
+<script src="js/melt.js?v=20261228c"></script>
 </body>
 </html>

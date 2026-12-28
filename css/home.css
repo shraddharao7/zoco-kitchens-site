@@ -582,20 +582,6 @@ h2,.cat-title,.hx-pillar b,.zh-role-top h3{font-family:var(--font-display)!impor
 .zh-pill,.zh-nav{letter-spacing:.06em}
 .zh-eyebrow,.px-eyebrow{letter-spacing:.14em;font-weight:700}
 .zh-header{border-bottom:3px solid var(--indigo)}
-/* sticker-like cards */
-.hx-pillar,.hx-step,.px-card,.px-bigcard,.hx-ownly,.hx-loyal-copy,.zh-role,.zh-cater-why-col{border:3px solid var(--indigo);box-shadow:8px 8px 0 var(--indigo)}
-.hx-build .hx-step{border-color:#fff;box-shadow:8px 8px 0 var(--magenta)}
-.hx-pillar,.hx-step,.px-card{transition:transform .2s}
-.hx-pillar:nth-child(odd),.px-card:nth-child(odd){transform:rotate(-1.2deg)}
-.hx-pillar:nth-child(even),.px-card:nth-child(even){transform:rotate(1.2deg)}
-.hx-pillar:hover,.px-card:hover,.hx-step:hover{transform:rotate(0) translateY(-6px)}
-.hx-fav{border:3px solid var(--indigo);box-shadow:8px 8px 0 var(--indigo);transition:transform .2s}
-.hx-fav:nth-child(odd){transform:rotate(-1deg)}.hx-fav:nth-child(even){transform:rotate(1deg)}
-.hx-fav:hover{transform:rotate(0) scale(1.02)}
-.hx-tile,.px-strip img{border:4px solid #fff}
-.hx-tile-a{transform:rotate(2deg)}.hx-tile-b{transform:rotate(-2deg)}
-.px-strip img:nth-child(odd){transform:rotate(-5deg)}.px-strip img:nth-child(even){transform:rotate(5deg)}
-.hx-loyal{gap:26px}.hx-fav-grid,.hx-pillars,.hx-build-grid,.px-cards3,.px-cards4,.px-two{gap:26px}
 /* wavy bottom edge on the colour blocks */
 .hx-marquee{transform:rotate(-1.4deg) scale(1.03);border-block:3px solid var(--indigo);position:relative;z-index:3}
 /* illustration stamps */
