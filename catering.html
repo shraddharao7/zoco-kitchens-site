@@ -7,7 +7,7 @@
 <meta name="description" content="Zoco Experiences: Middle Eastern and Mexican grazing tables, crafted around your choice, styled, set up and served at your home in Hyderabad.">
 <link rel="icon" href="brand/favicon.png">
 <link rel="preload" href="fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/exp.css?v=20261228d">
+<link rel="stylesheet" href="css/exp.css?v=20261228e">
 </head>
 <body>
 
@@ -41,10 +41,12 @@
   <p class="lead">One long table. Silky mezze beside smoky tacos, saffron medovik by candlelight, and nothing that needs you in the kitchen.</p>
 </section>
 
-<section class="gallery" id="table">
-  <figure class="g1"><img src="img/exp/table-window.jpg" alt="The grazing table set by a window at night" loading="lazy"><figcaption>Set against the city lights</figcaption></figure>
-  <figure class="g2"><img src="img/exp/bites.jpg" alt="Chaat bites, jalapeño poppers and pesto focaccia" loading="lazy"><figcaption>Chaat bites, poppers, pesto focaccia</figcaption></figure>
-  <figure class="g3"><img src="img/exp/salads.jpg" alt="Mexican corn salad, chickpea salad and olives" loading="lazy"><figcaption>Mexican corn salad and olives</figcaption></figure>
+<section class="book-sec" id="table">
+  <p class="kicker">Gallery</p>
+  <h2>Inspiration for your <em>next event.</em></h2>
+  <div class="book" id="book" tabindex="0" aria-label="Photo flipbook. Use the arrow keys to turn pages."></div>
+  <div class="book-nav"><button type="button" id="bprev" aria-label="Previous page">&larr;</button><span id="bcount" aria-live="polite"></span><button type="button" id="bnext" aria-label="Next page">&rarr;</button></div>
+  <template id="bpages"><div class="pg cover"><small>Zoco Experiences</small><h3>The<br><em>Table Book</em></h3><span>Turn the page</span></div><div class="pg framed"><img data-src="img/exp/book/above.jpg" alt="The whole table, from above"><p>The whole table, from above</p></div><div class="pg photo"><img data-src="img/exp/book/window.jpg" alt="Set against the city lights"><p>Set against the city lights</p></div><div class="pg photo"><img data-src="img/exp/book/quesadillas.jpg" alt="Quesadillas, tiered, with tuberoses"><p>Quesadillas, tiered, with tuberoses</p></div><div class="pg photo"><img data-src="img/exp/book/chaat.jpg" alt="Street style chaat bites"><p>Street style chaat bites</p></div><div class="pg framed"><img data-src="img/exp/book/spread.jpg" alt="Chaat bites, jalapeño poppers, pesto focaccia"><p>Chaat bites, jalapeño poppers, pesto focaccia</p></div><div class="pg photo"><img data-src="img/exp/book/kataifi.jpg" alt="Paneer kataifi in lettuce cups"><p>Paneer kataifi in lettuce cups</p></div><div class="pg photo"><img data-src="img/exp/book/fruit.jpg" alt="Fruit, cheese and honey"><p>Fruit, cheese and honey</p></div><div class="pg photo"><img data-src="img/exp/book/hummus.jpg" alt="A selection of hummus"><p>A selection of hummus</p></div><div class="pg photo"><img data-src="img/exp/book/focaccia.jpg" alt="Pesto and sundried tomato focaccia"><p>Pesto and sundried tomato focaccia</p></div><div class="pg photo"><img data-src="img/exp/book/falafel.jpg" alt="Falafel bites on the curved tiers"><p>Falafel bites on the curved tiers</p></div><div class="pg photo"><img data-src="img/exp/book/fruit-bowls.jpg" alt="Grapes, orange, pineapple and cheese"><p>Grapes, orange, pineapple and cheese</p></div><div class="pg photo"><img data-src="img/exp/book/desserts.jpg" alt="The dessert corner"><p>The dessert corner</p></div><div class="pg photo"><img data-src="img/exp/book/medovik.jpg" alt="Saffron medovik and cinnamon tres leches"><p>Saffron medovik and cinnamon tres leches</p></div><div class="pg photo"><img data-src="img/exp/book/brownies.jpg" alt="Kunafa brownie bites"><p>Kunafa brownie bites</p></div><div class="pg cover end"><h3>Yours<br><em>next?</em></h3><a class="btn solid" href="https://wa.me/917207913443?text=Hi%20Zoco%2C%20I%20saw%20your%20gallery%20and%20would%20like%20to%20plan%20a%20grazing%20table." target="_blank" rel="noopener">Plan it on WhatsApp</a></div></template>
 </section>
 
 <section class="hosts">
@@ -153,6 +155,42 @@
     document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected', x===b));
     document.querySelectorAll('.course').forEach(c=>c.classList.toggle('on', c.id===b.dataset.t));
   };
+
+  // Flipbook: two-page spread on wide screens, one page at a time on phones.
+  (function(){
+    const book=document.getElementById('book'), pages=[...document.getElementById('bpages').content.children];
+    const wide=matchMedia('(min-width: 800px)'); let leaves=[], k=0, page=0;
+    function build(){
+      book.innerHTML=''; leaves=[]; const step=wide.matches?2:1;
+      for(let i=0;i<pages.length;i+=step){
+        const leaf=document.createElement('div'); leaf.className='leaf';
+        for(let f=0;f<2;f++){ const face=document.createElement('div'); face.className='face '+(f?'back':'front');
+          if(f<step && pages[i+f]) face.appendChild(pages[i+f].cloneNode(true)); leaf.appendChild(face); }
+        book.appendChild(leaf); leaves.push(leaf);
+      }
+      k=wide.matches?Math.ceil(page/2):page; show();
+    }
+    const max=()=>wide.matches?leaves.length:leaves.length-1;
+    function show(){
+      k=Math.max(0,Math.min(k,max()));
+      leaves.forEach((l,i)=>{ const t=i<k; l.classList.toggle('turned',t); l.style.zIndex=t?i+1:leaves.length-i;
+        if(Math.abs(i-k)<=2) l.querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src');}); });
+      book.classList.toggle('closed-front',k===0); book.classList.toggle('closed-back',wide.matches&&k===leaves.length);
+      page=wide.matches?Math.max(0,2*k-1):k;
+      const n=pages.length;
+      document.getElementById('bcount').textContent=!wide.matches?(k+1)+' / '+n:k===0?'Cover':k===leaves.length?n+' / '+n:(2*k)+'\u2013'+(2*k+1)+' / '+n;
+      document.getElementById('bprev').disabled=k===0; document.getElementById('bnext').disabled=k===max();
+    }
+    const go=d=>{ k+=d; show(); };
+    document.getElementById('bprev').onclick=()=>go(-1); document.getElementById('bnext').onclick=()=>go(1);
+    book.onkeydown=e=>{ if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); };
+    let x0=null, swiped=false;
+    book.onpointerdown=e=>{ x0=e.clientX; swiped=false; };
+    book.onpointerup=e=>{ if(x0===null) return; const d=e.clientX-x0; x0=null; if(Math.abs(d)>40){ swiped=true; go(d<0?1:-1); } };
+    book.onclick=e=>{ if(swiped||e.target.closest('a')) return; const r=book.getBoundingClientRect();
+      go(e.clientX-r.left > r.width*(wide.matches?.5:.3) ? 1 : -1); };
+    wide.onchange=build; build();
+  })();
 
   // Reuses the same Apps Script endpoint as the order backend; the script
   // routes rows to a separate "Catering Leads" tab based on the `type` field.
