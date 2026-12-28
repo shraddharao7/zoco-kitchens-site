@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/home/mexican-bowl-chicken-regular.jpg" as="image">
 <link rel="stylesheet" href="css/home.css?v=20261228f">
-<link rel="stylesheet" href="css/melt.css?v=20261228f">
+<link rel="stylesheet" href="css/index.css?v=3">
 </head>
 <body class="zh">
 
@@ -26,141 +26,62 @@
   <button class="zh-burger" id="zhBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 
-<section class="hx-hero melt">
-  <div class="hx-hero-copy">
-    <h1 class="hx-hero-title"><span>never</span><span>eat</span><span>boring!</span></h1>
-    <p class="hx-hero-p">Big Mexican and Mediterranean flavour, loads of protein, zero sad salads.</p>
-    <div class="hx-hero-cta">
-      <a href="menu.html#calc" class="zh-pill hx-pill-light">Build my plate</a>
-      <a href="#favourites" class="zh-pill hx-pill-ghost">Show me the hits</a>
+<section class="n-hero">
+  <div class="n-hero-copy">
+    <h1><span>never</span> <span>eat</span> <span>boring!</span></h1>
+    <p>Big Mexican and Mediterranean flavour, loads of protein, zero sad salads.</p>
+    <div class="n-cta">
+      <a href="#perks" class="n-btn n-yellow">Order now</a>
+      <a href="menu.html#calc" class="n-btn n-line">Build my plate</a>
     </div>
-    <div class="hx-hero-meta">On Ownly and Zomato · 12pm to 12am, every day</div>
+    <small>On Ownly and Zomato · 12pm to 12am, every day</small>
   </div>
-  <div class="hx-collage" aria-hidden="false">
-    <figure class="hx-tile hx-tile-big"><img src="img/home/mexican-bowl-chicken-regular.jpg" alt="Mexican chicken bowl with rice, corn and fajita veggies" width="720" height="720" fetchpriority="high"></figure>
-    <figure class="hx-tile hx-tile-a"><img src="img/home/chicken-taco.jpg" alt="Three chicken tacos with lime" width="720" height="720"></figure>
-    <figure class="hx-tile hx-tile-b"><img src="img/home/chicken-shawarma-roll.jpg" alt="Chicken shawarma roll with fries and garlic sauce" width="720" height="720"></figure>
-    <div class="hx-sticker"><span>yum!</span></div>
-    <img class="zst" src="brand/stamps/chilli.webp" alt="" width="420" height="480" style="right:-18px;top:-30px;--r:12deg"><img class="zst" src="brand/stamps/lemon.webp" alt="" width="420" height="480" style="left:-34px;top:-24px;--r:-14deg">
-  </div>
-</section>
-
-<div class="hx-marquee" aria-hidden="true">
-  <div class="hx-marquee-track">
-    <span class="neb">never eat boring!</span><i>✦</i><span>halal</span><i>✦</i><span>protein-packed</span><i>✦</i><span>Mexican</span><i>✦</i><span>Mediterranean</span><i>✦</i>
-    <span class="neb">never eat boring!</span><i>✦</i><span>halal</span><i>✦</i><span>protein-packed</span><i>✦</i><span>Mexican</span><i>✦</i><span>Mediterranean</span><i>✦</i>
-  </div>
-</div>
-
-<section class="hx-perks melt" id="perks">
-  <div class="hx-perks-head">
-    <div class="zh-eyebrow">Hungry already?</div>
-    <h2 class="bend">Come and <span class="hx-glow">get it</span></h2>
-  </div>
-  <div class="hx-loyal">
-    <a class="hx-ownly" href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">
-      <img src="brand/ownly-qr.png" width="150" height="150" alt="QR code to order Zoco on Ownly" loading="lazy">
-      <div>
-        <div class="hx-loyal-tag">Solo cravings</div>
-        <h3>Order on Ownly</h3>
-        <p>Point your camera, or just tap.</p>
-      </div>
-    </a>
-    <a class="hx-ownly" href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener">
-      <img src="brand/zomato-qr.png" width="150" height="150" alt="QR code to order Zoco on Zomato" loading="lazy">
-      <div>
-        <div class="hx-loyal-tag">Sofa dinners</div>
-        <h3>Order on Zomato</h3>
-        <p>Point your camera, or just tap.</p>
-      </div>
-    </a>
+  <div class="n-wall">
+    <img src="img/home/mexican-bowl-chicken-regular.jpg" alt="Mexican chicken bowl" width="720" height="720" fetchpriority="high">
+    <img src="img/home/falafel-roll.jpg" alt="Falafel shawarma roll" width="720" height="720">
+    <img src="img/home/paneer-quesadilla-chipotle-sauce.jpg" alt="Paneer quesadilla with chipotle sauce" width="720" height="720">
+    <img src="img/home/chicken-shawarma-roll.jpg" alt="Chicken shawarma roll" width="720" height="720">
   </div>
 </section>
 
-<section class="bulk melt">
-  <h2 class="bend">ordering in bulk?</h2>
-  <p>Office lunch, house party, the whole cricket team. Send us a message on WhatsApp and we'll sort it out with you.</p>
-  <a class="blob-btn" href="https://wa.me/917207913443?text=Hi%20Zoco%21%20I%27d%20like%20to%20place%20a%20bulk%20order.%0A%0ADate%20needed%3A%0ANumber%20of%20people%3A%0AArea%3A" target="_blank" rel="noopener">WhatsApp us</a>
+<section class="n-order" id="perks">
+  <h2>Come and get it</h2>
+  <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener"><img src="brand/ownly-qr.png" width="96" height="96" alt="QR code for Zoco on Ownly"><span>Order on <b>Ownly</b></span></a>
+  <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener"><img src="brand/zomato-qr.png" width="96" height="96" alt="QR code for Zoco on Zomato"><span>Order on <b>Zomato</b></span></a>
 </section>
 
-<div class="zstrip" aria-hidden="true"><img src="brand/stamps/chilli.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/lemon.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/onion.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/tomato.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/corn.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/pomegranate.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/cilantro.webp" alt="" width="420" height="480" loading="lazy"><img src="brand/stamps/pepper.webp" alt="" width="420" height="480" loading="lazy"></div>
-<section class="hx-promise">
-  <div class="hx-promise-main">
-    <div class="zh-eyebrow">Our whole deal</div>
-    <h2>Healthy food, made <em>fun</em>. Loud on <em>flavour</em>, serious about what goes in.</h2>
+<section class="n-sec" id="favourites">
+  <div class="n-head">
+    <h2><img src="brand/stamps/chilli.webp" alt="" width="420" height="480">Crowd pleasers</h2>
+    <a href="menu.html" class="n-btn n-indigo">Full menu</a>
   </div>
-  <div class="hx-pillars">
-    <div class="hx-pillar hx-p1"><b>Fresh, always</b><p>Made the same day. Halal chicken for some, paneer, mushroom and falafel for the rest.</p></div>
-    <div class="hx-pillar hx-p2"><b>Protein party</b><p>Generous helpings in every roll, taco and bowl. Still hungry? Double it.</p></div>
-    <div class="hx-pillar hx-p3"><b>Saucy business</b><p>Small-batch sauces and dips, from smoky chipotle to garlic yogurt. Dunk freely.</p></div>
-  </div>
-</section>
-
-<section class="hx-favs melt" id="favourites">
-  <div class="hx-sec-head">
-    <div>
-      <div class="zh-eyebrow">The ones people come back for</div>
-      <h2>Crowd <span class="hx-glow">pleasers</span></h2>
-    </div>
-    <a href="menu.html" class="zh-pill hx-pill-main">Show me everything</a>
-  </div>
-  <div class="hx-fav-grid">
-    <a class="hx-fav hx-f1" href="menu.html"><img src="img/home/mexican-bowl-chicken-regular.jpg" alt="Mexican bowl, chicken" width="720" height="720" ><div><b>Mexican bowl, chicken</b><span>from ₹279</span></div></a>
-    <a class="hx-fav hx-f2" href="menu.html"><img src="img/home/chicken-shawarma-roll.jpg" alt="Chicken shawarma roll" width="720" height="720" ><div><b>Chicken shawarma roll</b><span>₹379</span></div></a>
-    <a class="hx-fav hx-f3" href="menu.html"><img src="img/home/chicken-taco.jpg" alt="Chicken tacos" width="720" height="720" ><div><b>Chicken taco</b><span>from ₹199</span></div></a>
-    <a class="hx-fav hx-f4" href="menu.html"><img src="img/home/arabian-bowl-chicken-regular.jpg" alt="Arabian bowl, chicken" width="720" height="720" ><div><b>Arabian bowl, chicken</b><span>from ₹279</span></div></a>
-    <a class="hx-fav hx-f5" href="menu.html"><img src="img/home/paneer-quesadilla-chipotle-sauce.jpg" alt="Paneer quesadilla" width="720" height="720" ><div><b>Paneer quesadilla</b><span>from ₹199</span></div></a>
-    <a class="hx-fav hx-f6" href="menu.html"><img src="img/home/falafel-roll.jpg" alt="Falafel roll" width="720" height="720" ><div><b>Falafel shawarma roll</b><span>₹349</span></div></a>
+  <div class="n-grid">
+    <a class="n-card" href="menu.html"><img src="img/home/mexican-bowl-chicken-regular.jpg" alt="Mexican bowl, chicken" width="720" height="720" loading="lazy"><b>Mexican bowl, chicken</b><span>from ₹279</span></a>
+    <a class="n-card" href="menu.html"><img src="img/home/chicken-shawarma-roll.jpg" alt="Chicken shawarma roll" width="720" height="720" loading="lazy"><b>Chicken shawarma roll</b><span>₹379</span></a>
+    <a class="n-card" href="menu.html"><img src="img/home/chicken-taco.jpg" alt="Chicken taco" width="720" height="720" loading="lazy"><b>Chicken taco</b><span>from ₹199</span></a>
+    <a class="n-card" href="menu.html"><img src="img/home/arabian-bowl-chicken-regular.jpg" alt="Arabian bowl, chicken" width="720" height="720" loading="lazy"><b>Arabian bowl, chicken</b><span>from ₹279</span></a>
+    <a class="n-card" href="menu.html"><img src="img/home/paneer-quesadilla-chipotle-sauce.jpg" alt="Paneer quesadilla" width="720" height="720" loading="lazy"><b>Paneer quesadilla</b><span>from ₹199</span></a>
+    <a class="n-card" href="menu.html"><img src="img/home/falafel-roll.jpg" alt="Falafel shawarma roll" width="720" height="720" loading="lazy"><b>Falafel shawarma roll</b><span>₹349</span></a>
   </div>
 </section>
 
-<section class="hx-build melt" id="build">
-  <div class="hx-build-head">
-    <div class="zh-eyebrow">You're the chef (we do the chopping)</div>
-    <h2>Mix it, <span class="hx-glow">match it</span></h2>
-    <p>Three picks and you're in. Swap, pile on or leave out whatever you like.</p>
-  </div>
-  <div class="hx-build-grid">
-    <div class="hx-step hx-s1">
-      <div class="hx-step-n">01</div><h3>Pick a base</h3>
-      <div class="hx-chips"><span>Shawarma roll</span><span>Pita pocket</span><span>Tacos</span><span>Quesadilla</span><span>Rice bowl</span><span>Quinoa</span><span>Salad</span><span class="more">and more</span></div>
-    </div>
-    <div class="hx-step hx-s2">
-      <div class="hx-step-n">02</div><h3>Pick a protein</h3>
-      <div class="hx-chips"><span>Chicken</span><span>Paneer</span><span>Mushroom</span><span>Falafel</span><span class="more">double up on any</span></div>
-    </div>
-    <div class="hx-step hx-s3">
-      <div class="hx-step-n">03</div><h3>Pick your sauces</h3>
-      <div class="hx-chips"><span>Signature Chipotle</span><span>Garlickin' good</span><span>Classic Toum</span><span>Mango Fury</span><span>Pine &amp; Pimento</span><span>Scarlet Spice</span><span class="more">11 sauces, 9 dips</span></div>
-    </div>
-  </div>
-  <p class="hx-build-note">Rolls, pockets, tacos, quesadillas and bowls come with a sauce. Swap it, add more, take things out. It's your meal.</p>
-</section>
-
-<section class="hx-nutri melt">
-  <div class="hx-nutri-copy">
-    <div class="zh-eyebrow">Know what you're eating</div>
-    <h2>Every dish, <span class="hx-glow">counted</span>.</h2>
-    <p>Add a sauce, swap the rice, double the protein, and watch the numbers move. Calories, protein, carbs, fat and fibre, all out in the open.</p>
-    <a href="menu.html#calc" class="zh-pill hx-pill-main">Do the maths for me</a>
-  </div>
-  <div class="hx-nutri-img">
-    <img src="img/home/pesto-bowl-paneer-regular.jpg" alt="Pesto paneer bowl" width="720" height="720" >
-    <div class="hx-nutri-card"><small>Pesto bowl, paneer</small><b>one bowl, fully counted</b><span>kcal · protein · carbs · fat · fibre</span></div>
+<section class="n-split n-count">
+  <img src="img/home/pesto-bowl-paneer-regular.jpg" alt="Pesto paneer bowl" width="720" height="720" loading="lazy">
+  <div>
+    <h2>Every dish, counted.</h2>
+    <p>Pick a base, add your protein, choose your sauces. Watch the protein and fibre add up, with calories, carbs and fat right below.</p>
+    <a href="menu.html#calc" class="n-btn n-yellow">Build my plate</a>
   </div>
 </section>
 
-<section class="hx-cater melt">
-  <div class="hx-cater-copy">
-    <div class="zh-eyebrow">Zoco Experiences</div>
-    <h2>Throwing a <span class="hx-glow">party?</span></h2>
+<section class="n-split n-party">
+  <div>
+    <h2>Throwing a party?</h2>
     <p>Grazing tables loaded with Mexican and Mediterranean finger food. We style, set up and host, from 10 guests.</p>
-    <a href="catering.html#grazing" class="zh-pill hx-pill-light">See grazing tables</a>
+    <a href="catering.html" class="n-btn n-yellow">See Zoco Experiences</a>
+    <p class="n-bulk">Just need a big order? Office lunch, house party, the whole cricket team: <a href="https://wa.me/917207913443?text=Hi%20Zoco%21%20I%27d%20like%20to%20place%20a%20bulk%20order.%0A%0ADate%20needed%3A%0ANumber%20of%20people%3A%0AArea%3A" target="_blank" rel="noopener">WhatsApp us</a>.</p>
   </div>
-  <div class="hx-cater-imgs">
-    <img src="img/home/nachos-regular.jpg" alt="Nachos" width="720" height="720" >
-    <img src="img/home/pita-pocket-chicken.jpg" alt="Chicken pita pockets" width="720" height="720" >
-  </div>
+  <img src="img/exp/table-above.jpg" alt="A Zoco grazing table" width="2000" height="1333" loading="lazy">
 </section>
 
 <section class="hx-visit" id="visit">
@@ -191,6 +112,5 @@
   const burger = document.getElementById('zhBurger'), header = document.getElementById('zhHeader');
   burger?.addEventListener('click', () => header.classList.toggle('open'));
 </script>
-<script src="js/melt.js?v=20261228c"></script>
 </body>
 </html>

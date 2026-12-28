@@ -175,3 +175,5 @@ footer a{text-decoration:none}
   .leaf.turned{transform:rotateY(-120deg);opacity:0;pointer-events:none;transition:transform .7s ease,opacity .5s .2s}
 }
 @media (prefers-reduced-motion:reduce){.book,.leaf{transition:none}}
+/* Safari: stop captions on the back of a page showing through */
+.face *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
