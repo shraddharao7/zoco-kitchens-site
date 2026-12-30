@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#15171a">
 <link rel="icon" href="brand/favicon.png">
 <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/iron.css?v=7">
+<link rel="stylesheet" href="css/iron.css?v=8">
 </head>
 <body class="locked">
 <div class="gate" id="gate" role="dialog" aria-label="Members only access">
@@ -59,7 +59,7 @@
     <div class="aim" id="aim" aria-live="polite"></div>
     <p class="fine" id="dayT"></p>
     <button class="go">Save my numbers</button>
-    <p class="fine" id="saveT">Saved on this phone only.</p>
+    <p class="fine" id="saveT">We don't store your data. It stays on this phone, only to remember your preferences.</p>
     <button type="button" class="link" id="forget" hidden>Forget my details</button>
   </form>
 </div></dialog>
@@ -83,11 +83,12 @@
   <div id="cBar"></div><div id="cBody"></div>
   <form id="send">
     <label>Name<input id="name" autocomplete="name" required></label>
-    <fieldset><legend>Bring it to</legend><div class="seg" id="whereSeg"></div></fieldset>
-    <label id="addrL" hidden>Address<textarea id="addr" rows="2" autocomplete="street-address"></textarea></label>
+    <label>Phone number <small>(optional)</small><input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16"></label>
     <label>When, or anything else<input id="note" placeholder="After my 7pm session"></label>
+    <p class="drop"><b>All orders are delivered to Iron Fist.</b> For delivery to a different address, please contact your Iron Fist POC.</p>
     <button class="go">Send order on WhatsApp</button>
     <p class="fine" id="after">WhatsApp opens with your order typed out. Hit send, and we reply there with your payment link. GST and any delivery charge are added then.</p>
+    <p class="fine">We don't store your data. Your details stay on this phone to save your preferences, and go to us only in the WhatsApp order you send.</p>
   </form>
 </div></dialog>
 
@@ -126,7 +127,6 @@ const title=b=>b.it.n+(b.it.sz[b.s].n?`, ${b.it.sz[b.s].n}`:'');
 const bits=b=>[b.sauce,b.it.rice&&b.it.rice[b.rice].n,...b.it.pro.map((p,i)=>b.pro[i]&&`Extra ${p.n.toLowerCase()} ${30*b.pro[i]} g`),b.egg&&`${b.egg} boiled egg${b.egg>1?'s':''}`,b.mou&&`Protein choco mousse 80 g${b.mou>1?' x'+b.mou:''} (contains egg)`].filter(Boolean);
 const macHTML=(m,n)=>`<div class="big"><p><b>${R(m.p)}g</b>protein</p><p><b>${R(m.fi)}g</b>fibre</p></div><div class="small"><p><b>${R(m.k)}</b>kcal</p><p><b>${R(m.c)}g</b>carbs</p><p><b>${R(m.f)}g</b>fat</p></div>`;
 
-let where='gym';
 /* ---- goal: protein, calories and fibre for one meal ---- */
 let kg=75, goal='build', meals=1, ready=false; const SHARE=.3; /* one meal covers 30% of the day */
 const RATE={cut:2,hold:1.4,build:1.8}, KCAL={cut:27,hold:32,build:36}; /* per kg of bodyweight a day; fibre is 14 g per 1,000 kcal */
@@ -166,11 +166,11 @@ function drawRecs(){ const el=$('#recs'), a=aim(); el.innerHTML=''; picks.forEac
 
 /* ---- remembered on this device only ---- */
 let saved=false; const KEY='zoco-ironfist';
-const store=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({kg,goal,meals,veg:$('#veg').checked,name:$('#name').value.trim(),where,addr:$('#addr').value.trim()})); return true; }catch(_){ return false; } };
+const store=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({kg,goal,meals,veg:$('#veg').checked,name:$('#name').value.trim(),tel:$('#tel').value.trim()})); return true; }catch(_){ return false; } };
 $('#calc').onsubmit=e=>{ e.preventDefault(); ready=true; saved=store(); const f=then; then=null; $('#setup').close(); drawMine(); refresh(); if(f) f(); };
-$('#forget').onclick=()=>{ try{localStorage.removeItem(KEY)}catch(_){} saved=ready=false; $('#name').value=$('#addr').value=''; $('#setup').close(); drawMine(); refresh(); };
+$('#forget').onclick=()=>{ try{localStorage.removeItem(KEY)}catch(_){} saved=ready=false; $('#name').value=$('#tel').value=''; $('#setup').close(); drawMine(); refresh(); };
 function recall(){ let d; try{ d=JSON.parse(localStorage.getItem(KEY)); }catch(_){} if(!d) return;
-  if(d.kg>=45&&d.kg<=140) kg=+d.kg; if(RATE[d.goal]) goal=d.goal; meals=d.meals===2?2:1; $('#veg').checked=!!d.veg; $('#name').value=d.name||''; $('#addr').value=d.addr||''; if(d.where==='addr') where='addr'; saved=ready=true; }
+  if(d.kg>=45&&d.kg<=140) kg=+d.kg; if(RATE[d.goal]) goal=d.goal; meals=d.meals===2?2:1; $('#veg').checked=!!d.veg; $('#name').value=d.name||''; $('#tel').value=d.tel||''; saved=ready=true; if('addr' in d) store(); }
 const recommend=()=>{ if(!ready) return setup(recommend); turn=0; pick(); $('#recd').showModal(); $('#recd').scrollTop=0; };
 $('#recBtn').onclick=recommend;
 
@@ -216,11 +216,11 @@ function drawCart(anim){ dock(anim); const el=$('#cBody'); el.innerHTML=''; $('#
   if(!cart.length){ $('#cBar').innerHTML=bar(0); el.innerHTML='<p>The bar is empty. Load something from the menu.</p>'; return; }
   cart.forEach((b,i)=>el.append(step(title(b),`${bits(b).join(', ')}. ${rs(price(b)*b.q)}`,b.q,20,v=>{ v?b.q=v:cart.splice(i,1); drawCart(1); })));
   const m=sum(); $('#cBar').innerHTML=bar(m.p,anim); el.insertAdjacentHTML('beforeend',macHTML(m)+`<p class="tot"><span>Item total</span><b>${rs(cost())}</b></p>`);
-  seg($('#whereSeg'),[['gym','Iron Fist'],['addr','My address']],where,v=>{where=v;drawCart()}); $('#addrL').hidden=where==='gym'; $('#addr').required=where!=='gym'; }
+ }
 $$('[data-cart]').forEach(b=>b.onclick=showCart);
 $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{ if(e.target===d) d.close(); }));
-function message(){ const m=sum(); return [`*IRON FIST ORDER ${code}*`,`Name: ${$('#name').value.trim()}`,`Deliver to: ${where==='gym'?'Iron Fist Fitness Studio':$('#addr').value.trim()}`,$('#note').value.trim()&&`Note: ${$('#note').value.trim()}`,'',
+function message(){ const m=sum(); return [`*IRON FIST ORDER ${code}*`,`Name: ${$('#name').value.trim()}`,$('#tel').value.trim()&&`Phone: ${$('#tel').value.trim()}`,'Deliver to: Iron Fist Fitness Studio',$('#note').value.trim()&&`Note: ${$('#note').value.trim()}`,'',
   ...cart.flatMap((b,i)=>[`*${i+1}. ${title(b)}* x${b.q}`,...bits(b).map(x=>'   - '+x),`   ${rs(price(b)*b.q)}`]),'',`*Item total: ${rs(cost())}*`,'(GST and delivery to be added)',`Macros: ${R(m.p)}g protein, ${R(m.fi)}g fibre, ${R(m.k)} kcal`,'','Please send me the payment link.'].filter(x=>x!==false&&x!=null&&!(x===''&&0)).join('\n').replace(/\n{3,}/g,'\n\n'); }
 $('#send').onsubmit=e=>{ e.preventDefault(); if(saved) store(); const u=`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`; $('#after').innerHTML=`Hit send in WhatsApp to place the order. We reply there with your payment link. <a href="${u}" target="_blank" rel="noopener">WhatsApp didn't open? Tap here.</a>`; window.open(u,'_blank','noopener'); };
 
