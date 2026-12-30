@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iron Fist x Zoco · Members only</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#15171a">
+<link rel="icon" href="brand/favicon.png">
+<link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/iron.css?v=4">
+</head>
+<body class="locked">
+<div class="gate" id="gate" role="dialog" aria-label="Members only access">
+  <div class="shut l"></div><div class="shut r"></div>
+  <div class="gate-in">
+    <img src="img/iron/ironfist.svg" alt="Iron Fist Fitness Studio" class="gate-logo">
+    <p class="gate-t">Members only access</p>
+    <div class="gate-bar" id="gateBar"></div>
+    <button type="button" id="skip">Lift the gate</button>
+  </div>
+</div>
+
+<header class="top">
+  <img src="img/iron/fist.svg" alt="Iron Fist" class="top-fist">
+  <span class="top-x">x</span>
+  <img src="brand/zoco-logo-white.png" alt="Zoco Kitchens" class="top-zoco">
+  <nav><a href="#goal">Goal</a><a href="#menu">Menu</a><button type="button" data-cart>Order <b id="count">0</b></button></nav>
+</header>
+
+<main>
+<section class="hero" id="goal">
+  <h1>Hit your<br><em>protein</em> goals</h1>
+  <div class="hero-bar" id="heroBar"></div>
+  <form class="calc" id="calc" onsubmit="return false">
+    <label class="kg">Bodyweight <output id="kgOut">75 kg</output><input type="range" id="kg" min="45" max="140" value="75"></label>
+    <fieldset><legend>Goal</legend><div class="seg" id="goalSeg"></div></fieldset>
+    <fieldset><legend>Meals a day</legend><div class="seg" id="mealSeg"></div></fieldset>
+  </form>
+  <div class="need" aria-live="polite"><p><b id="day"></b> protein a day</p><p><b id="meal"></b> in this meal</p></div>
+  <p class="fine">Worked out at 1.4 to 2.0 g per kg of bodyweight a day, the range the International Society of Sports Nutrition gives for people who train. General guide, not medical advice.</p>
+</section>
+
+<section class="recs">
+  <h2>Load this <span id="recFor"></span></h2>
+  <label class="vegt"><input type="checkbox" id="veg"> Veg only</label>
+  <div class="rec-list" id="recs"></div>
+</section>
+
+<section class="menu" id="menu">
+  <h2>Pick your lift</h2>
+  <div class="seg tabs" id="tabs"></div>
+  <div class="list" id="list"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="img/iron/ironfist.svg" alt="Iron Fist Fitness Studio">
+  <p>Cooked by Zoco Kitchens. Nutrition is approximate and comes from our menu calculator.</p>
+</footer>
+
+<div class="dock" id="dock" hidden><div class="dock-bar" id="dockBar"></div><p id="dockT"></p><button type="button" data-cart>View order</button></div>
+
+<dialog id="build" aria-labelledby="bName"><div class="b">
+  <button type="button" class="x" data-close aria-label="Close">&times;</button>
+  <div class="b-l"><img id="bImg" alt=""><div class="b-opts" id="opts"></div></div>
+  <aside class="b-r"><h3 id="bName"></h3><div id="bBar"></div><div id="bMac" aria-live="polite"></div><button type="button" class="go" id="add"></button></aside>
+</div></dialog>
+
+<dialog id="cart" aria-labelledby="cT"><div class="c">
+  <button type="button" class="x" data-close aria-label="Close">&times;</button>
+  <h3 id="cT">Your order</h3>
+  <div id="cBar"></div><div id="cBody"></div>
+  <form id="send">
+    <label>Name<input id="name" autocomplete="name" required></label>
+    <fieldset><legend>Bring it to</legend><div class="seg" id="whereSeg"></div></fieldset>
+    <label id="addrL" hidden>Address<textarea id="addr" rows="2" autocomplete="street-address"></textarea></label>
+    <label>When, or anything else<input id="note" placeholder="After my 7pm session"></label>
+    <button class="go">Send order on WhatsApp</button>
+    <p class="fine" id="after">WhatsApp opens with your order typed out. Hit send, and we reply there with your payment link. GST and any delivery charge are added then.</p>
+  </form>
+</div></dialog>
+
+<script>
+const MENU=[{"id":0,"cat":"shawarmas","n":"Chicken shawarma roll","veg":false,"img":"img/iron/chicken-shawarma-roll.webp","sz":[{"n":"","p":379,"m":{"k":444,"p":28.3,"c":43,"f":16,"fi":6.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":1,"cat":"shawarmas","n":"Paneer shawarma roll","veg":true,"img":"img/iron/paneer-shawarma-roll.webp","sz":[{"n":"","p":349,"m":{"k":518,"p":25.5,"c":44,"f":25,"fi":6.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":2,"cat":"shawarmas","n":"Falafel shawarma roll","veg":true,"img":"img/iron/falafel-shawarma-roll.webp","sz":[{"n":"","p":349,"m":{"k":558,"p":19.7,"c":62,"f":24,"fi":7.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":3,"cat":"pitas","n":"Chicken pita pocket","veg":false,"img":"img/iron/chicken-pita-pocket.webp","sz":[{"n":"Regular, 3 pcs","p":379,"m":{"k":397,"p":27,"c":44,"f":11,"fi":6.4}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":4,"cat":"pitas","n":"Falafel pita pocket","veg":true,"img":"img/iron/falafel-pita-pocket.webp","sz":[{"n":"Regular, 3 pcs","p":349,"m":{"k":484,"p":19.4,"c":55,"f":19,"fi":7}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":5,"cat":"pitas","n":"Paneer pita pocket","veg":true,"img":"img/iron/paneer-pita-pocket.webp","sz":[{"n":"Regular, 3 pcs","p":349,"m":{"k":465,"p":22.5,"c":46,"f":20,"fi":6.4}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":6,"cat":"bowls","n":"Mexican chicken bowl","veg":false,"img":"img/iron/mexican-bowl-chicken.webp","sz":[{"n":"Large","p":429,"m":{"k":538,"p":34.6,"c":63,"f":15,"fi":6.3}},{"n":"Regular","p":359,"m":{"k":398,"p":25.5,"c":47,"f":11,"fi":4.7}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Scarlet Spice","rice":[{"n":"Mexican rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-4,"p":-0.2,"c":0,"f":-0.3,"fi":-0.4}},{"n":"Quinoa","p":79,"m":{"k":-29,"p":2.8,"c":-10,"f":0.0,"fi":3.0}}],"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":7,"cat":"bowls","n":"Mexican paneer bowl","veg":true,"img":"img/iron/mexican-bowl-paneer.webp","sz":[{"n":"Large","p":399,"m":{"k":570,"p":26.4,"c":63,"f":22,"fi":6.3}},{"n":"Regular","p":349,"m":{"k":422,"p":19.4,"c":48,"f":16,"fi":4.7}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Scarlet Spice","rice":[{"n":"Mexican rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-4,"p":-0.2,"c":0,"f":-0.3,"fi":-0.4}},{"n":"Quinoa","p":79,"m":{"k":-29,"p":2.8,"c":-10,"f":0.0,"fi":3.0}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":8,"cat":"bowls","n":"Mexican mushroom bowl","veg":true,"img":"img/iron/mexican-bowl-mushroom.webp","sz":[{"n":"Large","p":399,"m":{"k":435,"p":18.4,"c":58,"f":13,"fi":6.4}},{"n":"Regular","p":349,"m":{"k":321,"p":13.3,"c":43,"f":9.5,"fi":4.8}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Scarlet Spice","rice":[{"n":"Mexican rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-4,"p":-0.2,"c":0,"f":-0.3,"fi":-0.4}},{"n":"Quinoa","p":79,"m":{"k":-29,"p":2.8,"c":-10,"f":0.0,"fi":3.0}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":9,"cat":"bowls","n":"Pesto chicken bowl","veg":false,"img":"img/iron/pesto-bowl-chicken.webp","sz":[{"n":"Large","p":429,"m":{"k":564,"p":34.5,"c":57,"f":21,"fi":5.2}},{"n":"Regular","p":359,"m":{"k":415,"p":25.8,"c":40,"f":16,"fi":4}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Basil Bliss","rice":[{"n":"Lime cilantro rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Mexican rice","p":0,"m":{"k":4,"p":0.2,"c":0,"f":0.3,"fi":0.4}},{"n":"Quinoa","p":79,"m":{"k":-25,"p":3.0,"c":-10,"f":0.3,"fi":3.4}}],"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":10,"cat":"bowls","n":"Pesto paneer bowl","veg":true,"img":"img/iron/pesto-bowl-paneer.webp","sz":[{"n":"Large","p":399,"m":{"k":582,"p":27.4,"c":55,"f":27,"fi":5.1}},{"n":"Regular","p":349,"m":{"k":429,"p":20.5,"c":40,"f":20,"fi":3.9}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Basil Bliss","rice":[{"n":"Lime cilantro rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Mexican rice","p":0,"m":{"k":4,"p":0.2,"c":0,"f":0.3,"fi":0.4}},{"n":"Quinoa","p":79,"m":{"k":-25,"p":3.0,"c":-10,"f":0.3,"fi":3.4}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":11,"cat":"bowls","n":"Arabian chicken bowl","veg":false,"img":"img/iron/arabian-bowl-chicken.webp","sz":[{"n":"Large","p":429,"m":{"k":549,"p":35.6,"c":58,"f":18,"fi":6.1}},{"n":"Regular","p":359,"m":{"k":398,"p":26.3,"c":42,"f":13,"fi":4.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":[{"n":"Arabian rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-2,"p":-0.1,"c":0,"f":-0.15,"fi":-0.2}},{"n":"Quinoa","p":79,"m":{"k":-27,"p":2.9,"c":-10,"f":0.15,"fi":3.2}}],"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":12,"cat":"bowls","n":"Arabian falafel bowl","veg":true,"img":"img/iron/arabian-bowl-falafel.webp","sz":[{"n":"Large","p":399,"m":{"k":527,"p":18.7,"c":62,"f":21,"fi":6.9}},{"n":"Regular","p":349,"m":{"k":374,"p":13.6,"c":44,"f":15,"fi":5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":[{"n":"Arabian rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-2,"p":-0.1,"c":0,"f":-0.15,"fi":-0.2}},{"n":"Quinoa","p":79,"m":{"k":-27,"p":2.9,"c":-10,"f":0.15,"fi":3.2}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":13,"cat":"bowls","n":"Arabian paneer bowl","veg":true,"img":"img/iron/arabian-bowl-paneer.webp","sz":[{"n":"Large","p":399,"m":{"k":575,"p":27.8,"c":57,"f":25,"fi":6.1}},{"n":"Regular","p":349,"m":{"k":419,"p":20.5,"c":39,"f":19,"fi":4.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":[{"n":"Arabian rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-2,"p":-0.1,"c":0,"f":-0.15,"fi":-0.2}},{"n":"Quinoa","p":79,"m":{"k":-27,"p":2.9,"c":-10,"f":0.15,"fi":3.2}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]}];
+const PHONE='917207913443';
+/* One large boiled egg. Set EGG.p to a number once the price is decided. */
+const EGG={p:null,m:{k:78,p:6.3,c:.6,f:5.3,fi:0}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], R=Math.round, Z={k:0,p:0,c:0,f:0,fi:0};
+const add=(a,b,x=1)=>{const o={};for(const k in Z)o[k]=a[k]+b[k]*x;return o};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+
+/* the bar: plates on each side add up to the grams of protein */
+const PL=[[25,'#c8332b',196,40],[20,'#2f62b5',196,34],[15,'#e6b422',176,30],[10,'#3a8f4d',152,26],[5,'#ece9e2',112,20],[2.5,'#8e959d',86,15]];
+function bar(g,anim){
+  let left=Math.round(g/2.5)*2.5, x=318, p=[], i=0;
+  while(left>=2.5&&p.length<9){ const d=PL.find(q=>q[0]<=left); p.push([d,x-d[3]]); x-=d[3]+3; left-=d[0]; }
+  const plate=([d,px],n,side)=>{ const X=side?1000-px-d[3]:px, dark=d[0]===15||d[0]===5||d[0]===2.5;
+    return `<g class="${anim?'pl':''}" style="--d:${n*.09}s;--from:${side?260:-260}px"><rect x="${X}" y="${110-d[2]/2}" width="${d[3]}" height="${d[2]}" rx="5" fill="${d[1]}"/><rect x="${X}" y="${110-d[2]/2}" width="5" height="${d[2]}" rx="2" fill="#fff" opacity=".22"/>${d[3]>=20?`<text transform="translate(${X+d[3]/2+6} 110) rotate(-90)" text-anchor="middle" font-size="19" fill="${dark?'#15171a':'#fff'}">${d[0]}</text>`:''}</g>`; };
+  return `<svg class="bar" viewBox="0 0 1000 220" role="img" aria-label="Barbell loaded to ${R(g)} grams of protein"><defs><pattern id="kn" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#8e959d"/><path d="M0 0H8M0 0V8" stroke="#4b5158" stroke-width="3"/></pattern></defs>
+  <rect x="20" y="99" width="312" height="22" rx="4" fill="#a9afb6"/><rect x="668" y="99" width="312" height="22" rx="4" fill="#a9afb6"/><rect x="20" y="99" width="312" height="6" fill="#dfe2e5"/><rect x="668" y="99" width="312" height="6" fill="#dfe2e5"/>
+  <rect x="330" y="104" width="340" height="12" fill="#8e959d"/><rect x="352" y="104" width="112" height="12" fill="url(#kn)"/><rect x="536" y="104" width="112" height="12" fill="url(#kn)"/><rect x="321" y="88" width="14" height="44" rx="3" fill="#c3c8cd"/><rect x="665" y="88" width="14" height="44" rx="3" fill="#c3c8cd"/>
+  ${p.map((q,n)=>plate(q,n,0)+plate(q,n,1)).join('')}</svg>`;
+}
+
+function seg(el,opts,val,fn){ el.innerHTML=''; opts.forEach(([v,t])=>{ const b=document.createElement('button'); b.type='button'; b.innerHTML=t; b.setAttribute('aria-pressed',v===val); b.onclick=()=>fn(v); el.append(b); }); }
+
+/* ---- a build: one dish with its choices ---- */
+const fresh=(it,o={})=>({it,s:it.sz.findIndex(z=>z.n==='Large')<0?0:it.sz.findIndex(z=>z.n==='Large'),sauce:it.ds,rice:0,pro:it.pro.map(()=>0),egg:0,q:1,...o});
+function mac(b){ let t=add(b.it.sz[b.s].m,b.it.sauce.find(s=>s.n===b.sauce).m); if(b.it.rice) t=add(t,b.it.rice[b.rice].m); b.it.pro.forEach((p,i)=>t=add(t,p.m,b.pro[i])); return add(t,EGG.m,b.egg); }
+const price=b=>b.it.sz[b.s].p+(b.it.rice?b.it.rice[b.rice].p:0)+b.it.pro.reduce((a,p,i)=>a+p.p*b.pro[i],0)+(EGG.p||0)*b.egg;
+const title=b=>b.it.n+(b.it.sz[b.s].n?`, ${b.it.sz[b.s].n}`:'');
+const bits=b=>[b.sauce,b.it.rice&&b.it.rice[b.rice].n,...b.it.pro.map((p,i)=>b.pro[i]&&`Extra ${p.n.toLowerCase()} ${30*b.pro[i]} g`),b.egg&&`${b.egg} boiled egg${b.egg>1?'s':''}`].filter(Boolean);
+const macHTML=(m,n)=>`<div class="big"><p><b>${R(m.p)}g</b>protein</p><p><b>${R(m.fi)}g</b>fibre</p></div><div class="small"><p><b>${R(m.k)}</b>kcal</p><p><b>${R(m.c)}g</b>carbs</p><p><b>${R(m.f)}g</b>fat</p></div>`;
+
+/* ---- goal ---- */
+let kg=75, goal='build', meals=4; const RATE={cut:2,hold:1.4,build:1.8};
+const target=()=>kg*RATE[goal]/meals;
+function drawGoal(anim){
+  $('#kgOut').textContent=kg+' kg';
+  seg($('#goalSeg'),[['cut','Lean out'],['hold','Hold'],['build','Build']],goal,v=>{goal=v;drawGoal(1)});
+  seg($('#mealSeg'),[[3,'3'],[4,'4'],[5,'5']],meals,v=>{meals=v;drawGoal(1)});
+  $('#day').textContent=R(kg*RATE[goal])+'g'; $('#meal').textContent=R(target())+'g'; $('#heroBar').innerHTML=bar(target(),anim);
+  $('#recFor').textContent=`for ${R(target())}g`; drawRecs(); dock();
+}
+function recs(){
+  const t=target(), veg=$('#veg').checked, best={};
+  MENU.filter(i=>!veg||i.veg).forEach(it=>it.sz.forEach((_,s)=>{ for(let a=0;a<=2;a++) for(let j=0;j<Math.max(1,it.pro.length);j++) for(let e=0;e<=(veg?0:2);e++){
+    if(a&&(!it.pro[j]||(veg&&it.pro[j].n==='Chicken')||(!it.veg&&it.pro[j].n==='Paneer'))) continue;
+    const b=fresh(it,{s,egg:e,pro:it.pro.map((_,x)=>x===j?a:0)}), m=mac(b), gap=m.p-t;
+    const cost=(gap<-2?-gap*40:gap*(goal==='cut'?6:3))+m.k*(goal==='cut'?.5:goal==='hold'?.2:.05)+(a+e)*14;
+    if(!best[it.id]||cost<best[it.id].cost) best[it.id]={b,cost}; }}));
+  const out=[], cat={}; Object.values(best).sort((a,b)=>a.cost-b.cost).forEach(x=>{ const c=x.b.it.cat; if(out.length<3&&!cat[c]){cat[c]=1;out.push(x.b);} });
+  return out;
+}
+function drawRecs(){ const el=$('#recs'); el.innerHTML=''; recs().forEach(b=>{ const m=mac(b), d=document.createElement('article');
+  d.innerHTML=`<img src="${b.it.img}" alt="${b.it.n}"><div><p class="r-p"><b>${R(m.p)}g</b> protein</p><h3>${title(b)}</h3><p>${bits(b).join(' + ')}</p><p>${R(m.k)} kcal, ${R(m.fi)}g fibre. ${rs(price(b))}${b.egg&&EGG.p==null?' plus eggs':''}</p><div class="r-b"><button type="button" class="go">Add</button><button type="button" class="ghost">Change it</button></div></div>`;
+  d.querySelector('.go').onclick=e=>{ put(structuredClone(b)); e.target.textContent='Added'; setTimeout(()=>e.target.textContent='Add',1200); }; d.querySelector('.ghost').onclick=()=>edit(structuredClone(b)); el.append(d); }); }
+
+/* ---- menu ---- */
+let tab='bowls';
+function drawMenu(){ seg($('#tabs'),[['bowls','Bowls'],['shawarmas','Shawarmas'],['pitas','Pita pockets']],tab,v=>{tab=v;drawMenu()});
+  const el=$('#list'); el.innerHTML=''; MENU.filter(i=>i.cat===tab).forEach(it=>{ const b=fresh(it), m=mac(b), d=document.createElement('button'); d.type='button'; d.className='row';
+  d.innerHTML=`<img src="${it.img}" alt="" loading="lazy"><span class="n"><strong>${it.n}</strong><small>${it.veg?'Veg. ':''}${it.sz.map(z=>(z.n?z.n+' ':'')+rs(z.p)).join(' / ')}</small></span><span class="p"><b>${R(m.p)}g</b>protein</span><span class="k">${R(m.k)} kcal</span><span class="cta">Build it</span>`; d.onclick=()=>edit(b); el.append(d); }); }
+
+/* ---- builder ---- */
+let B;
+function edit(b){ B=b; $('#bImg').src=b.it.img; $('#bName').textContent=b.it.n; drawB(1); $('#build').showModal(); $('#build').scrollTop=0; }
+function step(label,sub,v,max,fn){ const d=document.createElement('div'); d.className='step'; d.innerHTML=`<span>${label}<small>${sub}</small></span><button type="button" aria-label="One less ${label}" ${v?'':'disabled'}>&minus;</button><b>${v}</b><button type="button" aria-label="One more ${label}" ${v<max?'':'disabled'}>+</button>`; const [a,c]=d.querySelectorAll('button'); a.onclick=()=>fn(v-1); c.onclick=()=>fn(v+1); return d; }
+function drawB(anim){
+  const o=$('#opts'), it=B.it; o.innerHTML='';
+  const sec=(t,n)=>{ const s=document.createElement('section'); s.innerHTML=`<h4>${t}</h4>`; s.append(n); o.append(s); return n; }, box=()=>{const d=document.createElement('div');d.className='seg wrap';return d};
+  if(it.sz.length>1) seg(sec('Size',box()),it.sz.map((z,i)=>[i,`${z.n} <small>${rs(z.p)}</small>`]).reverse(),B.s,v=>{B.s=v;drawB(1)});
+  seg(sec('Sauce it up',box()),it.sauce.map(s=>[s.n,`${s.n} <small>${R(s.m.k)} kcal</small>`]),B.sauce,v=>{B.sauce=v;drawB()});
+  if(it.rice) seg(sec('Rice',box()),it.rice.map((r,i)=>[i,r.n+(r.p?` <small>+${rs(r.p)}</small>`:'')]),B.rice,v=>{B.rice=v;drawB()});
+  const p=sec('Extra protein',document.createElement('div'));
+  it.pro.forEach((x,i)=>p.append(step(x.n,`30 g, +${R(x.m.p)}g protein, ${rs(x.p)}`,B.pro[i],3,v=>{B.pro[i]=v;drawB(1)})));
+  p.append(step('Boiled egg',`+${R(EGG.m.p)}g protein, ${EGG.p==null?'price confirmed on WhatsApp':rs(EGG.p)}`,B.egg,6,v=>{B.egg=v;drawB(1)}));
+  const m=mac(B); $('#bBar').innerHTML=bar(m.p,anim); const t=R(target()), g=R(m.p)-t;
+  $('#bMac').innerHTML=macHTML(m)+`<p class="hit">${g>=0?`Goal smashed. ${t}g was the target.`:`${-g}g short of your ${t}g meal target.`}</p>`;
+  $('#add').textContent=`Add to order, ${rs(price(B))}`;
+}
+$('#add').onclick=()=>{ put(B); $('#build').close(); };
+
+/* ---- order ---- */
+let cart=[], where='gym'; const code='IF-'+String(Date.now()).slice(-5);
+const key=b=>title(b)+bits(b).join();
+function put(b){ const e=cart.find(x=>key(x)===key(b)); e?e.q++:cart.push({...b,q:1}); drawCart(1); }
+const sum=()=>cart.reduce((t,b)=>add(t,mac(b),b.q),Z), cost=()=>cart.reduce((t,b)=>t+price(b)*b.q,0), eggs=()=>EGG.p==null&&cart.some(b=>b.egg);
+function dock(anim){ const n=cart.reduce((a,b)=>a+b.q,0); $('#count').textContent=n; $('#dock').hidden=!n; document.body.classList.toggle('docked',!!n); if(!n) return; const m=sum(); $('#dockBar').innerHTML=bar(m.p,anim); $('#dockT').innerHTML=`<b>${R(m.p)}g</b> protein<span>${rs(cost())}${eggs()?' plus eggs':''}</span>`; }
+function drawCart(anim){ dock(anim); const el=$('#cBody'); el.innerHTML=''; $('#send').hidden=!cart.length;
+  if(!cart.length){ $('#cBar').innerHTML=bar(0); el.innerHTML='<p>The bar is empty. Load something from the menu.</p>'; return; }
+  cart.forEach((b,i)=>el.append(step(title(b),`${bits(b).join(', ')}. ${rs(price(b)*b.q)}`,b.q,20,v=>{ v?b.q=v:cart.splice(i,1); drawCart(1); })));
+  const m=sum(); $('#cBar').innerHTML=bar(m.p,anim); el.insertAdjacentHTML('beforeend',macHTML(m)+`<p class="tot"><span>Item total${eggs()?', eggs extra':''}</span><b>${rs(cost())}</b></p>`);
+  seg($('#whereSeg'),[['gym','Iron Fist'],['addr','My address']],where,v=>{where=v;drawCart()}); $('#addrL').hidden=where==='gym'; $('#addr').required=where!=='gym'; }
+$$('[data-cart]').forEach(b=>b.onclick=()=>{ drawCart(1); $('#cart').showModal(); });
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{ if(e.target===d) d.close(); }));
+function message(){ const m=sum(); return [`*IRON FIST ORDER ${code}*`,`Name: ${$('#name').value.trim()}`,`Deliver to: ${where==='gym'?'Iron Fist Fitness Studio':$('#addr').value.trim()}`,$('#note').value.trim()&&`Note: ${$('#note').value.trim()}`,'',
+  ...cart.flatMap((b,i)=>[`*${i+1}. ${title(b)}* x${b.q}`,...bits(b).map(x=>'   - '+x),`   ${rs(price(b)*b.q)}`]),'',`*Item total: ${rs(cost())}*`,eggs()?'(boiled eggs, GST and delivery to be added)':'(GST and delivery to be added)',`Macros: ${R(m.p)}g protein, ${R(m.fi)}g fibre, ${R(m.k)} kcal`,'','Please send me the payment link.'].filter(x=>x!==false&&x!=null&&!(x===''&&0)).join('\n').replace(/\n{3,}/g,'\n\n'); }
+$('#send').onsubmit=e=>{ e.preventDefault(); const u=`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`; $('#after').innerHTML=`Hit send in WhatsApp to place the order. We reply there with your payment link. <a href="${u}" target="_blank" rel="noopener">WhatsApp didn't open? Tap here.</a>`; window.open(u,'_blank','noopener'); };
+
+$('#kg').oninput=e=>{kg=+e.target.value;drawGoal()}; $('#veg').onchange=drawRecs;
+drawMenu(); drawGoal(); drawCart();
+
+/* ---- the gate ---- */
+(()=>{ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, g=$('#gate'); $('#gateBar').innerHTML=bar(70,!calm);
+  let done=0; const lift=()=>{ if(done) return; done=1; g.classList.add('open'); document.body.classList.remove('locked'); drawGoal(!calm); setTimeout(()=>g.remove(),calm?0:1100); };
+  $('#skip').onclick=lift; setTimeout(lift,calm?1500:3400); })();
+</script>
+</body>
+</html>
