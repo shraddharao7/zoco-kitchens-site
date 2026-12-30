@@ -251,7 +251,7 @@ function logOrder(){ if(!API) return; const o={do:'log',id:code,name:$('#name').
 
 /* ---- the wallet: balances live in Zoco's own sheet, this page only asks for them ---- */
 /* the wallet is built but switched off: set WALLET to true, and "Wallet on" to yes in the sheet, to open it */
-const API='', WALLET=false, WK='zoco-ironfist-wallet'; let W=null, WT='', solo=false, req='';
+const API='https://script.google.com/macros/s/AKfycbyaJkNbLqfjWGMXT8_8Lq5RAtq1GGPdZLNTJeqT2ahMlVBbkWb0NffYGZkEzN8ZVlkA/exec', WALLET=false, WK='zoco-ironfist-wallet'; let W=null, WT='', solo=false, req='';
 try{ WT=WALLET&&localStorage.getItem(WK)||''; }catch(_){}
 const keep=t=>{ WT=t; try{ t?localStorage.setItem(WK,t):localStorage.removeItem(WK); }catch(_){} };
 async function ask(o){ let d; try{ d=await (await fetch(API,{method:'POST',body:JSON.stringify(o)})).json(); }catch(_){ throw new Error('No connection. Please try again.'); }
