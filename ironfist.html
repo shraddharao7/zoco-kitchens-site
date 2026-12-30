@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#15171a">
 <link rel="icon" href="brand/favicon.png">
 <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/iron.css?v=6">
+<link rel="stylesheet" href="css/iron.css?v=7">
 </head>
 <body class="locked">
 <div class="gate" id="gate" role="dialog" aria-label="Members only access">
@@ -25,40 +25,20 @@
   <img src="img/iron/fist.svg" alt="Iron Fist" class="top-fist">
   <span class="top-x">x</span>
   <img src="brand/zoco-logo-white.png" alt="Zoco Kitchens" class="top-zoco">
-  <nav><a href="#goal">Goal</a><a href="#menu">Menu</a><button type="button" data-cart>Order <b id="count">0</b></button></nav>
+  <nav><button type="button" data-cart>Order <b id="count">0</b></button></nav>
 </header>
 
-<main>
-<section class="hero" id="goal">
-  <div class="h-l">
-    <h1>Hit your <em>protein</em> goals</h1>
-    <p class="lead" id="lead">Set your numbers once. We build the meal around them.</p>
-    <form class="calc" id="calc" onsubmit="return false">
-      <label class="kg">Bodyweight <output id="kgOut">75 kg</output><input type="range" id="kg" min="45" max="140" value="75"></label>
-      <fieldset><legend>Goal</legend><div class="seg" id="goalSeg"></div></fieldset>
-      <fieldset><legend>Meals a day</legend><div class="seg" id="mealSeg"></div></fieldset>
-    </form>
-    <div class="save"><button type="button" class="ghost" id="save">Save my numbers</button><p id="saveT">Kept on this phone, so you skip this next time.</p></div>
-  </div>
-  <div class="h-r">
-    <div id="heroBar"></div>
-    <p class="cap">Your target for this meal</p>
-    <div class="aim" id="aim" aria-live="polite"></div>
-    <p class="fine" id="dayT"></p>
-  </div>
+<main class="page">
+<section class="intro">
+  <h1>Hit your <em>protein</em> goals</h1>
+  <div class="mine" id="mine"></div>
+  <button type="button" class="go" id="recBtn">Recommend a meal for me</button>
 </section>
-
-<section class="recs" id="recsec">
-  <div class="recs-h"><div><h2>Pick your meal</h2><p id="hi">Three ways to hit it today. The picks change every day.</p></div>
-  <div class="recs-c"><label class="vegt"><input type="checkbox" id="veg"> Veg only</label><button type="button" class="ghost" id="more">Show me three more</button></div></div>
-  <div class="rec-list" id="recs"></div>
-</section>
-
 <section class="menu" id="menu">
-  <h2>Or build your own</h2>
   <div class="seg tabs" id="tabs"></div>
   <div class="list" id="list"></div>
 </section>
+<aside class="side" id="side" aria-label="Calorie calculator"></aside>
 </main>
 
 <footer class="foot">
@@ -66,12 +46,35 @@
   <p>Cooked by Zoco Kitchens. Nutrition is approximate and comes from our menu calculator.</p>
 </footer>
 
-<div class="dock" id="dock" hidden><div class="dock-bar" id="dockBar"></div><p id="dockT"></p><button type="button" data-cart>View order</button></div>
+<div class="dock" id="dock" hidden><div id="dockT"></div><button type="button" data-cart>View order</button></div>
+
+<dialog id="setup" aria-labelledby="sT"><div class="c">
+  <button type="button" class="x" data-close aria-label="Close">&times;</button>
+  <h3 id="sT">Your numbers</h3>
+  <p class="sub">Set them once. Update them whenever you like.</p>
+  <form id="calc">
+    <label class="kg">Bodyweight <output id="kgOut">75 kg</output><input type="range" id="kg" min="45" max="140" value="75"></label>
+    <fieldset><legend>Body goal</legend><div class="seg" id="goalSeg"></div></fieldset>
+    <fieldset><legend>Meals a day from us</legend><div class="seg" id="mealSeg"></div></fieldset>
+    <div class="aim" id="aim" aria-live="polite"></div>
+    <p class="fine" id="dayT"></p>
+    <button class="go">Save my numbers</button>
+    <p class="fine" id="saveT">Saved on this phone only.</p>
+    <button type="button" class="link" id="forget" hidden>Forget my details</button>
+  </form>
+</div></dialog>
+
+<dialog id="recd" aria-labelledby="rT"><div class="recs">
+  <button type="button" class="x" data-close aria-label="Close">&times;</button>
+  <div class="recs-h"><div><h3 id="rT">Pick your meal</h3><p id="hi"></p></div>
+  <div class="recs-c"><label class="vegt"><input type="checkbox" id="veg"> Veg only</label><button type="button" class="ghost" id="more">Show me three more</button></div></div>
+  <div class="rec-list" id="recs"></div>
+</div></dialog>
 
 <dialog id="build" aria-labelledby="bName"><div class="b">
   <button type="button" class="x" data-close aria-label="Close">&times;</button>
-  <div class="b-l"><img id="bImg" alt=""><div class="b-opts" id="opts"></div></div>
-  <aside class="b-r"><h3 id="bName"></h3><div id="bBar"></div><div id="bMac" aria-live="polite"></div><button type="button" class="go" id="add"></button></aside>
+  <div class="b-l"><div class="b-h"><img id="bImg" alt=""><h3 id="bName"></h3></div><div class="b-opts" id="opts"></div></div>
+  <aside class="b-r"><div id="bBar"></div><div id="bMac" aria-live="polite"></div><button type="button" class="go" id="add"></button></aside>
 </div></dialog>
 
 <dialog id="cart" aria-labelledby="cT"><div class="c">
@@ -89,10 +92,10 @@
 </div></dialog>
 
 <script>
-const MENU=[{"id":0,"cat":"shawarmas","n":"Chicken shawarma roll","veg":false,"img":"img/iron/chicken-shawarma-roll.webp","sz":[{"n":"","p":379,"m":{"k":444,"p":28.3,"c":43,"f":16,"fi":6.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":1,"cat":"shawarmas","n":"Paneer shawarma roll","veg":true,"img":"img/iron/paneer-shawarma-roll.webp","sz":[{"n":"","p":349,"m":{"k":518,"p":25.5,"c":44,"f":25,"fi":6.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":2,"cat":"shawarmas","n":"Falafel shawarma roll","veg":true,"img":"img/iron/falafel-shawarma-roll.webp","sz":[{"n":"","p":349,"m":{"k":558,"p":19.7,"c":62,"f":24,"fi":7.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":3,"cat":"pitas","n":"Chicken pita pocket","veg":false,"img":"img/iron/chicken-pita-pocket.webp","sz":[{"n":"Regular, 3 pcs","p":379,"m":{"k":397,"p":27,"c":44,"f":11,"fi":6.4}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":4,"cat":"pitas","n":"Falafel pita pocket","veg":true,"img":"img/iron/falafel-pita-pocket.webp","sz":[{"n":"Regular, 3 pcs","p":349,"m":{"k":484,"p":19.4,"c":55,"f":19,"fi":7}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":5,"cat":"pitas","n":"Paneer pita pocket","veg":true,"img":"img/iron/paneer-pita-pocket.webp","sz":[{"n":"Regular, 3 pcs","p":349,"m":{"k":465,"p":22.5,"c":46,"f":20,"fi":6.4}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":6,"cat":"bowls","n":"Mexican chicken bowl","veg":false,"img":"img/iron/mexican-bowl-chicken.webp","sz":[{"n":"Large","p":429,"m":{"k":538,"p":34.6,"c":63,"f":15,"fi":6.3}},{"n":"Regular","p":359,"m":{"k":398,"p":25.5,"c":47,"f":11,"fi":4.7}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Scarlet Spice","rice":[{"n":"Mexican rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-4,"p":-0.2,"c":0,"f":-0.3,"fi":-0.4}},{"n":"Quinoa","p":79,"m":{"k":-29,"p":2.8,"c":-10,"f":0.0,"fi":3.0}}],"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":7,"cat":"bowls","n":"Mexican paneer bowl","veg":true,"img":"img/iron/mexican-bowl-paneer.webp","sz":[{"n":"Large","p":399,"m":{"k":570,"p":26.4,"c":63,"f":22,"fi":6.3}},{"n":"Regular","p":349,"m":{"k":422,"p":19.4,"c":48,"f":16,"fi":4.7}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Scarlet Spice","rice":[{"n":"Mexican rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-4,"p":-0.2,"c":0,"f":-0.3,"fi":-0.4}},{"n":"Quinoa","p":79,"m":{"k":-29,"p":2.8,"c":-10,"f":0.0,"fi":3.0}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":8,"cat":"bowls","n":"Mexican mushroom bowl","veg":true,"img":"img/iron/mexican-bowl-mushroom.webp","sz":[{"n":"Large","p":399,"m":{"k":435,"p":18.4,"c":58,"f":13,"fi":6.4}},{"n":"Regular","p":349,"m":{"k":321,"p":13.3,"c":43,"f":9.5,"fi":4.8}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Scarlet Spice","rice":[{"n":"Mexican rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-4,"p":-0.2,"c":0,"f":-0.3,"fi":-0.4}},{"n":"Quinoa","p":79,"m":{"k":-29,"p":2.8,"c":-10,"f":0.0,"fi":3.0}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":9,"cat":"bowls","n":"Pesto chicken bowl","veg":false,"img":"img/iron/pesto-bowl-chicken.webp","sz":[{"n":"Large","p":429,"m":{"k":564,"p":34.5,"c":57,"f":21,"fi":5.2}},{"n":"Regular","p":359,"m":{"k":415,"p":25.8,"c":40,"f":16,"fi":4}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Basil Bliss","rice":[{"n":"Lime cilantro rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Mexican rice","p":0,"m":{"k":4,"p":0.2,"c":0,"f":0.3,"fi":0.4}},{"n":"Quinoa","p":79,"m":{"k":-25,"p":3.0,"c":-10,"f":0.3,"fi":3.4}}],"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":10,"cat":"bowls","n":"Pesto paneer bowl","veg":true,"img":"img/iron/pesto-bowl-paneer.webp","sz":[{"n":"Large","p":399,"m":{"k":582,"p":27.4,"c":55,"f":27,"fi":5.1}},{"n":"Regular","p":349,"m":{"k":429,"p":20.5,"c":40,"f":20,"fi":3.9}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Basil Bliss","rice":[{"n":"Lime cilantro rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Mexican rice","p":0,"m":{"k":4,"p":0.2,"c":0,"f":0.3,"fi":0.4}},{"n":"Quinoa","p":79,"m":{"k":-25,"p":3.0,"c":-10,"f":0.3,"fi":3.4}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":11,"cat":"bowls","n":"Arabian chicken bowl","veg":false,"img":"img/iron/arabian-bowl-chicken.webp","sz":[{"n":"Large","p":429,"m":{"k":549,"p":35.6,"c":58,"f":18,"fi":6.1}},{"n":"Regular","p":359,"m":{"k":398,"p":26.3,"c":42,"f":13,"fi":4.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":[{"n":"Arabian rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-2,"p":-0.1,"c":0,"f":-0.15,"fi":-0.2}},{"n":"Quinoa","p":79,"m":{"k":-27,"p":2.9,"c":-10,"f":0.15,"fi":3.2}}],"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":12,"cat":"bowls","n":"Arabian falafel bowl","veg":true,"img":"img/iron/arabian-bowl-falafel.webp","sz":[{"n":"Large","p":399,"m":{"k":527,"p":18.7,"c":62,"f":21,"fi":6.9}},{"n":"Regular","p":349,"m":{"k":374,"p":13.6,"c":44,"f":15,"fi":5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":[{"n":"Arabian rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-2,"p":-0.1,"c":0,"f":-0.15,"fi":-0.2}},{"n":"Quinoa","p":79,"m":{"k":-27,"p":2.9,"c":-10,"f":0.15,"fi":3.2}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":13,"cat":"bowls","n":"Arabian paneer bowl","veg":true,"img":"img/iron/arabian-bowl-paneer.webp","sz":[{"n":"Large","p":399,"m":{"k":575,"p":27.8,"c":57,"f":25,"fi":6.1}},{"n":"Regular","p":349,"m":{"k":419,"p":20.5,"c":39,"f":19,"fi":4.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":[{"n":"Arabian rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-2,"p":-0.1,"c":0,"f":-0.15,"fi":-0.2}},{"n":"Quinoa","p":79,"m":{"k":-27,"p":2.9,"c":-10,"f":0.15,"fi":3.2}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]}];
+const MENU=[{"id":0,"cat":"shawarmas","n":"Chicken shawarma roll","veg":false,"img":"c-45e2f99752e0/m-chicken-shawarma-roll.jpg","sz":[{"n":"","p":379,"m":{"k":444,"p":28.3,"c":43,"f":16,"fi":6.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":1,"cat":"shawarmas","n":"Paneer shawarma roll","veg":true,"img":"c-45e2f99752e0/m-paneer-shawarma-roll.jpg","sz":[{"n":"","p":349,"m":{"k":518,"p":25.5,"c":44,"f":25,"fi":6.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":2,"cat":"shawarmas","n":"Falafel shawarma roll","veg":true,"img":"c-45e2f99752e0/m-falafel-shawarma-roll.jpg","sz":[{"n":"","p":349,"m":{"k":558,"p":19.7,"c":62,"f":24,"fi":7.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":3,"cat":"pitas","n":"Chicken pita pocket","veg":false,"img":"c-45e2f99752e0/m-chicken-pita-pocket.jpg","sz":[{"n":"Regular, 3 pcs","p":379,"m":{"k":397,"p":27,"c":44,"f":11,"fi":6.4}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":4,"cat":"pitas","n":"Falafel pita pocket","veg":true,"img":"c-45e2f99752e0/m-falafel-pita-pocket.jpg","sz":[{"n":"Regular, 3 pcs","p":349,"m":{"k":484,"p":19.4,"c":55,"f":19,"fi":7}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":5,"cat":"pitas","n":"Paneer pita pocket","veg":true,"img":"c-45e2f99752e0/m-paneer-pita-pocket.jpg","sz":[{"n":"Regular, 3 pcs","p":349,"m":{"k":465,"p":22.5,"c":46,"f":20,"fi":6.4}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":null,"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":6,"cat":"bowls","n":"Mexican chicken bowl","veg":false,"img":"c-45e2f99752e0/m-mexican-bowl-chicken.jpg","sz":[{"n":"Large","p":429,"m":{"k":538,"p":34.6,"c":63,"f":15,"fi":6.3}},{"n":"Regular","p":359,"m":{"k":398,"p":25.5,"c":47,"f":11,"fi":4.7}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Scarlet Spice","rice":[{"n":"Mexican rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-4,"p":-0.2,"c":0,"f":-0.3,"fi":-0.4}},{"n":"Quinoa","p":79,"m":{"k":-29,"p":2.8,"c":-10,"f":0.0,"fi":3.0}}],"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":7,"cat":"bowls","n":"Mexican paneer bowl","veg":true,"img":"c-45e2f99752e0/m-mexican-bowl-paneer.jpg","sz":[{"n":"Large","p":399,"m":{"k":570,"p":26.4,"c":63,"f":22,"fi":6.3}},{"n":"Regular","p":349,"m":{"k":422,"p":19.4,"c":48,"f":16,"fi":4.7}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Scarlet Spice","rice":[{"n":"Mexican rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-4,"p":-0.2,"c":0,"f":-0.3,"fi":-0.4}},{"n":"Quinoa","p":79,"m":{"k":-29,"p":2.8,"c":-10,"f":0.0,"fi":3.0}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":8,"cat":"bowls","n":"Mexican mushroom bowl","veg":true,"img":"c-45e2f99752e0/m-mexican-bowl-mushroom.jpg","sz":[{"n":"Large","p":399,"m":{"k":435,"p":18.4,"c":58,"f":13,"fi":6.4}},{"n":"Regular","p":349,"m":{"k":321,"p":13.3,"c":43,"f":9.5,"fi":4.8}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Scarlet Spice","rice":[{"n":"Mexican rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-4,"p":-0.2,"c":0,"f":-0.3,"fi":-0.4}},{"n":"Quinoa","p":79,"m":{"k":-29,"p":2.8,"c":-10,"f":0.0,"fi":3.0}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":9,"cat":"bowls","n":"Pesto chicken bowl","veg":false,"img":"c-45e2f99752e0/m-pesto-bowl-chicken.jpg","sz":[{"n":"Large","p":429,"m":{"k":564,"p":34.5,"c":57,"f":21,"fi":5.2}},{"n":"Regular","p":359,"m":{"k":415,"p":25.8,"c":40,"f":16,"fi":4}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Basil Bliss","rice":[{"n":"Lime cilantro rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Mexican rice","p":0,"m":{"k":4,"p":0.2,"c":0,"f":0.3,"fi":0.4}},{"n":"Quinoa","p":79,"m":{"k":-25,"p":3.0,"c":-10,"f":0.3,"fi":3.4}}],"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":10,"cat":"bowls","n":"Pesto paneer bowl","veg":true,"img":"c-45e2f99752e0/m-pesto-bowl-paneer.jpg","sz":[{"n":"Large","p":399,"m":{"k":582,"p":27.4,"c":55,"f":27,"fi":5.1}},{"n":"Regular","p":349,"m":{"k":429,"p":20.5,"c":40,"f":20,"fi":3.9}}],"sauce":[{"n":"Salsa Macha (Chilli Oil)","m":{"k":207,"p":3.2,"c":4.5,"f":19,"fi":2.4}},{"n":"Signature Chipotle","m":{"k":101,"p":1.9,"c":4.5,"f":8,"fi":1.7}},{"n":"Pine & Pimento","m":{"k":22,"p":0.3,"c":4.5,"f":0.2,"fi":0.6}},{"n":"Mango Fury","m":{"k":29,"p":0.3,"c":6,"f":0.2,"fi":0.7}},{"n":"Avo Lime Crema","m":{"k":71,"p":0.7,"c":3,"f":6,"fi":0.8}},{"n":"Cheesy Corn","m":{"k":49,"p":1.4,"c":4,"f":2.8,"fi":0.7}},{"n":"Scarlet Spice","m":{"k":51,"p":0.8,"c":3.5,"f":3.5,"fi":0.8}},{"n":"Basil Bliss","m":{"k":92,"p":2.1,"c":3,"f":8,"fi":0.1}}],"ds":"Basil Bliss","rice":[{"n":"Lime cilantro rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Mexican rice","p":0,"m":{"k":4,"p":0.2,"c":0,"f":0.3,"fi":0.4}},{"n":"Quinoa","p":79,"m":{"k":-25,"p":3.0,"c":-10,"f":0.3,"fi":3.4}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":11,"cat":"bowls","n":"Arabian chicken bowl","veg":false,"img":"c-45e2f99752e0/m-arabian-bowl-chicken.jpg","sz":[{"n":"Large","p":429,"m":{"k":549,"p":35.6,"c":58,"f":18,"fi":6.1}},{"n":"Regular","p":359,"m":{"k":398,"p":26.3,"c":42,"f":13,"fi":4.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":[{"n":"Arabian rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-2,"p":-0.1,"c":0,"f":-0.15,"fi":-0.2}},{"n":"Quinoa","p":79,"m":{"k":-27,"p":2.9,"c":-10,"f":0.15,"fi":3.2}}],"pro":[{"n":"Chicken","p":69,"m":{"k":53,"p":8.1,"c":0.5,"f":2.1,"fi":0.1}},{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":12,"cat":"bowls","n":"Arabian falafel bowl","veg":true,"img":"c-45e2f99752e0/m-arabian-bowl-falafel.jpg","sz":[{"n":"Large","p":399,"m":{"k":527,"p":18.7,"c":62,"f":21,"fi":6.9}},{"n":"Regular","p":349,"m":{"k":374,"p":13.6,"c":44,"f":15,"fi":5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":[{"n":"Arabian rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-2,"p":-0.1,"c":0,"f":-0.15,"fi":-0.2}},{"n":"Quinoa","p":79,"m":{"k":-27,"p":2.9,"c":-10,"f":0.15,"fi":3.2}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]},{"id":13,"cat":"bowls","n":"Arabian paneer bowl","veg":true,"img":"c-45e2f99752e0/m-arabian-bowl-paneer.jpg","sz":[{"n":"Large","p":399,"m":{"k":575,"p":27.8,"c":57,"f":25,"fi":6.1}},{"n":"Regular","p":349,"m":{"k":419,"p":20.5,"c":39,"f":19,"fi":4.5}}],"sauce":[{"n":"Garlickin' good","m":{"k":29,"p":1.8,"c":2,"f":1.5,"fi":0.1}},{"n":"Classic Toum","m":{"k":214,"p":0.4,"c":1.5,"f":23,"fi":0.1}}],"ds":"Garlickin' good","rice":[{"n":"Arabian rice","p":0,"m":{"k":0,"p":0,"c":0,"f":0,"fi":0}},{"n":"Lime cilantro rice","p":0,"m":{"k":-2,"p":-0.1,"c":0,"f":-0.15,"fi":-0.2}},{"n":"Quinoa","p":79,"m":{"k":-27,"p":2.9,"c":-10,"f":0.15,"fi":3.2}}],"pro":[{"n":"Paneer","p":69,"m":{"k":89,"p":5.5,"c":1.1,"f":6.9,"fi":0.1}}]}];
 const PHONE='917207913443';
-/* One large boiled egg. Set EGG.p to a number once the price is decided. */
-const EGG={p:null,m:{k:78,p:6.3,c:.6,f:5.3,fi:0}};
+/* One large boiled egg */
+const EGG={p:29,m:{k:78,p:6.3,c:.6,f:5.3,fi:0}};
 /* Protein choco mousse, 80 g: same price and macros as Date night mousse on the main menu. Contains egg. */
 const MOUSSE={p:129,m:{k:135,p:8,c:15,f:4.5,fi:2.1}};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], R=Math.round, Z={k:0,p:0,c:0,f:0,fi:0};
@@ -120,58 +123,62 @@ const fresh=(it,o={})=>({it,s:it.sz.findIndex(z=>z.n==='Large')<0?0:it.sz.findIn
 function mac(b){ let t=add(b.it.sz[b.s].m,b.it.sauce.find(s=>s.n===b.sauce).m); if(b.it.rice) t=add(t,b.it.rice[b.rice].m); b.it.pro.forEach((p,i)=>t=add(t,p.m,b.pro[i])); return add(add(t,EGG.m,b.egg),MOUSSE.m,b.mou); }
 const price=b=>b.it.sz[b.s].p+(b.it.rice?b.it.rice[b.rice].p:0)+b.it.pro.reduce((a,p,i)=>a+p.p*b.pro[i],0)+(EGG.p||0)*b.egg+MOUSSE.p*b.mou;
 const title=b=>b.it.n+(b.it.sz[b.s].n?`, ${b.it.sz[b.s].n}`:'');
-const bits=b=>[b.sauce,b.it.rice&&b.it.rice[b.rice].n,...b.it.pro.map((p,i)=>b.pro[i]&&`Extra ${p.n.toLowerCase()} ${30*b.pro[i]} g`),b.egg&&`${b.egg} boiled egg${b.egg>1?'s':''}`,b.mou&&`Protein choco mousse 80 g${b.mou>1?' x'+b.mou:''}`].filter(Boolean);
+const bits=b=>[b.sauce,b.it.rice&&b.it.rice[b.rice].n,...b.it.pro.map((p,i)=>b.pro[i]&&`Extra ${p.n.toLowerCase()} ${30*b.pro[i]} g`),b.egg&&`${b.egg} boiled egg${b.egg>1?'s':''}`,b.mou&&`Protein choco mousse 80 g${b.mou>1?' x'+b.mou:''} (contains egg)`].filter(Boolean);
 const macHTML=(m,n)=>`<div class="big"><p><b>${R(m.p)}g</b>protein</p><p><b>${R(m.fi)}g</b>fibre</p></div><div class="small"><p><b>${R(m.k)}</b>kcal</p><p><b>${R(m.c)}g</b>carbs</p><p><b>${R(m.f)}g</b>fat</p></div>`;
 
 let where='gym';
 /* ---- goal: protein, calories and fibre for one meal ---- */
-let kg=75, goal='build', meals=4;
+let kg=75, goal='build', meals=1, ready=false; const SHARE=.3; /* one meal covers 30% of the day */
 const RATE={cut:2,hold:1.4,build:1.8}, KCAL={cut:27,hold:32,build:36}; /* per kg of bodyweight a day; fibre is 14 g per 1,000 kcal */
-const day=()=>{const k=kg*KCAL[goal]; return {p:kg*RATE[goal],k,fi:k*.014}}, aim=()=>{const d=day(); return {p:d.p/meals,k:d.k/meals,fi:d.fi/meals}};
-const target=()=>aim().p, num=n=>R(n).toLocaleString('en-IN');
-function drawGoal(anim,keep){
-  $('#kg').value=kg; $('#kgOut').textContent=kg+' kg'; const a=aim(), d=day();
-  seg($('#goalSeg'),[['cut','Lean out'],['hold','Hold'],['build','Build']],goal,v=>{goal=v;drawGoal(1)});
-  seg($('#mealSeg'),[[3,'3'],[4,'4'],[5,'5']],meals,v=>{meals=v;drawGoal(1)});
-  $('#heroBar').innerHTML=bar(a.p,anim);
-  $('#aim').innerHTML=`<p><b>${R(a.p)}g</b>protein</p><p><b>${num(a.k)}</b>kcal</p><p><b>${R(a.fi)}g</b>fibre</p>`;
-  $('#dayT').textContent=`Over a day: ${R(d.p)}g protein, ${num(d.k)} kcal, ${R(d.fi)}g fibre. Estimated from bodyweight and goal alone, so treat it as a guide, not medical advice.`;
-  if(saved) store(); if(!keep){ turn=0; pick(); }
+const day=()=>{const k=kg*KCAL[goal]; return {p:kg*RATE[goal],k,fi:k*.014}}, aim=()=>{const d=day(); return {p:d.p*SHARE,k:d.k*SHARE,fi:d.fi*SHARE}};
+const num=n=>R(n).toLocaleString('en-IN');
+const GOALS={cut:'Lean out',hold:'Hold',build:'Build'};
+const aimHTML=a=>`<p><b>${R(a.p)}g</b>protein</p><p><b>${num(a.k)}</b>kcal</p><p><b>${R(a.fi)}g</b>fibre</p>`;
+function drawGoal(){
+  $('#kg').value=kg; $('#kgOut').textContent=kg+' kg'; const d=day();
+  seg($('#goalSeg'),Object.entries(GOALS),goal,v=>{goal=v;drawGoal()});
+  seg($('#mealSeg'),[[1,'One'],[2,'Two']],meals,v=>{meals=v;drawGoal()});
+  $('#aim').innerHTML=aimHTML(aim());
+  $('#dayT').textContent=`Target per meal, at 30% of your day (${R(d.p)}g protein, ${num(d.k)} kcal, ${R(d.fi)}g fibre). Estimated from bodyweight and goal alone. A guide, not medical advice.`;
 }
+function drawMine(){ const el=$('#mine'); if(!ready){ el.innerHTML='<p>Tell us your weight and goal once, and we will show how each meal fits.</p>'; } else { const a=aim(); el.innerHTML=`<p>${kg} kg, ${GOALS[goal].toLowerCase()}, ${meals===1?'one meal':'two meals'} a day. Aim for <b>${R(a.p)}g protein</b>, <b>${num(a.k)} kcal</b> and <b>${R(a.fi)}g fibre</b> a meal.</p>`; }
+  const b=document.createElement('button'); b.type='button'; b.className='link'; b.textContent=ready?'Update my numbers':'Set my numbers'; b.onclick=()=>setup(); el.append(b); }
+let then=null; function setup(next){ then=next||null; drawGoal(); $('#forget').hidden=!saved; $('#setup').showModal(); }
 /* the best build of each dish for this target, then one bowl, one roll and one pita a day in rotation */
 let turn=0, picks=[]; const today=Math.floor((Date.now()+198e5)/864e5);
 const miss=m=>{ const a=aim(), dp=(m.p-a.p)/a.p, dk=(m.k-a.k)/a.k, df=(m.fi-a.fi)/a.fi; return (dp<0?-dp*4:dp*1.1)+(dk>0?dk*(goal==='cut'?4:2.6):-dk*1.5)+(df<0?-df*.9:0); };
 function bestOf(it,veg,mou){ let top=null;
-  it.sz.forEach((_,s)=>(it.rice||[0]).forEach((_,ri)=>{ if(ri&&it.rice[ri].n!=='Quinoa') return; for(let a=0;a<=2;a++) for(let j=0;j<it.pro.length;j++) for(let e=0;e<=(veg||EGG.p==null?0:2);e++) for(let q=mou;q<=(veg?0:1);q++){
+  it.sz.forEach((_,s)=>(it.rice||[0]).forEach((_,ri)=>{ if(ri&&it.rice[ri].n!=='Quinoa') return; for(let a=0;a<=2;a++) for(let j=0;j<it.pro.length;j++) for(let e=0;e<=(veg?0:2);e++) for(let q=mou;q<=1;q++){
     if((!a&&j)||(a&&it.veg!==(it.pro[j].n==='Paneer'))) continue;
     const b=fresh(it,{s,rice:ri,egg:e,mou:q,pro:it.pro.map((_,x)=>x===j?a:0)}), c=miss(mac(b))+(a+e)*.08+q*.3+(ri?.2:0); if(!top||c<top.c) top={b,c}; } }));
   return top; }
 function pick(){ const veg=$('#veg').checked, n=today+turn;
   picks=['bowls','shawarmas','pitas'].map((cat,i)=>{ let l=MENU.filter(m=>m.cat===cat&&(!veg||m.veg)).map(m=>bestOf(m,veg,0)).sort((a,b)=>a.c-b.c);
     const ok=l.filter(x=>x.c<l[0].c+.45); l=ok.length>1?ok:l.filter((x,i)=>i<2&&x.c<l[0].c+.8); l.sort((a,b)=>a.b.it.id-b.b.it.id); const x=l[n%l.length];
-    if(!veg&&n%3===i&&!x.b.mou){ const y=bestOf(x.b.it,veg,1); if(y.c<x.c+.6) return y.b; } return x.b; });
-  drawRecs(); }
+    if(n%3===i&&!x.b.mou){ const y=bestOf(x.b.it,veg,1); if(y.c<x.c+.6) return y.b; } return x.b; });
+  $('#hi').textContent=`${meals===2?'Pick two for today.':'Three ways to hit it today.'} Aim: ${R(aim().p)}g protein, ${num(aim().k)} kcal, ${R(aim().fi)}g fibre.`; drawRecs(); }
 function swaps(b){ const l=b.it.sauce.filter(s=>s.n!==b.sauce).sort((x,y)=>x.m.k-y.m.k), light=l.filter(s=>s.m.k<=110), u=light.length?light:l, o=(today+turn)%u.length; return [...u.slice(o),...u.slice(0,o)].slice(0,3); }
 function drawRecs(){ const el=$('#recs'), a=aim(); el.innerHTML=''; picks.forEach((b,i)=>{ const m=mac(b), d=document.createElement('article');
   const cell=(v,u,t,n)=>`<p><b>${num(v)}${u}</b>${n}<small>aim ${num(t)}${u}</small></p>`;
-  d.innerHTML=`<img src="${b.it.img}" alt="${b.it.n}"><h3>${title(b)}</h3><p class="with">${bits(b).join(', ')}</p><div class="fit">${cell(m.p,'g',a.p,'protein')}${cell(m.k,'',a.k,'kcal')}${cell(m.fi,'g',a.fi,'fibre')}</div><div class="swap"><p>Bored of ${esc(b.sauce)}? Swap the sauce</p><div></div></div><div class="r-b"><strong>${rs(price(b))}${b.egg&&EGG.p==null?' + eggs':''}</strong><button type="button" class="ghost">Change it</button><button type="button" class="go">Add</button></div>`;
+  d.innerHTML=`<img src="${b.it.img}" alt="${b.it.n}"><h3>${title(b)}</h3><p class="with">${bits(b).join(', ')}</p><div class="fit">${cell(m.p,'g',a.p,'protein')}${cell(m.k,'',a.k,'kcal')}${cell(m.fi,'g',a.fi,'fibre')}</div><div class="swap"><p>Bored of ${esc(b.sauce)}? Swap the sauce</p><div></div></div><div class="r-b"><strong>${rs(price(b))}</strong><button type="button" class="ghost">Change it</button><button type="button" class="go">Add</button></div>`;
   swaps(b).forEach(s=>{ const x=document.createElement('button'); x.type='button'; const dk=R(s.m.k-b.it.sauce.find(q=>q.n===b.sauce).m.k); x.innerHTML=`${esc(s.n)} <small>${dk>0?'+':dk<0?'\u2212':'\u00b1'}${Math.abs(dk)} kcal</small>`; x.onclick=()=>{ b.sauce=s.n; drawRecs(); $$('#recs article')[i].querySelector('.swap button').focus(); }; d.querySelector('.swap div').append(x); });
   d.querySelector('.go').onclick=e=>{ put(structuredClone(b)); e.target.textContent='Added'; setTimeout(()=>e.target.textContent='Add',1200); }; d.querySelector('.ghost').onclick=()=>edit(structuredClone(b)); el.append(d); }); }
 
 /* ---- remembered on this device only ---- */
 let saved=false; const KEY='zoco-ironfist';
 const store=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({kg,goal,meals,veg:$('#veg').checked,name:$('#name').value.trim(),where,addr:$('#addr').value.trim()})); return true; }catch(_){ return false; } };
-function drawSave(ok=true){ $('#save').textContent=saved?'Forget me':'Save my numbers'; $('#saveT').textContent=saved?'Saved on this phone. Changes save by themselves.':ok?'Kept on this phone, so you skip this next time.':'This browser is blocking saving. Try outside private mode.'; }
-$('#save').onclick=()=>{ if(saved){ saved=false; try{localStorage.removeItem(KEY)}catch(_){} drawSave(); } else { saved=store(); drawSave(saved); } };
+$('#calc').onsubmit=e=>{ e.preventDefault(); ready=true; saved=store(); const f=then; then=null; $('#setup').close(); drawMine(); refresh(); if(f) f(); };
+$('#forget').onclick=()=>{ try{localStorage.removeItem(KEY)}catch(_){} saved=ready=false; $('#name').value=$('#addr').value=''; $('#setup').close(); drawMine(); refresh(); };
 function recall(){ let d; try{ d=JSON.parse(localStorage.getItem(KEY)); }catch(_){} if(!d) return;
-  if(d.kg>=45&&d.kg<=140) kg=+d.kg; if(RATE[d.goal]) goal=d.goal; if([3,4,5].includes(d.meals)) meals=d.meals; $('#veg').checked=!!d.veg; $('#name').value=d.name||''; $('#addr').value=d.addr||''; if(d.where==='addr') where='addr'; saved=true;
-  const w=`Welcome back${d.name?', '+d.name.split(' ')[0]:''}.`; $('#lead').textContent=`${w} Your numbers are loaded.`; $('#hi').textContent=`${w} Here are today's three.`; }
+  if(d.kg>=45&&d.kg<=140) kg=+d.kg; if(RATE[d.goal]) goal=d.goal; meals=d.meals===2?2:1; $('#veg').checked=!!d.veg; $('#name').value=d.name||''; $('#addr').value=d.addr||''; if(d.where==='addr') where='addr'; saved=ready=true; }
+const recommend=()=>{ if(!ready) return setup(recommend); turn=0; pick(); $('#recd').showModal(); $('#recd').scrollTop=0; };
+$('#recBtn').onclick=recommend;
 
 /* ---- menu ---- */
 let tab='bowls';
 function drawMenu(){ seg($('#tabs'),[['bowls','Bowls'],['shawarmas','Shawarmas'],['pitas','Pita pockets']],tab,v=>{tab=v;drawMenu()});
   const el=$('#list'); el.innerHTML=''; MENU.filter(i=>i.cat===tab).forEach(it=>{ const b=fresh(it), m=mac(b), d=document.createElement('button'); d.type='button'; d.className='row';
-  d.innerHTML=`<img src="${it.img}" alt="" loading="lazy"><span class="n"><strong>${it.n}</strong><small>${it.veg?'Veg. ':''}${it.sz.map(z=>(z.n?z.n+' ':'')+rs(z.p)).join(' / ')}</small></span><span class="p"><b>${R(m.p)}g</b>protein</span><span class="k">${R(m.k)} kcal</span><span class="cta">Build it</span>`; d.onclick=()=>edit(b); el.append(d); }); }
+  d.innerHTML=`<img src="${it.img}" alt="" loading="lazy"><span class="n"><strong>${it.n}</strong><small>${it.veg?'Veg. ':''}${it.sz.map(z=>(z.n?z.n+' ':'')+rs(z.p)).join(' / ')}</small></span><span class="p"><b>${R(m.p)}g</b>protein</span><span class="k">${R(m.k)} kcal, ${R(m.fi)}g fibre</span><span class="cta">Build it</span>`; d.onclick=()=>edit(b); el.append(d); }); }
 
 /* ---- builder ---- */
 let B;
@@ -185,10 +192,10 @@ function drawB(anim){
   if(it.rice) seg(sec('Rice',box()),it.rice.map((r,i)=>[i,r.n+(r.p?` <small>+${rs(r.p)}</small>`:'')]),B.rice,v=>{B.rice=v;drawB()});
   const p=sec('Extra protein',document.createElement('div'));
   it.pro.forEach((x,i)=>p.append(step(x.n,`30 g, +${R(x.m.p)}g protein, ${rs(x.p)}`,B.pro[i],3,v=>{B.pro[i]=v;drawB(1)})));
-  const eggRow=step('Boiled egg',`+${R(EGG.m.p)}g protein, ${EGG.p==null?'price confirmed on WhatsApp':rs(EGG.p)}`,B.egg,6,v=>{B.egg=v;drawB(1)}); p.append(eggRow);
+  const eggRow=step('Boiled egg',`+${R(EGG.m.p)}g protein, ${rs(EGG.p)} each`,B.egg,6,v=>{B.egg=v;drawB(1)}); p.append(eggRow);
   p.append(step('Protein choco mousse',`80 g, +${MOUSSE.m.p}g protein, +${R(MOUSSE.m.fi)}g fibre, ${rs(MOUSSE.p)}. Contains egg`,B.mou,3,v=>{B.mou=v;drawB(1)}));
   const m=mac(B); $('#bBar').innerHTML=bar(m.p,anim); const a=aim();
-  $('#bMac').innerHTML=macHTML(m)+`<p class="hit">Meal target: ${R(a.p)}g protein, ${num(a.k)} kcal, ${R(a.fi)}g fibre</p>`;
+  $('#bMac').innerHTML=macHTML(m)+(ready?`<p class="hit">Your target: ${R(aim().p)}g protein, ${num(aim().k)} kcal, ${R(aim().fi)}g fibre</p>`:'');
   $('#add').textContent=`Add to order, ${rs(price(B))}`;
 }
 $('#add').onclick=()=>{ put(B); $('#build').close(); };
@@ -197,26 +204,32 @@ $('#add').onclick=()=>{ put(B); $('#build').close(); };
 let cart=[]; const code='IF-'+String(Date.now()).slice(-5);
 const key=b=>title(b)+bits(b).join();
 function put(b){ const e=cart.find(x=>key(x)===key(b)); e?e.q++:cart.push({...b,q:1}); drawCart(1); }
-const sum=()=>cart.reduce((t,b)=>add(t,mac(b),b.q),Z), cost=()=>cart.reduce((t,b)=>t+price(b)*b.q,0), eggs=()=>EGG.p==null&&cart.some(b=>b.egg);
-function dock(anim){ const n=cart.reduce((a,b)=>a+b.q,0); $('#count').textContent=n; $('#dock').hidden=!n; document.body.classList.toggle('docked',!!n); if(!n) return; const m=sum(); $('#dockBar').innerHTML=bar(m.p,anim); $('#dockT').innerHTML=`<b>${R(m.p)}g</b> protein<span>${num(m.k)} kcal, ${R(m.fi)}g fibre</span><span>${rs(cost())}${eggs()?' plus eggs':''}</span>`; }
+const sum=()=>cart.reduce((t,b)=>add(t,mac(b),b.q),Z), cost=()=>cart.reduce((t,b)=>t+price(b)*b.q,0), addN=()=>cart.reduce((a,b)=>a+b.q,0);
+/* the calculator: beside the menu on a computer, along the bottom on a phone */
+function dock(anim){ const n=addN(), m=sum(), a=aim(), x=ready?meals:0; $('#count').textContent=n; $('#dock').hidden=!n; document.body.classList.toggle('docked',!!n);
+  const line=(v,t,u,l)=>`<div class="ln"><p><b>${num(v)}${u}</b> ${l}${x?`<small>of ${num(t*x)}${u}</small>`:''}</p>${x?`<i><s style="width:${Math.min(100,v/(t*x)*100)}%"></s></i>`:''}</div>`;
+  $('#side').innerHTML=`<h2>Calorie calculator</h2>${bar(m.p,anim)}${line(m.p,a.p,'g','protein')}${line(m.k,a.k,'','kcal')}${line(m.fi,a.fi,'g','fibre')}<p class="rest">${R(m.c)}g carbs, ${R(m.f)}g fat</p>${n?`<button type="button" class="go">View order, ${rs(cost())}</button>`:'<p class="rest">Add a meal and it counts up here.</p>'}`;
+  const b=$('#side .go'); if(b) b.onclick=showCart;
+  $('#dockT').innerHTML=`<p><b>${R(m.p)}g</b>protein</p><p><b>${num(m.k)}</b>kcal</p><p><b>${R(m.fi)}g</b>fibre</p>`; }
+const refresh=()=>dock(), showCart=()=>{ $$('dialog[open]').forEach(d=>d.close()); drawCart(1); $('#cart').showModal(); };
 function drawCart(anim){ dock(anim); const el=$('#cBody'); el.innerHTML=''; $('#send').hidden=!cart.length;
   if(!cart.length){ $('#cBar').innerHTML=bar(0); el.innerHTML='<p>The bar is empty. Load something from the menu.</p>'; return; }
   cart.forEach((b,i)=>el.append(step(title(b),`${bits(b).join(', ')}. ${rs(price(b)*b.q)}`,b.q,20,v=>{ v?b.q=v:cart.splice(i,1); drawCart(1); })));
-  const m=sum(); $('#cBar').innerHTML=bar(m.p,anim); el.insertAdjacentHTML('beforeend',macHTML(m)+`<p class="tot"><span>Item total${eggs()?', eggs extra':''}</span><b>${rs(cost())}</b></p>`);
+  const m=sum(); $('#cBar').innerHTML=bar(m.p,anim); el.insertAdjacentHTML('beforeend',macHTML(m)+`<p class="tot"><span>Item total</span><b>${rs(cost())}</b></p>`);
   seg($('#whereSeg'),[['gym','Iron Fist'],['addr','My address']],where,v=>{where=v;drawCart()}); $('#addrL').hidden=where==='gym'; $('#addr').required=where!=='gym'; }
-$$('[data-cart]').forEach(b=>b.onclick=()=>{ drawCart(1); $('#cart').showModal(); });
+$$('[data-cart]').forEach(b=>b.onclick=showCart);
 $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{ if(e.target===d) d.close(); }));
 function message(){ const m=sum(); return [`*IRON FIST ORDER ${code}*`,`Name: ${$('#name').value.trim()}`,`Deliver to: ${where==='gym'?'Iron Fist Fitness Studio':$('#addr').value.trim()}`,$('#note').value.trim()&&`Note: ${$('#note').value.trim()}`,'',
-  ...cart.flatMap((b,i)=>[`*${i+1}. ${title(b)}* x${b.q}`,...bits(b).map(x=>'   - '+x),`   ${rs(price(b)*b.q)}`]),'',`*Item total: ${rs(cost())}*`,eggs()?'(boiled eggs, GST and delivery to be added)':'(GST and delivery to be added)',`Macros: ${R(m.p)}g protein, ${R(m.fi)}g fibre, ${R(m.k)} kcal`,'','Please send me the payment link.'].filter(x=>x!==false&&x!=null&&!(x===''&&0)).join('\n').replace(/\n{3,}/g,'\n\n'); }
+  ...cart.flatMap((b,i)=>[`*${i+1}. ${title(b)}* x${b.q}`,...bits(b).map(x=>'   - '+x),`   ${rs(price(b)*b.q)}`]),'',`*Item total: ${rs(cost())}*`,'(GST and delivery to be added)',`Macros: ${R(m.p)}g protein, ${R(m.fi)}g fibre, ${R(m.k)} kcal`,'','Please send me the payment link.'].filter(x=>x!==false&&x!=null&&!(x===''&&0)).join('\n').replace(/\n{3,}/g,'\n\n'); }
 $('#send').onsubmit=e=>{ e.preventDefault(); if(saved) store(); const u=`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`; $('#after').innerHTML=`Hit send in WhatsApp to place the order. We reply there with your payment link. <a href="${u}" target="_blank" rel="noopener">WhatsApp didn't open? Tap here.</a>`; window.open(u,'_blank','noopener'); };
 
 $('#kg').oninput=e=>{kg=+e.target.value;drawGoal()}; $('#veg').onchange=()=>{ if(saved) store(); pick(); }; $('#more').onclick=()=>{ turn++; pick(); };
-recall(); drawSave(); drawMenu(); drawGoal(); drawCart();
+recall(); drawMine(); drawGoal(); drawMenu(); drawCart();
 
 /* ---- the gate ---- */
 (()=>{ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, g=$('#gate'); $('#gateBar').innerHTML=bar(70,!calm);
-  let done=0; const lift=()=>{ if(done) return; done=1; g.classList.add('open'); document.body.classList.remove('locked'); if(saved) $('#recsec').scrollIntoView({behavior:'instant'}); drawGoal(!calm,1); setTimeout(()=>g.remove(),calm?0:1100); };
+  let done=0; const lift=()=>{ if(done) return; done=1; g.classList.add('open'); document.body.classList.remove('locked'); setTimeout(()=>{ if(!ready) setup(); },calm?0:900); setTimeout(()=>g.remove(),calm?0:1100); };
   $('#skip').onclick=lift; setTimeout(lift,calm||saved?1500:3200); })();
 </script>
 </body>
