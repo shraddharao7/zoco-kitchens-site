@@ -161,3 +161,4 @@ dialog::backdrop{background:rgba(5,6,7,.8)}
 @media(min-width:901px){.dock{display:none}body.docked{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 #send small{font-weight:500;color:var(--steel);font-size:14px}.drop{border:1px solid var(--hot);padding:13px 15px;font-size:15px;line-height:1.45}
+.gst{grid-column:1;color:var(--steel);font-size:14px;margin-top:20px}.tot small{font-weight:500;font-size:14px;color:var(--steel);margin-left:6px}
