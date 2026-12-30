@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#15171a">
 <link rel="icon" href="brand/favicon.png">
 <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/iron.css?v=11">
+<link rel="stylesheet" href="css/iron.css?v=12">
 </head>
 <body class="locked">
 <div class="gate" id="gate" role="dialog" aria-label="Members only access">
@@ -25,7 +25,7 @@
   <img src="img/iron/fist.svg" alt="Iron Fist" class="top-fist">
   <span class="top-x">x</span>
   <img src="brand/zoco-logo-white.png" alt="Zoco Kitchens" class="top-zoco">
-  <nav><button type="button" id="wBtn" hidden>Wallet</button><button type="button" data-cart>Order <b id="count">0</b></button></nav>
+  <nav><button type="button" id="numBtn">My numbers</button><button type="button" id="wBtn" hidden>Wallet</button><button type="button" data-cart>Order <b id="count">0</b></button></nav>
 </header>
 
 <main class="page">
@@ -151,8 +151,8 @@ function drawGoal(){
   $('#aim').innerHTML=aimHTML(aim());
   $('#dayT').textContent=`Target per meal, at 30% of your day (${R(d.p)}g protein, ${num(d.k)} kcal, ${R(d.fi)}g fibre). Estimated from bodyweight and goal alone. A guide, not medical advice.`;
 }
-function drawMine(){ const el=$('#mine'); if(!ready){ el.innerHTML='<p>Tell us your weight and goal once, and we will show how each meal fits.</p>'; } else { const a=aim(); el.innerHTML=`<p>${kg} kg, ${GOALS[goal].toLowerCase()}, ${meals===1?'one meal':'two meals'} a day. Aim for <b>${R(a.p)}g protein</b>, <b>${num(a.k)} kcal</b> and <b>${R(a.fi)}g fibre</b> a meal.</p>`; }
-  const b=document.createElement('button'); b.type='button'; b.className='link'; b.textContent=ready?'Update my numbers':'Set my numbers'; b.onclick=()=>setup(); el.append(b); }
+function drawMine(){ const el=$('#mine'), a=aim(); el.innerHTML=ready?`<p>${kg} kg, ${GOALS[goal].toLowerCase()}, ${meals===1?'one meal':'two meals'} a day. Aim for <b>${R(a.p)}g protein</b>, <b>${num(a.k)} kcal</b> and <b>${R(a.fi)}g fibre</b> a meal.</p>`:'<p>Pick a meal, make it yours, and see the protein, calories and fibre as you go.</p>'; }
+$('#numBtn').onclick=()=>setup();
 let then=null; function setup(next){ then=next||null; drawGoal(); $('#forget').hidden=!saved; $('#setup').showModal(); }
 /* the best build of each dish for this target, then one bowl, one roll and one pita a day in rotation */
 let turn=0, picks=[]; const today=Math.floor((Date.now()+198e5)/864e5);
@@ -290,7 +290,7 @@ recall(); drawMine(); oldLog().forEach(sendLog); drawGoal(); drawMenu(); drawCar
 
 /* ---- the gate ---- */
 (()=>{ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, g=$('#gate'); $('#gateBar').innerHTML=bar(70,!calm);
-  let done=0; const lift=()=>{ if(done) return; done=1; g.classList.add('open'); document.body.classList.remove('locked'); setTimeout(()=>{ if(!ready) setup(); },calm?0:900); setTimeout(()=>g.remove(),calm?0:1100); };
+  let done=0; const lift=()=>{ if(done) return; done=1; g.classList.add('open'); document.body.classList.remove('locked'); setTimeout(()=>g.remove(),calm?0:1100); };
   $('#skip').onclick=lift; setTimeout(lift,calm||saved?1500:3200); })();
 </script>
 </body>

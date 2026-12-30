@@ -185,3 +185,4 @@ dialog::backdrop{background:rgba(5,6,7,.8)}
 .wh div{height:44px;display:grid;place-items:center;scroll-snap-align:center;font:800 21px/1 var(--d);color:var(--steel);user-select:none}.wh div[aria-selected=true]{color:var(--chalk)}
 .pick{margin-top:8px;color:var(--steel);font-size:15px}
 #dB a.go+.ghost{margin-top:12px;width:100%;padding:15px}
+.top nav{gap:12px}#numBtn{border-color:transparent}@media(max-width:700px){.top nav{gap:4px}.top nav button{white-space:nowrap}#numBtn{padding-inline:8px}}
