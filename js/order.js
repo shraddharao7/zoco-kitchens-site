@@ -33,7 +33,10 @@ const API='https://script.google.com/macros/s/AKfycbyaJkNbLqfjWGMXT8_8Lq5RAtq1GG
 let code='', codeFor='';
 function number(){ const k=JSON.stringify([cart.map(x=>[cartKey(x),x.q]),slotNow(),...['cName','cPhone','cAddr','cNote'].map(i=>$(i).value)]); if(k!==codeFor){ codeFor=k; code='ZK-'+Date.now().toString(36).slice(-6).toUpperCase(); } }
 function sendKitchen(o){ fetch(API,{method:'POST',keepalive:true,body:JSON.stringify(o)}).then(x=>x.json()).then(d=>{ if(d.ok||!/Busy|wrong/.test(d.error)) keep(Q_KEY,(recall(Q_KEY)||[]).filter(x=>x.id!==o.id)); }).catch(()=>{}); }
-function toKitchen(){ const b=bill(), v=i=>$(i).value.trim(), o={do:'place',id:code,t:Date.now(),name:v('cName'),phone:v('cPhone'),address:v('cAddr'),note:v('cNote'),when:'Today, '+slotNow(),items:cart.map(x=>({n:cartName(x),q:x.q,d:chosen(x).map(c=>c.o.n)})),sub:b.sub,off:b.off,gst:b.gst,total:b.total}; keep(Q_KEY,[...(recall(Q_KEY)||[]).filter(x=>x.id!==o.id),o].slice(-5)); sendKitchen(o); }
+function toKitchen(){ const b=bill(), v=i=>$(i).value.trim(), o={do:'place',id:code,t:Date.now(),name:v('cName'),phone:v('cPhone'),address:v('cAddr'),note:v('cNote'),when:'Today, '+slotNow(),items:cart.map(x=>({n:cartName(x),q:x.q,d:chosen(x).map(c=>c.o.n)})),sub:b.sub,off:b.off,gst:b.gst,total:b.total}; keep(Q_KEY,[...(recall(Q_KEY)||[]).filter(x=>x.id!==o.id),o].slice(-5));
+  try{ navigator.sendBeacon(API,JSON.stringify(o)); }catch(_){} // survives the phone jumping to WhatsApp; the sheet keeps one copy per order number
+  sendKitchen(o); }
+const retry=()=>(recall(Q_KEY)||[]).filter(o=>Date.now()-o.t<36e5*3).forEach(sendKitchen);
 const nudge=b=>!isOpen()||!b.sub?'':b.off?`New Year offer applied. You save ${rs(b.off)}.`:`Add ${rs(OFFER.from-b.sub)} more to get ${Math.round(OFFER.pct*100)}% off.`;
 
 function drawCart(){
@@ -86,4 +89,6 @@ $('cartBar').onclick=()=>{ drawCart(); drawSlots(); $('cartBox').showModal(); };
 $('cartClose').onclick=()=>$('cartBox').close();
 $('cartBox').onclick=e=>{ if(e.target===$('cartBox')) $('cartBox').close(); };
 { const w=recall(WHO_KEY); if(w){ $('cName').value=w.n||''; $('cPhone').value=w.p||''; $('cAddr').value=w.a||''; } }
-(recall(Q_KEY)||[]).filter(o=>Date.now()-o.t<36e5*3).forEach(sendKitchen); loadCart(); drawCart(); drawSlots();
+retry(); setInterval(retry,20000); addEventListener('online',retry); addEventListener('pageshow',e=>{ if(e.persisted) retry(); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) retry(); });
+loadCart(); drawCart(); drawSlots();
