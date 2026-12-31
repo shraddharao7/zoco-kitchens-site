@@ -28,6 +28,12 @@ function loadCart(){
     cart.push({item,size:d.s,sel,q:Math.max(1,Math.min(50,d.q|0))});
   });
 }
+/* a copy of each order goes to the kitchen screen (kitchen.html); kept here and retried if the connection drops */
+const API='https://script.google.com/macros/s/AKfycbyaJkNbLqfjWGMXT8_8Lq5RAtq1GGPdZLNTJeqT2ahMlVBbkWb0NffYGZkEzN8ZVlkA/exec', Q_KEY='zoco-order-queue';
+let code='', codeFor='';
+function number(){ const k=JSON.stringify([cart.map(x=>[cartKey(x),x.q]),slotNow(),...['cName','cPhone','cAddr','cNote'].map(i=>$(i).value)]); if(k!==codeFor){ codeFor=k; code='ZK-'+Date.now().toString(36).slice(-6).toUpperCase(); } }
+function sendKitchen(o){ fetch(API,{method:'POST',keepalive:true,body:JSON.stringify(o)}).then(x=>x.json()).then(d=>{ if(d.ok||!/Busy|wrong/.test(d.error)) keep(Q_KEY,(recall(Q_KEY)||[]).filter(x=>x.id!==o.id)); }).catch(()=>{}); }
+function toKitchen(){ const b=bill(), v=i=>$(i).value.trim(), o={do:'place',id:code,t:Date.now(),name:v('cName'),phone:v('cPhone'),address:v('cAddr'),note:v('cNote'),when:'Today, '+slotNow(),items:cart.map(x=>({n:cartName(x),q:x.q,d:chosen(x).map(c=>c.o.n)})),sub:b.sub,off:b.off,gst:b.gst,total:b.total}; keep(Q_KEY,[...(recall(Q_KEY)||[]).filter(x=>x.id!==o.id),o].slice(-5)); sendKitchen(o); }
 const nudge=b=>!isOpen()||!b.sub?'':b.off?`New Year offer applied. You save ${rs(b.off)}.`:`Add ${rs(OFFER.from-b.sub)} more to get ${Math.round(OFFER.pct*100)}% off.`;
 
 function drawCart(){
@@ -50,7 +56,7 @@ function drawCart(){
 }
 function orderText(){
   const b=bill(), v=id=>$(id).value.trim();
-  return ['Hi Zoco! I\'d like to order:','',...cart.flatMap((x,i)=>[`*${i+1}. ${cartName(x)}* x${x.q}`,...chosen(x).map(c=>`   - ${c.o.n}`),`   ${rs(unit(x)*x.q)}`]),'',
+  return ['Hi Zoco! I\'d like to order:',`Order ${code}`,'',...cart.flatMap((x,i)=>[`*${i+1}. ${cartName(x)}* x${x.q}`,...chosen(x).map(c=>`   - ${c.o.n}`),`   ${rs(unit(x)*x.q)}`]),'',
     `Subtotal: ${rs(b.sub)}`,b.off&&`New Year offer, ${Math.round(OFFER.pct*100)}% off: -${rs(b.off)}`,`GST, 5%: ${rs(b.gst)}`,`Delivery: Free`,`*Total: ${rs(b.total)}*`,'',
     `Name: ${v('cName')}`,`Phone: ${v('cPhone')}`,`Address: ${v('cAddr')}`,`Delivery time: Today, ${slotNow()}`,v('cNote')&&`Note: ${v('cNote')}`,'','Please send me the payment QR code. I understand my order is confirmed only after my payment is confirmed.'].filter(x=>x!==0&&x!==false&&x!=null).join('\n').replace(/\n{3,}/g,'\n\n');
 }
@@ -70,6 +76,7 @@ $('cartForm').onsubmit=e=>{
   const d=$('cPhone').value.replace(/\D/g,'').slice(-10);
   if(!/^[6-9]\d{9}$/.test(d)){ $('cPhone').setCustomValidity('Enter a 10-digit mobile number.'); $('cPhone').reportValidity(); return; }
   keep(WHO_KEY,{n:$('cName').value.trim(),p:$('cPhone').value.trim(),a:$('cAddr').value.trim()});
+  number(); toKitchen();
   const u=`https://wa.me/${PHONE}?text=${encodeURIComponent(orderText())}`; sent=true;
   $('cartAfter').innerHTML=`<p><b>Now hit send in WhatsApp.</b> We'll reply with a QR code to pay. Your order is confirmed only after we confirm the payment.</p><p><a href="${safe(u)}" target="_blank" rel="noopener">WhatsApp didn't open? Tap here.</a></p>`;
   const c=el('button','cart-clear','Sent it. Clear my cart'); c.type='button'; c.onclick=()=>{ cart=[]; sent=false; $('cNote').value=''; saveCart(); $('cartBox').close(); }; $('cartAfter').append(c);
@@ -79,4 +86,4 @@ $('cartBar').onclick=()=>{ drawCart(); drawSlots(); $('cartBox').showModal(); };
 $('cartClose').onclick=()=>$('cartBox').close();
 $('cartBox').onclick=e=>{ if(e.target===$('cartBox')) $('cartBox').close(); };
 { const w=recall(WHO_KEY); if(w){ $('cName').value=w.n||''; $('cPhone').value=w.p||''; $('cAddr').value=w.a||''; } }
-loadCart(); drawCart(); drawSlots();
+(recall(Q_KEY)||[]).filter(o=>Date.now()-o.t<36e5*3).forEach(sendKitchen); loadCart(); drawCart(); drawSlots();

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zoco kitchen</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="brand/favicon.png">
+<style>
+@font-face{font-family:Shrikhand;src:url(fonts/Shrikhand.woff2) format('woff2')}@font-face{font-family:Fredoka;src:url(fonts/Fredoka.woff2) format('woff2');font-weight:300 700}@font-face{font-family:'Concert One';src:url(fonts/ConcertOne-Regular.woff2) format('woff2')}
+:root{--p:#511686;--i:#180161;--o:#FF5429;--y:#FFD515;--c:#FBFBD0}*{box-sizing:border-box;margin:0}body{font:500 17px/1.45 Fredoka,Arial,sans-serif;color:var(--i);background:#fff}button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 22px;background:var(--p);color:#fff}header img{height:34px}#state{margin-right:auto;font-weight:600}#state:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#3ddc84;margin-right:9px}#state.bad{color:var(--y)}#state.bad:before{background:var(--y)}
+header button{background:none;border:2px solid #fff;color:#fff;border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px}
+main{max-width:1240px;margin:0 auto;padding:22px 18px 60px}h1,h2{font-family:Shrikhand;font-weight:400;color:var(--p)}h2{font-size:27px;margin:26px 0 12px}h2:first-child{margin-top:0}
+#in{max-width:440px;margin:7vh auto;padding:0 20px;display:grid;gap:18px}#in h1{font-size:44px;line-height:1.1}#in input{display:block;width:100%;margin-top:6px;border:2px solid #9b92bf;border-radius:14px;padding:14px;font-size:18px}#err{color:#b3260a;font-weight:600}
+.b{border:0;border-radius:99px;background:var(--o);color:#fff;font-weight:600;font-size:18px;padding:15px 24px}.b.p{background:var(--p)}.b.g{background:var(--c);color:var(--i)}.b.t{background:none;padding:15px 6px;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px;align-items:start}
+.o{border:3px solid var(--i);border-radius:20px;padding:18px 20px;display:grid;gap:11px}.o.New{border-color:var(--o);background:#fff3ef;animation:pulse 1s infinite alternate}@keyframes pulse{to{box-shadow:0 0 0 9px rgba(255,84,41,.35)}}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.top b{font:400 30px/1.1 'Concert One'}.top small,.sub{font-size:15px;opacity:.8}.o ul{list-style:none;padding:12px 0;border:solid #cfc8e4;border-width:2px 0}.o li b{font-size:19px;font-weight:600}.o li+li{margin-top:9px}.o li span{display:block;font-size:16px;padding-left:22px}
+.note{background:var(--y);border-radius:12px;padding:9px 13px;font-weight:600}.o a{color:var(--p);font-weight:600}.tot{font:400 24px 'Concert One'}.act{display:flex;flex-wrap:wrap;gap:8px}.done{font-size:16px;border-collapse:collapse;width:100%}.done td{padding:9px 10px 9px 0;border-bottom:1px solid #ddd7ee;vertical-align:top}.done button{border:0;background:none;text-decoration:underline;color:var(--p);font-weight:600;padding:4px 0}
+#gone{background:#b3260a;color:#fff;font-weight:600;text-align:center;padding:14px}#kot{display:none}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.b{width:100%}}@media(prefers-reduced-motion:reduce){.o.New{animation:none}}
+@media print{@page{margin:0}body>*{display:none!important}body>#kot{display:block!important;width:72mm;padding:3mm 2mm;color:#000;font:600 13pt/1.3 Arial,sans-serif}#kot h1{font:800 18pt Arial;color:#000;text-align:center}#kot .c{text-align:center}#kot .big{font-size:16pt;font-weight:800}#kot hr{border:0;border-top:2px dashed #000;margin:2.5mm 0}#kot .it{font-size:14pt;font-weight:800;margin-top:2mm}#kot .ad{padding-left:6mm;font-size:12.5pt}#kot .un{border:2px solid #000;text-align:center;font-weight:800;padding:1.5mm;margin:2mm 0}}
+</style>
+</head>
+<body>
+<form id="in"><h1>Kitchen orders</h1><p>This screen rings when an order comes in. Keep it open, with the volume up.</p><label>Passcode<input id="pass" type="password" autocomplete="current-password" required></label><p id="err" role="alert"></p><button class="b">Sign in and start listening</button></form>
+<header id="bar" hidden><img src="brand/zoco-logo-white.png" alt="Zoco"><span id="state" role="status">Listening for orders</span><button id="test">Test the ring</button><button id="note" hidden>Turn on pop-up alerts</button><button id="out">Sign out</button></header>
+<p id="gone" role="alert" hidden>Not connected. New orders will not ring here until the internet is back. Check WhatsApp in the meantime.</p>
+<main id="main" hidden></main><section id="kot"></section>
+<script>
+const API='https://script.google.com/macros/s/AKfycbyaJkNbLqfjWGMXT8_8Lq5RAtq1GGPdZLNTJeqT2ahMlVBbkWb0NffYGZkEzN8ZVlkA/exec', K='zoco-kitchen', $=s=>document.querySelector(s);
+let T='', list=[], ok=0, busy=false, au=null, told=new Set(), acting=0;
+try{ T=localStorage.getItem(K)||''; }catch(_){}
+const keep=t=>{ T=t; try{ t?localStorage.setItem(K,t):localStorage.removeItem(K); }catch(_){} };
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])), rs=n=>'₹'+n.toLocaleString('en-IN');
+const time=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'});
+async function ask(o){ const c=new AbortController(), k=setTimeout(()=>c.abort(),25000); try{ const d=await (await fetch(API,{method:'POST',body:JSON.stringify({token:T,...o}),signal:c.signal})).json(); if(!d.ok){ const e=new Error(d.error); e.code=d.code; e.said=true; throw e; } return d; } finally{ clearTimeout(k); } }
+
+/* the ring: three rising blasts, repeated until someone taps Got it */
+function blast(f,at,len){ const o=au.createOscillator(), g=au.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(0,at); g.gain.linearRampToValueAtTime(.9,at+.01); g.gain.setValueAtTime(.9,at+len-.03); g.gain.linearRampToValueAtTime(0,at+len); o.connect(g).connect(au.destination); o.start(at); o.stop(at+len); }
+function ring(){ if(!au) return; au.resume(); const t=au.currentTime+.05; [880,1175,1568,880,1175,1568].forEach((f,i)=>blast(f,t+i*.2+(i>2?.15:0),.18)); if(navigator.vibrate) navigator.vibrate([300,100,300,100,600]); }
+function warn(){ if(!au) return; au.resume(); const t=au.currentTime+.05; blast(300,t,.4); blast(220,t+.45,.6); }
+
+function take(d){ list=d.orders; ok=Date.now(); const n=list.filter(o=>o.status==='New'); n.forEach(o=>{ if(told.has(o.id)) return; told.add(o.id); if('Notification' in window&&Notification.permission==='granted'){ try{ const x=new Notification('New Zoco order, '+rs(o.total),{body:`${o.name}, ${o.when}`,requireInteraction:true,tag:o.id}); x.onclick=()=>{ focus(); x.close(); }; }catch(_){} } }); draw(); }
+async function poll(){ if(!T||busy||acting) return; busy=true; try{ const d=await ask({do:'orders'}); if(!acting) take(d); }catch(e){ if(e.code==='login'){ keep(''); stop(e.message); warn(); } } busy=false; }
+/* timers run in a worker so the browser does not slow them down when this tab is in the background */
+const W=new Worker(URL.createObjectURL(new Blob(['let n=0;setInterval(()=>postMessage(n++),1000)']))); let lost=0;
+W.onmessage=e=>{ if(!T||!ok) return; if(e.data%8===0) poll(); const fresh=list.filter(o=>o.status==='New').length; if(fresh&&e.data%3===0) ring(); document.title=fresh?(e.data%2?`(${fresh}) NEW ORDER`:'Zoco kitchen'):'Zoco kitchen';
+  const off=Date.now()-ok>60000; $('#gone').hidden=!off; $('#state').className=off?'bad':''; $('#state').textContent=off?'Not connected':'Listening for orders'; if(off&&!fresh&&lost++%20===0) warn(); if(!off) lost=0; };
+
+const items=t=>t.split('\n').reduce((a,l)=>{ l.startsWith('- ')&&a.length?a[a.length-1].d.push(l.slice(2)):a.push({n:l,d:[]}); return a; },[]);
+function btn(t,c,fn){ const b=document.createElement('button'); b.type='button'; b.className='b '+c; b.textContent=t; b.onclick=()=>fn(b); return b; }
+async function mark(o,status,b){ const was=b.textContent; b.disabled=true; b.textContent='Saving'; acting++; const old=o.status; if(status==='Waiting for payment') o.status=status; let d; try{ d=await ask({do:'mark',id:o.id,status}); }catch(e){ o.status=old; alertBar(e.said?e.message:'That did not save. Please try again.'); b.disabled=false; b.textContent=was; } acting--; if(d) take(d); else draw(); return d&&list.find(x=>x.id===o.id); }
+function alertBar(t){ const p=$('#gone'); p.hidden=false; p.textContent=t; setTimeout(()=>{ p.textContent='Not connected. New orders will not ring here until the internet is back. Check WhatsApp in the meantime.'; p.hidden=Date.now()-ok<60000; },6000); }
+function kot(o){ const paid=o.status==='Paid'||o.status==='Sent out'; $('#kot').innerHTML=`<h1>KOT ${o.kot||''}</h1><p class="c">${o.from==='Website'?'Zoco website':'Iron Fist'}, ${esc(o.id)}<br>${time(Date.now())}</p>${paid?'':'<p class="un">PAYMENT PENDING</p>'}<hr><p class="big">${esc(o.when)}</p><p>${esc(o.name)}</p><hr>${items(o.items).map(i=>`<p class="it">${esc(i.n)}</p>${i.d.map(x=>`<p class="ad">+ ${esc(x)}</p>`).join('')}`).join('')}${o.note?`<hr><p class="big">NOTE: ${esc(o.note)}</p>`:''}<hr><p class="c">${items(o.items).reduce((a,i)=>a+(parseInt(i.n)||1),0)} item(s)</p>`; print(); }
+function card(o){ const d=document.createElement('article'); d.className='o '+(o.status==='New'?'New':''); const tel=o.phone.replace(/\D/g,'').slice(-10);
+  d.innerHTML=`<div class="top"><b>${esc(o.when)}</b>${o.kot?`<b>KOT ${o.kot}</b>`:''}</div><p class="sub">${o.from==='Website'?'Website':'Iron Fist'} order ${esc(o.id)}, placed ${time(o.at)}</p><ul>${items(o.items).map(i=>`<li><b>${esc(i.n)}</b>${i.d.map(x=>`<span>+ ${esc(x)}</span>`).join('')}</li>`).join('')}</ul>${o.note?`<p class="note">${esc(o.note)}</p>`:''}<p><strong>${esc(o.name)}</strong>${tel?` <a href="https://wa.me/91${tel}" target="_blank" rel="noopener">${esc(o.phone)}</a>`:''}<br>${esc(o.address)}</p><p class="tot">${rs(o.total)}</p>`;
+  const a=document.createElement('div'); a.className='act'; const x=btn('Cancel','t',b=>{ if(b.dataset.sure) return mark(o,'Cancelled',b); b.dataset.sure=1; b.textContent='Tap again to cancel'; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.textContent='Cancel'; } },4000); });
+  if(o.status==='New') a.append(btn('Got it, stop the ring','',b=>mark(o,'Waiting for payment',b)));
+  if(o.status==='Waiting for payment') a.append(btn('Payment received, print KOT','',async b=>{ const n=await mark(o,'Paid',b); if(n) kot(n); }),btn('Print KOT','g',()=>kot(o)),x);
+  if(o.status==='Paid') a.append(btn('Sent out','p',b=>mark(o,'Sent out',b)),btn('Print KOT again','g',()=>kot(o)),x);
+  d.append(a); return d; }
+let shown=''; function draw(){ const key=JSON.stringify(list); if(key===shown&&$('#main').children.length) return; if(document.querySelector('[data-sure]')) return; shown=key; const m=$('#main'); m.replaceChildren();
+  [['New','New'],['Waiting for payment','Waiting for payment'],['Paid','To cook and send']].forEach(([s,t])=>{ const l=list.filter(o=>o.status===s); if(!l.length) return; const h=document.createElement('h2'); h.textContent=`${t} (${l.length})`; const g=document.createElement('div'); g.className='grid'; l.forEach(o=>g.append(card(o))); m.append(h,g); });
+  if(!m.children.length){ const p=document.createElement('div'); p.innerHTML='<h2>All clear</h2><p>No open orders. This screen will ring when one comes in.</p>'; m.append(p); }
+  const f=list.filter(o=>o.status==='Sent out'||o.status==='Cancelled').reverse(); if(f.length){ const h=document.createElement('h2'); h.textContent='Finished'; const t=document.createElement('table'); t.className='done'; f.slice(0,40).forEach(o=>{ const r=t.insertRow(); r.innerHTML=`<td>${o.kot?'KOT '+o.kot:''}</td><td>${esc(o.name)}<br><small>${time(o.at)}, ${esc(o.id)}</small></td><td>${rs(o.total)}</td><td>${o.status}</td>`; const c=r.insertCell(), b=document.createElement('button'); b.textContent='Reopen'; b.onclick=()=>mark(o,o.kot?'Paid':'Paid',b); if(o.kot) c.append(b); }); m.append(h,t); } }
+
+async function awake(){ try{ await navigator.wakeLock.request('screen'); }catch(_){} } document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&ok){ awake(); poll(); } });
+function start(d){ $('#in').hidden=true; $('#bar').hidden=$('#main').hidden=false; $('#note').hidden=!('Notification' in window)||Notification.permission!=='default'; awake(); shown=''; take(d); }
+function stop(t){ ok=0; $('#in').hidden=false; $('#bar').hidden=$('#main').hidden=$('#gone').hidden=true; $('#err').textContent=t||''; if(T){ $('#pass').required=false; $('#pass').parentNode.hidden=true; } else { $('#pass').required=true; $('#pass').parentNode.hidden=false; } }
+$('#in').onsubmit=async e=>{ e.preventDefault(); au=au||new (window.AudioContext||webkitAudioContext)(); au.resume(); const b=e.submitter||$('#in .b'), t=b.textContent; b.disabled=true; b.textContent='One moment'; $('#err').textContent=''; try{ const d=await ask(T?{do:'orders'}:{do:'kitchen',pass:$('#pass').value}); if(d.token) keep(d.token); $('#pass').value=''; start(d); ring(); }catch(x){ if(x.code==='login') keep(''); stop(x.said?x.message:'No connection. Please try again.'); } b.disabled=false; b.textContent=t; };
+$('#test').onclick=ring; $('#out').onclick=()=>{ keep(''); stop(); }; $('#note').onclick=()=>Notification.requestPermission().then(()=>$('#note').hidden=true);
+stop();
+</script>
+</body>
+</html>
