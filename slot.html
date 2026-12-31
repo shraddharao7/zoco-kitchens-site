@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/home.css?v=20261229b">
 <link rel="stylesheet" href="css/index.css?v=9">
 <link rel="stylesheet" href="css/slot.css?v=4">
+<link rel="stylesheet" href="css/order.css?v=1">
 </head>
 <body class="zh">
 
@@ -23,9 +24,12 @@
     <a href="careers.html">Careers</a>
     <a href="index.html#visit">Visit</a>
   </nav>
-  <a href="index.html#perks" class="zh-pill zh-pill-order">Order</a>
+  <a href="menu.html" class="zh-pill zh-pill-order">Order</a>
   <button class="zh-burger" id="zhBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
+
+<a class="offer" data-offer href="menu.html"><b>Happy New Year! 30% off</b><span>on website orders above ₹1,000, before GST</span></a>
+
 
 <main class="sl">
   <h1>Let Zoco pick</h1>
@@ -43,6 +47,7 @@
   <div class="sl-bar"><button type="button" class="n-btn n-orange" id="pull">Pull</button></div>
   <div class="sl-out" id="out"></div>
   <div class="sl-end" id="end" hidden>
+    <a href="menu.html" class="n-btn n-orange">Order right here</a>
     <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener" class="n-btn n-yellow">Order on Ownly</a>
     <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener" class="n-btn n-line">Order on Zomato</a>
     <p>Sample orders, not bills. Nutrition is approximate. Menu prices before GST and delivery; app prices may differ.</p>
@@ -155,5 +160,6 @@ idle(); reset();
   const burger = document.getElementById('zhBurger'), header = document.getElementById('zhHeader');
   burger?.addEventListener('click', () => header.classList.toggle('open'));
 </script>
+<script src="js/offer.js?v=1"></script>
 </body>
 </html>
