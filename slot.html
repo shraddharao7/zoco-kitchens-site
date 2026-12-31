@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/home.css?v=20261229b">
 <link rel="stylesheet" href="css/index.css?v=9">
 <link rel="stylesheet" href="css/slot.css?v=4">
-<link rel="stylesheet" href="css/order.css?v=1">
+<link rel="stylesheet" href="css/order.css?v=2">
 </head>
 <body class="zh">
 
@@ -24,11 +24,11 @@
     <a href="careers.html">Careers</a>
     <a href="index.html#visit">Visit</a>
   </nav>
-  <a href="menu.html" class="zh-pill zh-pill-order">Order</a>
+  <a href="menu.html" data-closed-href="index.html#perks" class="zh-pill zh-pill-order">Order</a>
   <button class="zh-burger" id="zhBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 
-<a class="offer" data-offer href="menu.html"><b>Happy New Year! 30% off</b><span>on website orders above ₹1,000, before GST</span></a>
+<a class="offer" data-open href="menu.html"><b>Happy New Year! 30% off above ₹1,000*</b><span>Free delivery for everyone</span></a>
 
 
 <main class="sl">
@@ -47,7 +47,7 @@
   <div class="sl-bar"><button type="button" class="n-btn n-orange" id="pull">Pull</button></div>
   <div class="sl-out" id="out"></div>
   <div class="sl-end" id="end" hidden>
-    <a href="menu.html" class="n-btn n-orange">Order right here</a>
+    <a href="menu.html" data-open class="n-btn n-orange">Order right here</a>
     <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener" class="n-btn n-yellow">Order on Ownly</a>
     <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener" class="n-btn n-line">Order on Zomato</a>
     <p>Sample orders, not bills. Nutrition is approximate. Menu prices before GST and delivery; app prices may differ.</p>
@@ -152,6 +152,7 @@ idle(); reset();
     <div><a href="menu.html">Menu</a><br><a href="/experiences">Experiences</a><br>Delivery</div>
     <div>Halal sourcing<br>Allergens<br><a href="careers.html">Careers</a></div>
     <div><a href="mailto:hi@zocokitchens.com">hi@zocokitchens.com</a><br><a href="tel:+917207913443">+91 72079 13443</a><br><a href="https://instagram.com/zocokitchens" target="_blank" rel="noopener">@zocokitchens</a></div>
+    <p class="foot-star" data-open>* Cart subtotal of ₹1,000 and above, GST extra. Website orders only, today until 8 pm.</p>
     <div class="zh-copyright">© 2026 Constellation Brands LLP</div>
   </div>
 </footer>
@@ -160,6 +161,6 @@ idle(); reset();
   const burger = document.getElementById('zhBurger'), header = document.getElementById('zhHeader');
   burger?.addEventListener('click', () => header.classList.toggle('open'));
 </script>
-<script src="js/offer.js?v=1"></script>
+<script src="js/offer.js?v=2"></script>
 </body>
 </html>

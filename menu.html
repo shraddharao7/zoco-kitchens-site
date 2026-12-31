@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/home.css?v=20261229b">
 <link rel="stylesheet" href="css/melt.css?v=20261229a">
-<link rel="stylesheet" href="css/order.css?v=1">
+<link rel="stylesheet" href="css/order.css?v=2">
 </head>
 <body class="zh">
 
@@ -23,16 +23,17 @@
     <a href="careers.html">Careers</a>
     <a href="index.html#visit">Visit</a>
   </nav>
-  <a href="#calc" class="zh-pill zh-pill-order">Order</a>
+  <a href="#calc" data-closed-href="index.html#perks" class="zh-pill zh-pill-order">Order</a>
   <button class="zh-burger" id="zhBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 
-<a class="offer" data-offer href="#calc"><b>Happy New Year! 30% off</b><span>on website orders above ₹1,000, before GST</span></a>
+<a class="offer" data-open href="#calc"><b>Happy New Year! 30% off above ₹1,000*</b><span>Free delivery for everyone</span></a>
 
 
 <section class="calc-hero melt" id="calc">
   <h1 class="bend">build your plate</h1>
-  <p>Pick a dish, pile things on, add it to your cart and send us the order on WhatsApp.</p>
+  <p data-open>Pick a dish, pile things on, add it to your cart and send us the order on WhatsApp.</p>
+  <p data-closed hidden>Pick a dish, pile things on, and watch the numbers move.</p>
 </section>
 
 <section class="calc">
@@ -56,7 +57,7 @@
   <div class="legend">
     <span><span class="veg-dot"></span> Vegetarian</span>
     <span><span class="veg-dot nonveg"></span> Non-vegetarian</span>
-    <span>Also on <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Ownly</a> or <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener">Zomato</a></span>
+    <span><span data-open>Also</span><span data-closed hidden>Order</span> on <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Ownly</a> or <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener">Zomato</a></span>
   </div>
   <div class="allergen-note">Allergen info is based on the ingredients we list. If you have an allergy, tell us.</div>
   <div class="menu-sticky"><div class="tabs" id="tabs"></div></div>
@@ -71,7 +72,8 @@
     <label>Name<input id="cName" autocomplete="name" maxlength="60" required></label>
     <label>Phone number<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required></label>
     <label>Delivery address<textarea id="cAddr" rows="3" autocomplete="street-address" minlength="10" maxlength="400" placeholder="Flat or house number, building, street, area, landmark" required></textarea></label>
-    <label>Anything else <small>(optional)</small><input id="cNote" maxlength="200" placeholder="Delivery time, allergies, less spicy"></label>
+    <fieldset><legend>Delivery time, today</legend><div class="slot-grid" id="cSlots"></div></fieldset>
+    <label>Anything else <small>(optional)</small><input id="cNote" maxlength="200" placeholder="Allergies, less spicy"></label>
     <p class="cart-rule"><b>Your order is confirmed only after we confirm your payment.</b> Send your order on WhatsApp and we'll send you a QR code there to pay.</p>
     <button class="cart-send">Send order on WhatsApp</button>
     <div id="cartAfter" aria-live="polite"></div>
@@ -85,10 +87,12 @@
     <div><a href="menu.html">Menu</a><br><a href="/experiences">Experiences</a><br>Delivery</div>
     <div>Halal sourcing<br>Allergens<br><a href="careers.html">Careers</a></div>
     <div><a href="mailto:hi@zocokitchens.com">hi@zocokitchens.com</a><br><a href="tel:+917207913443">+91 72079 13443</a><br><a href="https://instagram.com/zocokitchens" target="_blank" rel="noopener">@zocokitchens</a></div>
+    <p class="foot-star" data-open>* Cart subtotal of ₹1,000 and above, GST extra. Website orders only, today until 8 pm.</p>
     <div class="zh-copyright">© 2026 Constellation Brands LLP</div>
   </div>
 </footer>
 
+<script src="js/offer.js?v=2"></script>
 <script>
 const burgerEl=document.getElementById('zhBurger'),headerEl=document.getElementById('zhHeader');
 burgerEl?.addEventListener('click',()=>headerEl.classList.toggle('open'));
@@ -389,9 +393,9 @@ function renderTotal(){
     </div>
     <div class="total-rest"><div><b>${whole(t.k)}</b> kcal</div><div><b>${g1(t.c)}</b> carbs</div><div><b>${g1(t.f)}</b> fat</div></div>
     <div class="total-price">${rs(unit({item:cur,size,sel:picks()}))}</div>
-    <button type="button" class="blob-btn" id="addPlate">Add to cart</button>
+    ${isOpen()?'<button type="button" class="blob-btn" id="addPlate">Add to cart</button>':'<p class="total-apps">Order on <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Ownly</a> or <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener">Zomato</a></p>'}
     <p class="total-note">Approximate, per serving.${cur.allergens.length?' Contains: '+cur.allergens.join(', ')+'.':''}</p>`;
-  $('addPlate').onclick = e=>{ const need=(cur.groups||[]).find(g=>g.min && sel[g.key].size<g.min); if(need){ const n=$('need-'+need.key); n.classList.add('miss'); n.scrollIntoView({behavior:'smooth',block:'center'}); return; } addToCart(cur,size,picks()); const b=e.currentTarget; b.textContent='Added'; setTimeout(()=>b.textContent='Add to cart',1100); };
+  if($('addPlate')) $('addPlate').onclick = e=>{ const need=(cur.groups||[]).find(g=>g.min && sel[g.key].size<g.min); if(need){ const n=$('need-'+need.key); n.classList.add('miss'); n.scrollIntoView({behavior:'smooth',block:'center'}); return; } addToCart(cur,size,picks()); const b=e.currentTarget; b.textContent='Added'; setTimeout(()=>b.textContent='Add to cart',1100); };
 }
 
 function renderCalc(){
@@ -447,8 +451,9 @@ MENU.forEach((cat,i)=>{
         <div class="item-desc">${item.desc||''}</div>
         <div class="item-allergen">${item.allergens.length?'<b>Contains:</b> '+item.allergens.join(', '):'<b>Allergens:</b> none listed'}</div>
       </div>`);
-    const plain=!item.sizes&&!(item.groups||[]).length, b=el('button','count-btn',plain?'Add to cart':'Choose and add'); b.type='button'; b.setAttribute('aria-label',(plain?'Add to cart: ':'Choose and add: ')+item.name);
-    b.onclick=()=>{ if(plain){ addToCart(item,'',{}); b.textContent='Added'; setTimeout(()=>b.textContent='Add to cart',1100); return; } pickDish(item); document.querySelector('.calc').scrollIntoView({behavior:'smooth'}); };
+    const plain=!item.sizes&&!(item.groups||[]).length, b=el('button','count-btn'); b.type='button';
+    const label=()=>{ const t=!isOpen()?'Count it':plain?'Add to cart':'Choose and add'; b.textContent=t; b.setAttribute('aria-label',t+': '+item.name); }; label(); document.addEventListener('zoco-closed',label);
+    b.onclick=()=>{ if(plain&&isOpen()){ addToCart(item,'',{}); b.textContent='Added'; setTimeout(label,1100); return; } pickDish(item); document.querySelector('.calc').scrollIntoView({behavior:'smooth'}); };
     card.querySelector('.item-left').appendChild(b);
     section.appendChild(card);
   });
@@ -456,8 +461,7 @@ MENU.forEach((cat,i)=>{
 });
 
 </script>
-<script src="js/offer.js?v=1"></script>
-<script src="js/order.js?v=1"></script>
+<script src="js/order.js?v=2"></script>
 <script>
 pickDish(MENU.flatMap(c=>c.items).find(i=>i.name==='Mexican Bowl - Chicken'));
 </script>

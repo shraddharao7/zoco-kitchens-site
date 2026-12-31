@@ -11,7 +11,7 @@ const cartName=x=>x.item.name+(x.size?`, ${x.size}`:(x.item.vtag?`, ${x.item.vta
 const cartKey=x=>x.item.category+cartName(x)+JSON.stringify(x.sel);
 
 function bill(){
-  const sub=cart.reduce((a,x)=>a+unit(x)*x.q,0), off=offerLive()&&sub>OFFER.over?Math.round(sub*OFFER.pct):0, net=sub-off, gst=Math.round(net*GST);
+  const sub=cart.reduce((a,x)=>a+unit(x)*x.q,0), off=isOpen()&&sub>=OFFER.from?Math.round(sub*OFFER.pct):0, net=sub-off, gst=Math.round(net*GST);
   return {sub,off,net,gst,total:net+gst};
 }
 function addToCart(item,size,sel){
@@ -28,12 +28,12 @@ function loadCart(){
     cart.push({item,size:d.s,sel,q:Math.max(1,Math.min(50,d.q|0))});
   });
 }
-const nudge=b=>!offerLive()||!b.sub?'':b.off?`New Year offer applied. You save ${rs(b.off)}.`:`Add ${rs(OFFER.over+1-b.sub)} more to get ${Math.round(OFFER.pct*100)}% off.`;
+const nudge=b=>!isOpen()||!b.sub?'':b.off?`New Year offer applied. You save ${rs(b.off)}.`:`Add ${rs(OFFER.from-b.sub)} more to get ${Math.round(OFFER.pct*100)}% off.`;
 
 function drawCart(){
   const n=cart.reduce((a,x)=>a+x.q,0), b=bill();
-  $('cartBar').hidden=!n; document.body.classList.toggle('has-cart',!!n);
-  $('cartBarText').innerHTML=`<b>${n} ${n===1?'item':'items'}, ${rs(b.net)}</b><small>${nudge(b)||'before GST and delivery'}</small>`;
+  $('cartBar').hidden=!n||!isOpen(); document.body.classList.toggle('has-cart',!!n&&isOpen());
+  $('cartBarText').innerHTML=`<b>${n} ${n===1?'item':'items'}, ${rs(b.net)}</b><small>${nudge(b)||'GST extra, free delivery'}</small>`;
   const list=$('cartList'); list.innerHTML=''; $('cartForm').hidden=!n;
   if(!n){ list.innerHTML='<p class="cart-empty">Nothing here yet. Pick something good.</p>'; $('cartBill').innerHTML=''; return; }
   cart.forEach((x,i)=>{
@@ -44,19 +44,29 @@ function drawCart(){
   const m=cart.reduce((a,x)=>{ const y=macrosOf(x.item,x.size,x.sel); return sumM(a,{k:y.k*x.q,p:y.p*x.q,c:y.c*x.q,f:y.f*x.q,fi:y.fi*x.q}); },ZERO_M);
   $('cartBill').innerHTML=`<p class="cart-mac">${g1(m.p)} protein, ${g1(m.fi)} fibre, ${whole(m.k)} kcal in all, approximately</p>
     <p><span>Subtotal</span><b>${rs(b.sub)}</b></p>${b.off?`<p class="off"><span>New Year offer, ${Math.round(OFFER.pct*100)}% off</span><b>−${rs(b.off)}</b></p>`:''}
-    <p><span>GST, 5%</span><b>${rs(b.gst)}</b></p><p class="sum"><span>Total</span><b>${rs(b.total)}</b></p>
-    <p class="cart-note">Delivery is extra. We confirm the charge for your address on WhatsApp.</p>${!b.off&&nudge(b)?`<p class="cart-nudge">${nudge(b)}</p>`:''}`;
+    <p><span>GST, 5%</span><b>${rs(b.gst)}</b></p><p><span>Delivery</span><b>Free</b></p><p class="sum"><span>Total</span><b>${rs(b.total)}</b></p>
+    ${!b.off&&nudge(b)?`<p class="cart-nudge">${nudge(b)}</p>`:''}`;
   if(!sent) $('cartAfter').innerHTML='';
 }
 function orderText(){
   const b=bill(), v=id=>$(id).value.trim();
   return ['Hi Zoco! I\'d like to order:','',...cart.flatMap((x,i)=>[`*${i+1}. ${cartName(x)}* x${x.q}`,...chosen(x).map(c=>`   - ${c.o.n}`),`   ${rs(unit(x)*x.q)}`]),'',
-    `Subtotal: ${rs(b.sub)}`,b.off&&`New Year offer, ${Math.round(OFFER.pct*100)}% off: -${rs(b.off)}`,`GST, 5%: ${rs(b.gst)}`,`*Total: ${rs(b.total)}* (delivery extra)`,'',
-    `Name: ${v('cName')}`,`Phone: ${v('cPhone')}`,`Address: ${v('cAddr')}`,v('cNote')&&`Note: ${v('cNote')}`,'','Please send me the payment QR code. I understand my order is confirmed only after my payment is confirmed.'].filter(x=>x!==0&&x!==false&&x!=null).join('\n').replace(/\n{3,}/g,'\n\n');
+    `Subtotal: ${rs(b.sub)}`,b.off&&`New Year offer, ${Math.round(OFFER.pct*100)}% off: -${rs(b.off)}`,`GST, 5%: ${rs(b.gst)}`,`Delivery: Free`,`*Total: ${rs(b.total)}*`,'',
+    `Name: ${v('cName')}`,`Phone: ${v('cPhone')}`,`Address: ${v('cAddr')}`,`Delivery time: Today, ${slotNow()}`,v('cNote')&&`Note: ${v('cNote')}`,'','Please send me the payment QR code. I understand my order is confirmed only after my payment is confirmed.'].filter(x=>x!==0&&x!==false&&x!=null).join('\n').replace(/\n{3,}/g,'\n\n');
 }
+/* one-hour delivery slots for today, Hyderabad time. A slot closes when it starts. */
+const slotNow=()=>{ const r=document.querySelector('#cSlots input:checked'); return r?r.value:''; };
+function drawSlots(){
+  const h=new Date(Date.now()+198e5).getUTCHours(), was=slotNow();
+  $('cSlots').innerHTML=Array.from({length:9},(_,i)=>12+i).map(s=>{ const t=`${s%12||12}-${s-11} pm`, off=h>=s; return `<label><input type="radio" name="cSlot" value="${t}" required ${off?'disabled':''} ${!off&&t===was?'checked':''}><span>${t}</span></label>`; }).join('');
+}
+setInterval(()=>{ if($('cartBox').open) drawSlots(); },30000);
+document.addEventListener('zoco-closed',()=>{ drawCart(); renderTotal();
+  if($('cartBox').open){ $('cartForm').hidden=true; $('cartBill').innerHTML=''; $('cartList').innerHTML='<p class="cart-empty"><b>Website ordering has closed for today.</b><br>You can still order on <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Ownly</a> or <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener">Zomato</a>.</p>'; } });
 $('cPhone').oninput=()=>$('cPhone').setCustomValidity('');
 $('cartForm').onsubmit=e=>{
-  e.preventDefault();
+  e.preventDefault(); shutIfOver(); if(!isOpen()) return;
+  drawSlots(); if(!slotNow()){ $('cartForm').reportValidity(); return; }
   const d=$('cPhone').value.replace(/\D/g,'').slice(-10);
   if(!/^[6-9]\d{9}$/.test(d)){ $('cPhone').setCustomValidity('Enter a 10-digit mobile number.'); $('cPhone').reportValidity(); return; }
   keep(WHO_KEY,{n:$('cName').value.trim(),p:$('cPhone').value.trim(),a:$('cAddr').value.trim()});
@@ -65,8 +75,8 @@ $('cartForm').onsubmit=e=>{
   const c=el('button','cart-clear','Sent it. Clear my cart'); c.type='button'; c.onclick=()=>{ cart=[]; sent=false; $('cNote').value=''; saveCart(); $('cartBox').close(); }; $('cartAfter').append(c);
   window.open(u,'_blank','noopener'); $('cartAfter').scrollIntoView({behavior:'smooth',block:'nearest'});
 };
-$('cartBar').onclick=()=>{ drawCart(); $('cartBox').showModal(); };
+$('cartBar').onclick=()=>{ drawCart(); drawSlots(); $('cartBox').showModal(); };
 $('cartClose').onclick=()=>$('cartBox').close();
 $('cartBox').onclick=e=>{ if(e.target===$('cartBox')) $('cartBox').close(); };
 { const w=recall(WHO_KEY); if(w){ $('cName').value=w.n||''; $('cPhone').value=w.p||''; $('cAddr').value=w.a||''; } }
-loadCart(); drawCart();
+loadCart(); drawCart(); drawSlots();

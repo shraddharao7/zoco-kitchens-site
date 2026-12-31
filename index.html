@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/home.css?v=20261229b">
 <link rel="stylesheet" href="css/index.css?v=9">
-<link rel="stylesheet" href="css/order.css?v=1">
+<link rel="stylesheet" href="css/order.css?v=2">
 </head>
 <body class="zh">
 
@@ -23,11 +23,11 @@
     <a href="careers.html">Careers</a>
     <a href="#visit">Visit</a>
   </nav>
-  <a href="menu.html" class="zh-pill zh-pill-order">Order</a>
+  <a href="menu.html" data-closed-href="#perks" class="zh-pill zh-pill-order">Order</a>
   <button class="zh-burger" id="zhBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 
-<a class="offer" data-offer href="menu.html"><b>Happy New Year! 30% off</b><span>on website orders above ₹1,000, before GST</span></a>
+<a class="offer" data-open href="menu.html"><b>Happy New Year! 30% off above ₹1,000*</b><span>Free delivery for everyone</span></a>
 
 
 <section class="n-hero">
@@ -39,7 +39,7 @@
     <a href="menu.html"><img src="img/home/cut-pesto.webp?v=3" alt="Large Pesto chicken bowl"><b>Pesto chicken</b><span>35g protein · ₹429</span></a>
   </div>
   <div class="n-cta">
-    <a href="menu.html" class="n-btn n-orange">Order now</a>
+    <a href="menu.html" data-closed-href="#perks" class="n-btn n-orange">Order now</a>
     <a href="slot.html" class="n-btn n-yellow">Let Zoco pick</a>
     <a href="menu.html" class="n-btn n-line">Full menu</a>
   </div>
@@ -47,7 +47,7 @@
 
 <section class="n-order" id="perks">
   <h2>Come and get it</h2>
-  <a class="n-here" href="menu.html"><span>Order <b>right here</b><small data-offer>30% off above ₹1,000</small></span></a>
+  <a class="n-here" data-open href="menu.html"><span>Order <b>right here</b><small>30% off above ₹1,000*</small></span></a>
   <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener"><img src="brand/ownly-qr.png" width="96" height="96" alt="QR code for Zoco on Ownly"><span>Order on <b>Ownly</b></span></a>
   <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener"><img src="brand/zomato-qr.png" width="96" height="96" alt="QR code for Zoco on Zomato"><span>Order on <b>Zomato</b></span></a>
 </section>
@@ -78,7 +78,7 @@
   </div>
   <div class="hx-visit-info">
     <p><b>Open</b> 12pm to 12am, every day</p>
-    <p><b>Order</b> <a href="menu.html">right here</a>, on <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Ownly</a> or <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener">Zomato</a></p>
+    <p><b>Order</b> <span data-open><a href="menu.html">right here</a>,</span> on <a href="https://ownly.food/app/brand/BR510232" target="_blank" rel="noopener">Ownly</a> or <a href="https://zomato.onelink.me/xqzv/0hrv7rhu" target="_blank" rel="noopener">Zomato</a></p>
     <p><b>Bulk orders</b> <a href="https://wa.me/917207913443?text=Hi%20Zoco%21%20I%27d%20like%20to%20place%20a%20bulk%20order.%0A%0ADate%20needed%3A%0ANumber%20of%20people%3A%0AArea%3A" target="_blank" rel="noopener">message us on WhatsApp</a></p>
     <p><b>Parties</b> <a href="/experiences">Catering available</a> for events</p>
   </div>
@@ -91,6 +91,7 @@
     <div><a href="menu.html">Menu</a><br><a href="/experiences">Experiences</a><br>Delivery</div>
     <div>Halal sourcing<br>Allergens<br><a href="careers.html">Careers</a></div>
     <div><a href="mailto:hi@zocokitchens.com">hi@zocokitchens.com</a><br><a href="tel:+917207913443">+91 72079 13443</a><br><a href="https://instagram.com/zocokitchens" target="_blank" rel="noopener">@zocokitchens</a></div>
+    <p class="foot-star" data-open>* Cart subtotal of ₹1,000 and above, GST extra. Website orders only, today until 8 pm.</p>
     <div class="zh-copyright">© 2026 Constellation Brands LLP</div>
   </div>
 </footer>
@@ -99,6 +100,6 @@
   const burger = document.getElementById('zhBurger'), header = document.getElementById('zhHeader');
   burger?.addEventListener('click', () => header.classList.toggle('open'));
 </script>
-<script src="js/offer.js?v=1"></script>
+<script src="js/offer.js?v=2"></script>
 </body>
 </html>
